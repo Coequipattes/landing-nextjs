@@ -1,4 +1,4 @@
-FROM node:26.12.1-alpine AS base
+FROM node:26.15.1-alpine AS base
 RUN npm install -g pnpm@12.15.0
 
 # ---- deps : installe les dépendances du monorepo (workspace pnpm) ----
