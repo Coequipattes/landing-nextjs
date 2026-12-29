@@ -1,6 +1,7 @@
 import { Button } from "@coequipattes/ui/components/button";
 import { MediaFrame } from "@coequipattes/ui/components/media-frame";
 import type { ServicePageData } from "@/content/service-pages/types";
+import { ResponsiveImage } from "../responsive-image";
 
 export function ServiceHero({ data }: { data: ServicePageData }) {
   const { h1, baseline, image, imageAlt, imageFocus } = data.hero;
@@ -32,10 +33,11 @@ export function ServiceHero({ data }: { data: ServicePageData }) {
               {image}
             </div>
           ) : (
-            <img
+            <ResponsiveImage
               src={image}
               alt={imageAlt}
-              loading="eager"
+              sizes="(min-width: 1200px) 570px, (min-width: 768px) 46vw, calc(100vw - 48px)"
+              priority
               className="absolute inset-0 h-full w-full object-cover"
             />
           )}

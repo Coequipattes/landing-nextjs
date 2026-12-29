@@ -57,7 +57,12 @@ function PriceCard({
         ))}
       </ul>
       <Button asChild className="w-full">
-        <a href={href}>{ctaLabel}</a>
+        <a href={href}>
+          <span>
+            {ctaLabel}
+            <span className="sr-only"> : {title}</span>
+          </span>
+        </a>
       </Button>
     </Card>
   );

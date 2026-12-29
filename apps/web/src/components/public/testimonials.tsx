@@ -1,4 +1,6 @@
-import { useEffect, useRef } from "react";
+import { Pause, Play } from "lucide-react";
+import { type CSSProperties, useState } from "react";
+import { Button } from "@coequipattes/ui/components/button";
 import { ReviewCard } from "@coequipattes/ui/components/review-card";
 import { SectionHeader } from "./section-header";
 
@@ -14,7 +16,7 @@ type Review = {
 function GoogleBadge({ rating, count }: { rating: string; count: number }) {
   return (
     <div className="flex items-center justify-center gap-2 mb-10">
-      <svg width="20" height="20" viewBox="0 0 24 24" aria-label="Google">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
         <path
           fill="#4285F4"
           d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
@@ -40,73 +42,63 @@ function GoogleBadge({ rating, count }: { rating: string; count: number }) {
   );
 }
 
-// velocity > 0 → moves left, velocity < 0 → moves right
+const SECONDS_PER_CARD = 9;
+
 function MarqueeRow({
   reviews,
-  velocity,
+  direction,
+  paused,
+  label,
 }: {
   reviews: Review[];
-  velocity: number;
+  direction: "left" | "right";
+  paused: boolean;
+  label: string;
 }) {
-  const trackRef = useRef<HTMLDivElement>(null);
-  const xRef = useRef(0);
-  const pausedRef = useRef(false);
-  const rafRef = useRef<number>(0);
-
-  useEffect(() => {
-    const track = trackRef.current;
-    if (!track) return;
-
-    // For rightward rows, start at -halfWidth so we loop at 0
-    if (velocity < 0) {
-      xRef.current = -(track.scrollWidth / 2);
-      track.style.transform = `translateX(${xRef.current}px)`;
-    }
-
-    const step = () => {
-      if (!pausedRef.current && trackRef.current) {
-        const halfWidth = trackRef.current.scrollWidth / 2;
-        xRef.current -= velocity;
-        if (velocity > 0 && xRef.current <= -halfWidth)
-          xRef.current += halfWidth;
-        if (velocity < 0 && xRef.current >= 0) xRef.current -= halfWidth;
-        trackRef.current.style.transform = `translateX(${xRef.current}px)`;
-      }
-      rafRef.current = requestAnimationFrame(step);
-    };
-
-    rafRef.current = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(rafRef.current);
-  }, [velocity]);
+  const cards = reviews.map((review) => (
+    <ReviewCard
+      key={`${review.authorName}-${review.text.slice(0, 40)}`}
+      rating={review.rating}
+      quote={review.text}
+      author={review.authorName}
+      meta={review.context}
+      initials={review.authorInitials}
+      clamp={3}
+      className="mr-4 w-72 shrink-0"
+    />
+  ));
 
   return (
+    // biome-ignore lint/a11y/useSemanticElements: zone défilante, un <fieldset> n'aurait pas de sens ici.
     <div
-      onMouseEnter={() => {
-        pausedRef.current = true;
-      }}
-      onMouseLeave={() => {
-        pausedRef.current = false;
-      }}
+      className="marquee-row focus-visible:-outline-offset-2"
+      role="group"
+      aria-label={label}
+      // biome-ignore lint/a11y/noNoninteractiveTabindex: focusable pour mettre en pause ou défiler au clavier.
+      tabIndex={0}
     >
-      <div ref={trackRef} className="flex">
-        {[...reviews, ...reviews].map((review, i) => (
-          <ReviewCard
-            key={i}
-            rating={review.rating}
-            quote={review.text}
-            author={review.authorName}
-            meta={review.context}
-            initials={review.authorInitials}
-            clamp={3}
-            className="mr-4 w-72 shrink-0"
-          />
-        ))}
+      <div
+        className="marquee-track flex"
+        data-direction={direction}
+        data-paused={paused}
+        style={
+          {
+            "--marquee-duration": `${reviews.length * SECONDS_PER_CARD}s`,
+          } as CSSProperties
+        }
+      >
+        <div className="flex">{cards}</div>
+        {/* Copie purement visuelle, pour que la boucle soit continue. */}
+        <div className="marquee-copy flex" aria-hidden="true">
+          {cards}
+        </div>
       </div>
     </div>
   );
 }
 
 export function Testimonials({ reviews }: { reviews: Review[] }) {
+  const [paused, setPaused] = useState(false);
   const visible = reviews.filter((r) => r.visible !== false);
 
   const avgRating =
@@ -140,8 +132,29 @@ export function Testimonials({ reviews }: { reviews: Review[] }) {
             "linear-gradient(to right, transparent, black 8%, black 92%, transparent)",
         }}
       >
-        <MarqueeRow reviews={row1} velocity={0.6} />
-        <MarqueeRow reviews={row2} velocity={-0.4} />
+        <MarqueeRow
+          reviews={row1}
+          direction="left"
+          paused={paused}
+          label="Avis clients, première rangée"
+        />
+        <MarqueeRow
+          reviews={row2}
+          direction="right"
+          paused={paused}
+          label="Avis clients, seconde rangée"
+        />
+      </div>
+
+      <div className="marquee-toggle mt-6 flex justify-center">
+        <Button
+          variant="ghost"
+          size="sm"
+          onClick={() => setPaused((value) => !value)}
+        >
+          {paused ? <Play aria-hidden="true" /> : <Pause aria-hidden="true" />}
+          {paused ? "Reprendre le défilement" : "Mettre en pause"}
+        </Button>
       </div>
     </section>
   );
