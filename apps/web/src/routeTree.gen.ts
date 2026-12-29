@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as PostParrainageDRouteImport } from './routes/post-parrainage-d'
+import { Route as PensionChienVannesRouteImport } from './routes/pension-chien-vannes'
 import { Route as OpengraphImageRouteImport } from './routes/opengraph-image'
 import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
 import { Route as GardeChienVannesRouteImport } from './routes/garde-chien-vannes'
@@ -55,6 +56,11 @@ const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
 const PostParrainageDRoute = PostParrainageDRouteImport.update({
   id: '/post-parrainage-d',
   path: '/post-parrainage-d',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PensionChienVannesRoute = PensionChienVannesRouteImport.update({
+  id: '/pension-chien-vannes',
+  path: '/pension-chien-vannes',
   getParentRoute: () => rootRouteImport,
 } as any)
 const OpengraphImageRoute = OpengraphImageRouteImport.update({
@@ -219,6 +225,7 @@ export interface FileRoutesByFullPath {
   '/garde-chien-vannes': typeof GardeChienVannesRoute
   '/llms.txt': typeof LlmsDottxtRoute
   '/opengraph-image': typeof OpengraphImageRoute
+  '/pension-chien-vannes': typeof PensionChienVannesRoute
   '/post-parrainage-d': typeof PostParrainageDRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -251,6 +258,7 @@ export interface FileRoutesByTo {
   '/garde-chien-vannes': typeof GardeChienVannesRoute
   '/llms.txt': typeof LlmsDottxtRoute
   '/opengraph-image': typeof OpengraphImageRoute
+  '/pension-chien-vannes': typeof PensionChienVannesRoute
   '/post-parrainage-d': typeof PostParrainageDRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -285,6 +293,7 @@ export interface FileRoutesById {
   '/garde-chien-vannes': typeof GardeChienVannesRoute
   '/llms.txt': typeof LlmsDottxtRoute
   '/opengraph-image': typeof OpengraphImageRoute
+  '/pension-chien-vannes': typeof PensionChienVannesRoute
   '/post-parrainage-d': typeof PostParrainageDRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -321,6 +330,7 @@ export interface FileRouteTypes {
     | '/garde-chien-vannes'
     | '/llms.txt'
     | '/opengraph-image'
+    | '/pension-chien-vannes'
     | '/post-parrainage-d'
     | '/robots.txt'
     | '/sitemap.xml'
@@ -353,6 +363,7 @@ export interface FileRouteTypes {
     | '/garde-chien-vannes'
     | '/llms.txt'
     | '/opengraph-image'
+    | '/pension-chien-vannes'
     | '/post-parrainage-d'
     | '/robots.txt'
     | '/sitemap.xml'
@@ -386,6 +397,7 @@ export interface FileRouteTypes {
     | '/garde-chien-vannes'
     | '/llms.txt'
     | '/opengraph-image'
+    | '/pension-chien-vannes'
     | '/post-parrainage-d'
     | '/robots.txt'
     | '/sitemap.xml'
@@ -421,6 +433,7 @@ export interface RootRouteChildren {
   GardeChienVannesRoute: typeof GardeChienVannesRoute
   LlmsDottxtRoute: typeof LlmsDottxtRoute
   OpengraphImageRoute: typeof OpengraphImageRoute
+  PensionChienVannesRoute: typeof PensionChienVannesRoute
   PostParrainageDRoute: typeof PostParrainageDRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
@@ -454,6 +467,13 @@ declare module '@tanstack/react-router' {
       path: '/post-parrainage-d'
       fullPath: '/post-parrainage-d'
       preLoaderRoute: typeof PostParrainageDRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pension-chien-vannes': {
+      id: '/pension-chien-vannes'
+      path: '/pension-chien-vannes'
+      fullPath: '/pension-chien-vannes'
+      preLoaderRoute: typeof PensionChienVannesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/opengraph-image': {
@@ -725,6 +745,7 @@ const rootRouteChildren: RootRouteChildren = {
   GardeChienVannesRoute: GardeChienVannesRoute,
   LlmsDottxtRoute: LlmsDottxtRoute,
   OpengraphImageRoute: OpengraphImageRoute,
+  PensionChienVannesRoute: PensionChienVannesRoute,
   PostParrainageDRoute: PostParrainageDRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,

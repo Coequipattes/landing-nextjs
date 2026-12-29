@@ -9,7 +9,7 @@ export const promenadeChienVannes: ServicePageData = {
   metaDescription:
     "Promeneuse de chien à Vannes : balades 15 à 60 min adaptées au rythme de votre chien. Pour actifs et propriétaires âgés, ponctuel ou régulier.",
   hero: {
-    h1: "Promenades de chien à Vannes",
+    h1: "Promeneuse de chien à Vannes",
     baseline:
       "Des balades régulières adaptées à votre chien, quand vous n'avez pas le temps ou plus l'énergie de sortir, pour qu'il garde sa dépense quotidienne.",
     image: "/assets/promenade_chien.webp",
@@ -57,6 +57,10 @@ export const promenadeChienVannes: ServicePageData = {
   },
   faq: [
     {
+      q: "Je cherche un promeneur de chien près de Vannes, où intervenez-vous ?",
+      a: "À Vannes et dans les communes alentour : Arradon, Plescop, Séné, Saint-Avé et Ploeren. Je viens chercher votre chien chez vous.",
+    },
+    {
       q: "Vous promenez plusieurs chiens en même temps ?",
       a: "Non, sauf si les chiens appartiennent à la même personne, ou si des propriétaires différents sont d'accord pour que leurs chiens soient promenés ensemble.",
     },
@@ -89,7 +93,13 @@ export const promenadeChienVannes: ServicePageData = {
     subline: "Même quand vous êtes débordé",
   },
   related: [
-    { slug: "visites-chien-vannes", label: "Visites à domicile pour chien" },
-    { slug: "visites-chat-vannes", label: "Visites à domicile pour chat" },
+    {
+      slug: "visites-chien-vannes",
+      label: "Garde de chien en visites à domicile",
+    },
+    {
+      slug: "visites-chat-vannes",
+      label: "Garde de chat en visites à domicile",
+    },
   ],
 };

@@ -1,3 +1,4 @@
+import { Button } from "@coequipattes/ui/components/button";
 import { ToggleChip } from "@coequipattes/ui/components/toggle-chip";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
@@ -99,14 +100,14 @@ export function Gallery({ images }: { images: GalleryImage[] }) {
               height={400}
               loading="lazy"
               decoding="async"
-              className="w-full h-auto transition-transform duration-400 group-hover:scale-105"
+              className="w-full h-auto"
             />
             <span
               aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex flex-col justify-end p-5 text-left opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-300"
+              className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex flex-col justify-end p-5 text-left opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-200"
             >
               <span className="text-white text-[1.1rem] mb-1">{img.title}</span>
-              <span className="text-blush text-[0.85rem]">
+              <span className="text-white/85 text-[0.85rem]">
                 {categoryNames[img.category]}
               </span>
             </span>
@@ -116,13 +117,13 @@ export function Gallery({ images }: { images: GalleryImage[] }) {
 
       {remaining > 0 && (
         <div className="flex justify-center mt-10">
-          <button
+          <Button
             type="button"
+            variant="outline"
             onClick={() => setLimit((l) => l + PAGE_SIZE)}
-            className="px-8 py-3 rounded-full border border-primary/30 text-primary font-medium text-[0.9rem] hover:bg-primary/10 transition-colors duration-300 cursor-pointer"
           >
             Voir plus ({remaining} photo{remaining > 1 ? "s" : ""})
-          </button>
+          </Button>
         </div>
       )}
 

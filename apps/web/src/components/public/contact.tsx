@@ -1,32 +1,78 @@
-import { Mail, MapPin, Phone } from "lucide-react";
-import { useState } from "react";
 import { Button } from "@coequipattes/ui/components/button";
 import { InfoCard } from "@coequipattes/ui/components/info-card";
 import { Input } from "@coequipattes/ui/components/input";
 import { NativeSelect } from "@coequipattes/ui/components/native-select";
 import { Textarea } from "@coequipattes/ui/components/textarea";
-import { SectionHeader } from "./section-header";
-import { env } from "@/lib/env";
+import { Mail, MapPin, Phone, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { PHONE } from "@/content/contact-info";
+import { contactTopics, getServiceLink } from "@/content/service-links";
 import { track } from "@/lib/analytics";
+import { onContactRequest } from "@/lib/contact-request";
+import { env } from "@/lib/env";
+import { SectionHeader } from "./section-header";
 
-const subjectOptions = [
-  "Cours d'équitation",
-  "Pet-sitting",
-  "Tarifs et forfaits",
-  "Autre question",
+const nextSteps = [
+  "On échange sur votre besoin, votre animal et ses habitudes.",
+  "Je vous propose un tarif clair, adapté à votre situation.",
+  "On se rencontre avant la première prestation.",
 ];
 
-export function Contact() {
+// 16px sur mobile : en dessous, iOS zoome sur la page à chaque champ.
+const fieldText = "text-base md:text-sm";
+
+function FieldLabel({
+  htmlFor,
+  hint,
+  children,
+}: {
+  htmlFor: string;
+  hint?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <label
+      htmlFor={htmlFor}
+      className="block text-foreground text-sm font-medium mb-2"
+    >
+      {children}
+      {hint && (
+        <span className="font-normal text-muted-foreground"> ({hint})</span>
+      )}
+    </label>
+  );
+}
+
+export function Contact({ serviceSlug }: { serviceSlug?: string }) {
   const [status, setStatus] = useState<
     "idle" | "sending" | "success" | "error"
   >("idle");
+  const [topic, setTopic] = useState(getServiceLink(serviceSlug)?.label ?? "");
+  const [offer, setOffer] = useState("");
+  const successRef = useRef<HTMLDivElement>(null);
+
+  useEffect(
+    () =>
+      onContactRequest((request) => {
+        setTopic(request.topic);
+        setOffer(request.offer);
+        setStatus((s) => (s === "success" ? "idle" : s));
+      }),
+    [],
+  );
+
+  useEffect(() => {
+    if (status !== "success") return;
+    successRef.current?.focus({ preventScroll: true });
+    successRef.current?.scrollIntoView({ block: "center" });
+  }, [status]);
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setStatus("sending");
 
-    const form = e.currentTarget;
-    const data = new FormData(form);
+    const data = new FormData(e.currentTarget);
+    const subject = [topic, offer].filter(Boolean).join(" - ");
 
     try {
       const res = await fetch("/api/contact", {
@@ -35,21 +81,16 @@ export function Contact() {
         body: JSON.stringify({
           name: data.get("name"),
           email: data.get("email"),
-          subject: data.get("subject"),
+          phone: data.get("phone"),
+          subject,
           message: data.get("message"),
         }),
       });
+      if (!res.ok) throw new Error("Erreur");
 
-      if (res.ok) {
-        setStatus("success");
-        track("contact_form_submit", {
-          result: "success",
-          subject: data.get("subject"),
-        });
-        form.reset();
-      } else {
-        throw new Error("Erreur");
-      }
+      setStatus("success");
+      setOffer("");
+      track("contact_form_submit", { result: "success", subject });
     } catch {
       setStatus("error");
       track("contact_form_submit", { result: "error" });
@@ -69,9 +110,9 @@ export function Contact() {
           title="Prenez rendez-vous ou posez vos questions"
         />
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 max-w-[1000px] mx-auto">
-          {/* Contact info */}
-          <div className="space-y-8">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 max-w-[1000px] mx-auto">
+          {/* Contact info : après le formulaire sur mobile */}
+          <div className="order-2 space-y-4 lg:order-1">
             <InfoCard
               icon={<Mail strokeWidth={1.6} aria-hidden="true" />}
               label="Email"
@@ -81,117 +122,181 @@ export function Contact() {
             <InfoCard
               icon={<Phone strokeWidth={1.6} aria-hidden="true" />}
               label="Téléphone"
-              value="07 66 74 43 37"
-              href="tel:0766744337"
+              value={PHONE.display}
+              href={PHONE.href}
             />
             <InfoCard
               icon={<MapPin strokeWidth={1.6} aria-hidden="true" />}
               label="Localisation"
               value="Vannes (56)"
             />
+            <div className="pt-2">
+              <h3 className="text-lg font-semibold text-foreground mb-4">
+                Et après votre message ?
+              </h3>
+              <ol className="space-y-3">
+                {nextSteps.map((step, i) => (
+                  <li key={step} className="flex gap-3 text-muted-foreground">
+                    <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-blush text-sm font-semibold text-primary">
+                      {i + 1}
+                    </span>
+                    <span>{step}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
           </div>
 
           {/* Form */}
-          <form onSubmit={handleSubmit} className="space-y-6">
-            <div aria-live="polite" className="empty:absolute">
-              {status === "success" && (
-                <div className="bg-green-50 border border-green-300 text-green-700 px-4 py-3 rounded-xl text-sm">
-                  ✓ Message envoyé avec succès ! Je vous répondrai rapidement.
+          <div className="order-1 lg:order-2">
+            {status === "success" ? (
+              <div
+                ref={successRef}
+                tabIndex={-1}
+                className="rounded-2xl border border-green-300 bg-green-50 p-6 text-green-800 outline-none md:p-8"
+              >
+                <p className="text-lg font-semibold">
+                  Merci, votre message est bien envoyé.
+                </p>
+                <p className="mt-2 leading-[1.7]">
+                  Je vous réponds dès que possible. Si c'est urgent, appelez-moi
+                  au{" "}
+                  <a
+                    href={PHONE.href}
+                    className="whitespace-nowrap font-semibold underline underline-offset-4"
+                  >
+                    {PHONE.display}
+                  </a>
+                  .
+                </p>
+                <Button
+                  type="button"
+                  variant="outline"
+                  className="mt-6"
+                  onClick={() => setStatus("idle")}
+                >
+                  Envoyer un autre message
+                </Button>
+              </div>
+            ) : (
+              <form onSubmit={handleSubmit} className="space-y-6">
+                <div>
+                  <FieldLabel htmlFor="contact-subject">
+                    Votre besoin
+                  </FieldLabel>
+                  <NativeSelect
+                    id="contact-subject"
+                    value={topic}
+                    onChange={(e) => {
+                      setTopic(e.target.value);
+                      setOffer("");
+                    }}
+                  >
+                    <option value="" disabled>
+                      Choisissez un service
+                    </option>
+                    {contactTopics.map((option) => (
+                      <option key={option} value={option}>
+                        {option}
+                      </option>
+                    ))}
+                  </NativeSelect>
+                  {offer && (
+                    <p className="mt-3 inline-flex items-center gap-1 rounded-full bg-blush pl-4 text-sm text-foreground">
+                      Votre choix : {offer}
+                      <button
+                        type="button"
+                        onClick={() => setOffer("")}
+                        aria-label={`Retirer le choix ${offer}`}
+                        className="flex size-9 cursor-pointer items-center justify-center rounded-full text-muted-foreground transition-colors hover:text-foreground"
+                      >
+                        <X className="size-4" aria-hidden="true" />
+                      </button>
+                    </p>
+                  )}
                 </div>
-              )}
-              {status === "error" && (
-                <div className="bg-red-50 border border-red-300 text-red-700 px-4 py-3 rounded-xl text-sm">
-                  ✗ Erreur lors de l'envoi. Veuillez réessayer ou me contacter
-                  par téléphone.
+
+                <div>
+                  <FieldLabel htmlFor="contact-name">Nom complet</FieldLabel>
+                  <Input
+                    id="contact-name"
+                    type="text"
+                    name="name"
+                    autoComplete="name"
+                    required
+                    placeholder="Votre nom et prénom"
+                    className={fieldText}
+                  />
                 </div>
-              )}
-            </div>
 
-            <div>
-              <label
-                htmlFor="contact-name"
-                className="block text-foreground text-sm font-medium mb-2"
-              >
-                Nom complet{" "}
-                <span aria-hidden="true" className="text-primary">
-                  *
-                </span>
-              </label>
-              <Input
-                id="contact-name"
-                type="text"
-                name="name"
-                autoComplete="name"
-                required
-                placeholder="Votre nom et prénom"
-              />
-            </div>
+                <div>
+                  <FieldLabel htmlFor="contact-email">Email</FieldLabel>
+                  <Input
+                    id="contact-email"
+                    type="email"
+                    name="email"
+                    autoComplete="email"
+                    required
+                    placeholder="vous@exemple.com"
+                    className={fieldText}
+                  />
+                </div>
 
-            <div>
-              <label
-                htmlFor="contact-email"
-                className="block text-foreground text-sm font-medium mb-2"
-              >
-                Email{" "}
-                <span aria-hidden="true" className="text-primary">
-                  *
-                </span>
-              </label>
-              <Input
-                id="contact-email"
-                type="email"
-                name="email"
-                autoComplete="email"
-                required
-                placeholder="vous@exemple.com"
-              />
-            </div>
+                <div>
+                  <FieldLabel htmlFor="contact-phone" hint="facultatif">
+                    Téléphone
+                  </FieldLabel>
+                  <Input
+                    id="contact-phone"
+                    type="tel"
+                    name="phone"
+                    autoComplete="tel"
+                    placeholder="Si vous préférez être rappelé"
+                    className={fieldText}
+                  />
+                </div>
 
-            <div>
-              <label
-                htmlFor="contact-subject"
-                className="block text-foreground text-sm font-medium mb-2"
-              >
-                Sujet
-              </label>
-              <NativeSelect id="contact-subject" name="subject">
-                {subjectOptions.map((opt) => (
-                  <option key={opt} value={opt}>
-                    {opt}
-                  </option>
-                ))}
-              </NativeSelect>
-            </div>
+                <div>
+                  <FieldLabel htmlFor="contact-message">Message</FieldLabel>
+                  <Textarea
+                    id="contact-message"
+                    name="message"
+                    required
+                    rows={5}
+                    placeholder="Votre animal, vos dates, votre commune, vos questions…"
+                    className={fieldText}
+                  />
+                </div>
 
-            <div>
-              <label
-                htmlFor="contact-message"
-                className="block text-foreground text-sm font-medium mb-2"
-              >
-                Message{" "}
-                <span aria-hidden="true" className="text-primary">
-                  *
-                </span>
-              </label>
-              <Textarea
-                id="contact-message"
-                name="message"
-                required
-                rows={5}
-                placeholder="Parlez-moi de votre animal, de vos dates, de vos besoins…"
-              />
-            </div>
+                {status === "error" && (
+                  <p
+                    role="alert"
+                    className="rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-700"
+                  >
+                    Votre message n'est pas parti. Il est toujours dans le
+                    formulaire : réessayez, ou appelez-moi au{" "}
+                    <a
+                      href={PHONE.href}
+                      className="whitespace-nowrap font-semibold underline underline-offset-4"
+                    >
+                      {PHONE.display}
+                    </a>
+                    .
+                  </p>
+                )}
 
-            <Button
-              type="submit"
-              disabled={status === "sending"}
-              className="w-full"
-            >
-              {status === "sending"
-                ? "Envoi en cours..."
-                : "Envoyer le message"}
-            </Button>
-          </form>
+                <Button
+                  type="submit"
+                  disabled={status === "sending"}
+                  className="w-full"
+                >
+                  {status === "sending"
+                    ? "Envoi en cours..."
+                    : "Envoyer le message"}
+                </Button>
+              </form>
+            )}
+          </div>
         </div>
       </div>
     </section>
