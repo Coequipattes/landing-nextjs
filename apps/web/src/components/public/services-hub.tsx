@@ -94,7 +94,7 @@ export function ServicesHub() {
   return (
     <section
       id="services"
-      className="relative bg-background px-6 py-16 md:py-24"
+      className="relative bg-background px-6 py-16 md:py-25"
     >
       {/* Halo de fond très léger pour donner de la profondeur */}
       <div

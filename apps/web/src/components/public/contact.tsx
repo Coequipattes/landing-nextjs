@@ -116,9 +116,9 @@ export function Contact({ serviceSlug }: { serviceSlug?: string }) {
           title="Prenez rendez-vous ou posez vos questions"
         />
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 max-w-[1000px] mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 max-w-[1000px] mx-auto">
           {/* Contact info : après le formulaire sur mobile */}
-          <div className="order-2 space-y-6 lg:order-1">
+          <div className="order-2 space-y-4 lg:order-1">
             <InfoCard
               icon={<Mail strokeWidth={1.6} aria-hidden="true" />}
               label="Email"

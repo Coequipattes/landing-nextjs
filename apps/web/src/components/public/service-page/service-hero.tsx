@@ -16,7 +16,7 @@ export function ServiceHero({ data }: { data: ServicePageData }) {
       <div className="max-w-[1200px] mx-auto relative grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-15 items-center">
         <div>
           <ServiceBreadcrumb data={data} />
-          <h1 className="font-display text-3xl md:text-[3rem] font-bold text-foreground mb-5 leading-[1.15]">
+          <h1 className="font-display text-[2rem] md:text-[2.5rem] lg:text-[3rem] font-bold text-foreground mb-5 leading-[1.15] text-balance">
             {h1}
           </h1>
           <p className="text-[1.1rem] md:text-[1.2rem] text-muted-foreground leading-[1.7] mb-8">
