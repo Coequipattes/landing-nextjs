@@ -22,7 +22,7 @@
 - **Head** : passer par `pageHead()` / `serviceHead()` (`src/lib/service-head.ts`), qui posent title, description, canonical, OG et Twitter ensemble.
 - **JSON-LD** : prix dérivés de `content/pricing-data.ts` via `src/lib/structured-data.ts`, jamais en dur. Pas de `Review`/`AggregateRating` : Google exclut des étoiles les avis publiés par l'entreprise sur elle-même et interdit d'agréger ceux d'un autre site.
 - **Sitemap** : pas de `lastmod` tant qu'aucune vraie date de modification n'est suivie.
-- **Redirections 301** des anciens liens courts (`/qr`, `/google`...) et du slash final : `src/start.ts`.
+- **Redirections 301** des anciens liens courts (`/qr`, `/google`...), du slash final et des ids de route `/_public/...` (présents dans le HTML SSR, donc explorés par Google) : `src/start.ts`.
 
 ## Marque & design → voir `packages/ui/BRAND.md` (north-star)
 - **Mood** : chaleureux, rassurant, doux, personnel/artisanal, soigné. But : **« rassurer, pas impressionner »**.
