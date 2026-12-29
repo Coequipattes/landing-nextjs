@@ -85,11 +85,11 @@ html {
 }
 /* L'ancienne page s'efface avant que la nouvelle n'apparaisse : leurs textes ne
    se superposent pas. */
-::view-transition-old(root) {
+::view-transition-old(*) {
   animation-duration: 90ms;
   animation-timing-function: ease-in;
 }
-::view-transition-new(root) {
+::view-transition-new(*) {
   animation-duration: 180ms;
   animation-delay: 70ms;
   animation-timing-function: ease-out;
@@ -109,20 +109,21 @@ html {
   height: 100%;
   object-fit: cover;
 }
-/* La nouvelle image apparaît par-dessus l'ancienne, qui reste opaque. */
-::view-transition-old(service-photo):not(:only-child) {
-  animation: none;
+/* La nouvelle image apparaît par-dessus l'ancienne, qui ne s'efface qu'une fois
+   recouverte. Seule (aucune image en face), elle suit le fondu de la page. */
+::view-transition-old(service-photo) {
+  animation: fadeIn 60ms 180ms reverse both;
 }
-::view-transition-new(service-photo):not(:only-child) {
-  animation: fadeIn 200ms ease-out both;
+::view-transition-new(service-photo) {
+  animation: fadeIn 180ms ease-out both;
 }
 ::view-transition-old(service-photo):only-child {
-  animation-duration: 90ms;
+  animation: fadeIn 90ms ease-out reverse both;
+}
+::view-transition-new(service-photo):only-child {
+  animation-delay: 70ms;
 }
 /* Barre de navigation fixe ; seul un menu resté ouvert s'efface. */
-::view-transition-old(site-nav) {
-  animation-duration: 90ms;
-}
 ::view-transition-new(site-nav) {
   animation: none;
 }
