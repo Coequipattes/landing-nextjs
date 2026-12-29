@@ -42,7 +42,7 @@ function VisitesChatVannesPage() {
       <ServiceTestimonials data={visitesChatVannes} reviews={reviews} />
       <ServiceCta data={visitesChatVannes} />
       <ServiceRelated data={visitesChatVannes} />
-      <Contact />
+      <Contact serviceSlug={visitesChatVannes.slug} />
     </>
   );
 }

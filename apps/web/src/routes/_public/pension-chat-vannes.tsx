@@ -42,7 +42,7 @@ function HebergementChatVannesPage() {
       <ServiceTestimonials data={hebergementChatVannes} reviews={reviews} />
       <ServiceCta data={hebergementChatVannes} />
       <ServiceRelated data={hebergementChatVannes} />
-      <Contact />
+      <Contact serviceSlug={hebergementChatVannes.slug} />
     </>
   );
 }
