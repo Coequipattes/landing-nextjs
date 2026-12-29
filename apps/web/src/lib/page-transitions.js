@@ -21,6 +21,20 @@
     if (e.persisted) setTimeout(() => setInstantScroll(false), 500);
   });
 
+  // Un clic sur une ancre (`#contact`) crée une entrée d'historique sans la clé
+  // sous laquelle le routeur range le défilement : au retour, il ne la retrouvait
+  // pas et renvoyait à l'ancre. On la pose avant qu'il ne lise l'entrée, par le
+  // prototype car il surveille `history.replaceState`.
+  addEventListener("popstate", () => {
+    if (history.state) return;
+    const key = Math.random().toString(36).slice(2, 9);
+    History.prototype.replaceState.call(
+      history,
+      { __TSR_index: 0, __TSR_key: key, key },
+      "",
+    );
+  });
+
   let clicked = null;
   const isVisible = (el) => {
     const { top, bottom } = el.getBoundingClientRect();

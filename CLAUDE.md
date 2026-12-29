@@ -39,6 +39,7 @@
 ## Transitions entre pages
 - **Cross-document view transitions** natives (`@view-transition` dans `styles.css`), sans librairie : les liens entre pages restent de vrais chargements (`<a>`, logo en `reloadDocument`). Ne pas activer `defaultViewTransition` du routeur : il s'appliquerait aussi aux ancres (`#contact`).
 - `src/lib/page-transitions.js` (inliné dans le `<head>`) relie la carte cliquée (`data-transition-card`) à la photo du service (`data-transition-photo`). Un seul élément visible porte le nom `service-photo`, un doublon annule la transition.
+- Le même script pose une clé d'historique après un clic sur une ancre : sans elle, le routeur ne retrouve pas la position au retour arrière et renvoie à l'ancre.
 - 350 ms max, désactivé par `prefers-reduced-motion`. C'est la seule exception au « zéro déplacement » du budget motion.
 
 ## Parcours de contact
