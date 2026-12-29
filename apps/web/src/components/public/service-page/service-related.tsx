@@ -17,6 +17,7 @@ export function ServiceRelated({ data }: { data: ServicePageData }) {
             >
               <a
                 href={`/${r.slug}`}
+                data-transition-card={`/${r.slug}`}
                 className="block h-full rounded-2xl border border-border bg-card px-5 py-5 text-center text-muted-foreground transition-colors duration-200 hover:border-primary/45 hover:text-primary"
               >
                 {r.label}

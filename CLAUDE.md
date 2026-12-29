@@ -33,6 +33,11 @@
 - **Cartes cliquables** (`ServiceCard`, `InfoCard`) : le lien couvre toute la carte (`after:absolute after:inset-0`), ne pas y imbriquer d'autre lien.
 - Migrer les couleurs en dur (`bg-black-card`, `text-white`, `bg-black`) vers les tokens sémantiques (`bg-card`, `text-foreground`, `bg-background`) pour que les sections suivent le thème.
 
+## Transitions entre pages
+- **Cross-document view transitions** natives (`@view-transition` dans `styles.css`), sans librairie : les liens entre pages restent de vrais chargements (`<a>`, logo en `reloadDocument`). Ne pas activer `defaultViewTransition` du routeur : il s'appliquerait aussi aux ancres (`#contact`).
+- `src/lib/page-transitions.js` (inliné dans le `<head>`) relie la carte cliquée (`data-transition-card`) à la photo du service (`data-transition-photo`). Un seul élément visible porte le nom `service-photo`, un doublon annule la transition.
+- 350 ms max, désactivé par `prefers-reduced-motion`. C'est la seule exception au « zéro déplacement » du budget motion.
+
 ## Parcours de contact
 - `src/content/service-links.ts` = liste unique des pages de service (menu, footer, sujets du formulaire). Ajouter une page de service = l'ajouter ici aussi.
 - Les cartes de tarif préremplissent le formulaire via `requestContact()` (`src/lib/contact-request.ts`).

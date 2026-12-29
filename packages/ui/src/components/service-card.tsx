@@ -24,7 +24,11 @@ function ServiceCard({
   onCtaClick?: () => void;
 }) {
   return (
-    <Card interactive className={cn("group relative h-full", className)}>
+    <Card
+      interactive
+      data-transition-card={href}
+      className={cn("group relative h-full", className)}
+    >
       <div className="flex items-center gap-4">
         <IconMedallion>{icon}</IconMedallion>
         <CardTitle>{title}</CardTitle>

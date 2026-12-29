@@ -61,6 +61,72 @@ html {
   }
 }
 
+/* Transitions entre pages : le navigateur enchaîne lui-même deux chargements
+   de page (cross-document view transitions). Sans support, ou si le visiteur
+   préfère moins d'animations, la navigation reste classique. La carte cliquée
+   est reliée à la photo du service par src/lib/page-transitions.js. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    /* biome-ignore lint/correctness/noUnknownProperty: descripteur valide de @view-transition */
+    navigation: auto;
+  }
+}
+[data-transition-nav] {
+  view-transition-name: site-nav;
+}
+[data-transition-photo] {
+  view-transition-name: service-photo;
+}
+::view-transition {
+  background: var(--background);
+}
+::view-transition-group(*) {
+  animation-duration: 250ms;
+}
+/* L'ancienne page s'efface avant que la nouvelle n'apparaisse : leurs textes ne
+   se superposent pas. */
+::view-transition-old(root) {
+  animation-duration: 90ms;
+  animation-timing-function: ease-in;
+}
+::view-transition-new(root) {
+  animation-duration: 180ms;
+  animation-delay: 70ms;
+  animation-timing-function: ease-out;
+}
+::view-transition-group(service-photo) {
+  animation-duration: 350ms;
+  animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+  border-radius: 1rem;
+  box-shadow: 0 20px 50px -24px rgba(58, 46, 38, 0.35);
+}
+::view-transition-image-pair(service-photo) {
+  border-radius: inherit;
+  overflow: clip;
+}
+::view-transition-old(service-photo),
+::view-transition-new(service-photo) {
+  height: 100%;
+  object-fit: cover;
+}
+/* La nouvelle image apparaît par-dessus l'ancienne, qui reste opaque. */
+::view-transition-old(service-photo):not(:only-child) {
+  animation: none;
+}
+::view-transition-new(service-photo):not(:only-child) {
+  animation: fadeIn 200ms ease-out both;
+}
+::view-transition-old(service-photo):only-child {
+  animation-duration: 90ms;
+}
+/* Barre de navigation fixe ; seul un menu resté ouvert s'efface. */
+::view-transition-old(site-nav) {
+  animation-duration: 90ms;
+}
+::view-transition-new(site-nav) {
+  animation: none;
+}
+
 html::before {
   content: "";
   position: fixed;

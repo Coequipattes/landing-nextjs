@@ -143,6 +143,7 @@ export function Nav() {
   return (
     <nav
       aria-label="Navigation principale"
+      data-transition-nav
       className={`fixed top-0 w-full px-6 z-50 border-b border-border backdrop-blur-[20px] transition-all duration-400 ${
         scrolled
           ? "bg-background/95 shadow-[0_4px_30px_rgba(58,46,38,0.08)]"
@@ -152,6 +153,7 @@ export function Nav() {
       <div className="max-w-[1200px] mx-auto flex items-center justify-between h-[72px]">
         <Link
           to="/"
+          reloadDocument={!isHome}
           className="font-display text-[1.4rem] font-bold text-primary tracking-[0.5px]"
         >
           Co'équi'pattes
