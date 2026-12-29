@@ -40,7 +40,10 @@ function ServiceCard({
           href={href}
           className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary"
         >
-          {cta}
+          <span>
+            {cta}
+            <span className="sr-only"> : {title}</span>
+          </span>
           <span
             aria-hidden="true"
             className="transition-transform duration-200 group-hover:translate-x-1"

@@ -3,13 +3,7 @@ import { useState } from "react";
 import { Button } from "@coequipattes/ui/components/button";
 import { InfoCard } from "@coequipattes/ui/components/info-card";
 import { Input } from "@coequipattes/ui/components/input";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@coequipattes/ui/components/select";
+import { NativeSelect } from "@coequipattes/ui/components/native-select";
 import { Textarea } from "@coequipattes/ui/components/textarea";
 import { SectionHeader } from "./section-header";
 import { env } from "@/lib/env";
@@ -53,14 +47,12 @@ export function Contact() {
           subject: data.get("subject"),
         });
         form.reset();
-        setTimeout(() => setStatus("idle"), 5000);
       } else {
         throw new Error("Erreur");
       }
     } catch {
       setStatus("error");
       track("contact_form_submit", { result: "error" });
-      setTimeout(() => setStatus("idle"), 5000);
     }
   }
 
@@ -71,7 +63,7 @@ export function Contact() {
     >
       <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[radial-gradient(ellipse,var(--blush)_0%,transparent_70%)] opacity-50 pointer-events-none" />
       <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-[radial-gradient(ellipse,var(--blush)_0%,transparent_70%)] opacity-40 pointer-events-none" />
-      <div className="max-w-[1200px] mx-auto">
+      <div className="relative max-w-[1200px] mx-auto">
         <SectionHeader
           label="Réservation & Contact"
           title="Prenez rendez-vous ou posez vos questions"
@@ -101,29 +93,35 @@ export function Contact() {
 
           {/* Form */}
           <form onSubmit={handleSubmit} className="space-y-6">
-            {status === "success" && (
-              <div className="bg-green-50 border border-green-300 text-green-700 px-4 py-3 rounded-xl text-sm">
-                ✓ Message envoyé avec succès ! Je vous répondrai rapidement.
-              </div>
-            )}
-            {status === "error" && (
-              <div className="bg-red-50 border border-red-300 text-red-700 px-4 py-3 rounded-xl text-sm">
-                ✗ Erreur lors de l'envoi. Veuillez réessayer ou me contacter par
-                téléphone.
-              </div>
-            )}
+            <div aria-live="polite" className="empty:absolute">
+              {status === "success" && (
+                <div className="bg-green-50 border border-green-300 text-green-700 px-4 py-3 rounded-xl text-sm">
+                  ✓ Message envoyé avec succès ! Je vous répondrai rapidement.
+                </div>
+              )}
+              {status === "error" && (
+                <div className="bg-red-50 border border-red-300 text-red-700 px-4 py-3 rounded-xl text-sm">
+                  ✗ Erreur lors de l'envoi. Veuillez réessayer ou me contacter
+                  par téléphone.
+                </div>
+              )}
+            </div>
 
             <div>
               <label
                 htmlFor="contact-name"
                 className="block text-foreground text-sm font-medium mb-2"
               >
-                Nom complet <span className="text-primary">*</span>
+                Nom complet{" "}
+                <span aria-hidden="true" className="text-primary">
+                  *
+                </span>
               </label>
               <Input
                 id="contact-name"
                 type="text"
                 name="name"
+                autoComplete="name"
                 required
                 placeholder="Votre nom et prénom"
               />
@@ -134,12 +132,16 @@ export function Contact() {
                 htmlFor="contact-email"
                 className="block text-foreground text-sm font-medium mb-2"
               >
-                Email <span className="text-primary">*</span>
+                Email{" "}
+                <span aria-hidden="true" className="text-primary">
+                  *
+                </span>
               </label>
               <Input
                 id="contact-email"
                 type="email"
                 name="email"
+                autoComplete="email"
                 required
                 placeholder="vous@exemple.com"
               />
@@ -152,18 +154,13 @@ export function Contact() {
               >
                 Sujet
               </label>
-              <Select name="subject" defaultValue={subjectOptions[0]}>
-                <SelectTrigger id="contact-subject" className="h-11 w-full">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  {subjectOptions.map((opt) => (
-                    <SelectItem key={opt} value={opt}>
-                      {opt}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+              <NativeSelect id="contact-subject" name="subject">
+                {subjectOptions.map((opt) => (
+                  <option key={opt} value={opt}>
+                    {opt}
+                  </option>
+                ))}
+              </NativeSelect>
             </div>
 
             <div>
@@ -171,7 +168,10 @@ export function Contact() {
                 htmlFor="contact-message"
                 className="block text-foreground text-sm font-medium mb-2"
               >
-                Message <span className="text-primary">*</span>
+                Message{" "}
+                <span aria-hidden="true" className="text-primary">
+                  *
+                </span>
               </label>
               <Textarea
                 id="contact-message"

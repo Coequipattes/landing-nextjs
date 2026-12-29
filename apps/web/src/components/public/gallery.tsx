@@ -1,6 +1,6 @@
 import { ToggleChip } from "@coequipattes/ui/components/toggle-chip";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 type GalleryImage = {
   src: string;
@@ -21,6 +21,9 @@ const categoryNames: Record<string, string> = {
   chats: "Chats",
 };
 
+const imageAlt = (img: GalleryImage) =>
+  `${img.title}, photo ${categoryNames[img.category] ?? "galerie"}`;
+
 const PAGE_SIZE = 6;
 
 export function Gallery({ images }: { images: GalleryImage[] }) {
@@ -30,6 +33,7 @@ export function Gallery({ images }: { images: GalleryImage[] }) {
   const [initialLimit, setInitialLimit] = useState(PAGE_SIZE);
   const [limit, setLimit] = useState(PAGE_SIZE);
   const [lightbox, setLightbox] = useState<number | null>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
     const n = window.innerWidth >= 1024 ? 9 : PAGE_SIZE;
@@ -48,26 +52,22 @@ export function Gallery({ images }: { images: GalleryImage[] }) {
     setLimit(initialLimit);
   };
 
-  const openLightbox = useCallback((index: number) => {
-    setLightbox(index);
+  // <dialog> natif : focus piégé, Échap, retour du focus et arrière-plan inerte
+  // sont gérés par le navigateur.
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (lightbox === null || !dialog) return;
+    if (!dialog.open) dialog.showModal();
     document.body.style.overflow = "hidden";
-  }, []);
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [lightbox]);
 
-  const closeLightbox = useCallback(() => {
-    setLightbox(null);
-    document.body.style.overflow = "";
-  }, []);
-
-  const navigate = useCallback(
-    (dir: number) => {
-      if (lightbox === null) return;
-      const next = lightbox + dir;
-      if (next < 0) setLightbox(images.length - 1);
-      else if (next >= images.length) setLightbox(0);
-      else setLightbox(next);
-    },
-    [lightbox, images.length],
-  );
+  const navigate = (dir: number) =>
+    setLightbox((current) =>
+      current === null ? null : (current + dir + images.length) % images.length,
+    );
 
   return (
     <>
@@ -76,6 +76,7 @@ export function Gallery({ images }: { images: GalleryImage[] }) {
           <ToggleChip
             key={c.key}
             active={filter === c.key}
+            aria-pressed={filter === c.key}
             onClick={() => handleFilter(c.key)}
           >
             {c.label}
@@ -89,22 +90,26 @@ export function Gallery({ images }: { images: GalleryImage[] }) {
             key={img.src}
             type="button"
             className="relative w-full mb-4 rounded-2xl overflow-hidden cursor-pointer group break-inside-avoid"
-            onClick={() => openLightbox(images.indexOf(img))}
+            onClick={() => setLightbox(images.indexOf(img))}
           >
             <img
               src={img.src}
-              alt={`${img.title} — Co'équi'pattes, garde d'animaux et équitation à Vannes`}
+              alt={imageAlt(img)}
               width={600}
               height={400}
               loading="lazy"
+              decoding="async"
               className="w-full h-auto transition-transform duration-400 group-hover:scale-105"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex flex-col justify-end p-5 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-              <h4 className="text-white text-[1.1rem] mb-1">{img.title}</h4>
-              <p className="text-primary text-[0.85rem]">
+            <span
+              aria-hidden="true"
+              className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex flex-col justify-end p-5 text-left opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-300"
+            >
+              <span className="text-white text-[1.1rem] mb-1">{img.title}</span>
+              <span className="text-blush text-[0.85rem]">
                 {categoryNames[img.category]}
-              </p>
-            </div>
+              </span>
+            </span>
           </button>
         ))}
       </div>
@@ -123,24 +128,25 @@ export function Gallery({ images }: { images: GalleryImage[] }) {
 
       {/* Lightbox */}
       {lightbox !== null && (
-        <div
-          className="fixed inset-0 bg-black/95 z-[2000] flex items-center justify-center p-4 sm:p-10 backdrop-blur-[10px]"
-          onClick={closeLightbox}
+        <dialog
+          ref={dialogRef}
+          aria-label="Photo agrandie"
+          className="fixed inset-0 m-0 h-full max-h-none w-full max-w-none bg-black/95 flex items-center justify-center p-4 sm:p-10 backdrop-blur-[10px]"
+          onClose={() => setLightbox(null)}
+          onClick={(e) => {
+            if (e.target === e.currentTarget) e.currentTarget.close();
+          }}
           onKeyDown={(e) => {
-            if (e.key === "Escape") closeLightbox();
             if (e.key === "ArrowLeft") navigate(-1);
             if (e.key === "ArrowRight") navigate(1);
           }}
         >
-          <div
-            className="relative max-w-[90vw] max-h-[90vh] animate-[zoomIn_0.3s_var(--transition)]"
-            onClick={(e) => e.stopPropagation()}
-          >
+          <div className="relative max-w-[90vw] max-h-[90vh]">
             <button
               type="button"
               aria-label="Fermer"
               className="absolute -top-12 right-0 w-10 h-10 bg-primary rounded-full flex items-center justify-center cursor-pointer hover:bg-primary/80 transition-colors duration-200 text-primary-foreground font-bold"
-              onClick={closeLightbox}
+              onClick={() => dialogRef.current?.close()}
             >
               <X className="h-5 w-5" aria-hidden="true" />
             </button>
@@ -156,7 +162,7 @@ export function Gallery({ images }: { images: GalleryImage[] }) {
 
             <img
               src={images[lightbox].src}
-              alt={`${images[lightbox].title} — Co'équi'pattes, garde d'animaux et équitation à Vannes`}
+              alt={imageAlt(images[lightbox])}
               width={1200}
               height={800}
               className="max-w-full max-h-[85vh] rounded-xl shadow-[0_20px_80px_rgba(0,0,0,0.5)] object-contain"
@@ -171,16 +177,19 @@ export function Gallery({ images }: { images: GalleryImage[] }) {
               <ChevronRight className="h-6 w-6" aria-hidden="true" />
             </button>
 
-            <div className="absolute -bottom-15 left-0 right-0 text-center">
-              <h4 className="text-white text-[1.2rem] mb-1">
+            <div
+              aria-live="polite"
+              className="absolute -bottom-15 left-0 right-0 text-center"
+            >
+              <p className="text-white text-[1.2rem] mb-1">
                 {images[lightbox].title}
-              </h4>
-              <p className="text-primary text-[0.95rem]">
+              </p>
+              <p className="text-blush text-[0.95rem]">
                 {categoryNames[images[lightbox].category]}
               </p>
             </div>
           </div>
-        </div>
+        </dialog>
       )}
     </>
   );

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { ArrowDown } from "lucide-react";
 import { Button } from "@coequipattes/ui/components/button";
 import { MediaFrame } from "@coequipattes/ui/components/media-frame";
+import { ResponsiveImage } from "./responsive-image";
 
 const ScrollArrow = () => (
   <div className="flex items-center justify-center w-10 h-10 rounded-full border border-primary/30 bg-background/60 backdrop-blur-sm">
@@ -57,13 +58,11 @@ export function Hero() {
                   focus="center 20%"
                   className="rounded-3xl"
                 >
-                  <img
+                  <ResponsiveImage
                     src="/uploads/manon.jpg"
                     alt="Manon, fondatrice de Co'équi'pattes, monitrice d'équitation et pet sitter à Vannes"
-                    width={1000}
-                    height={1501}
-                    loading="eager"
-                    fetchPriority="high"
+                    sizes="(min-width: 1200px) 407px, (min-width: 1024px) 34vw, (min-width: 640px) 300px, 230px"
+                    priority
                     className="absolute inset-0 h-full w-full object-cover"
                   />
                 </MediaFrame>
@@ -93,7 +92,7 @@ export function Hero() {
               <p className="font-accent text-primary text-3xl mb-3 lg:mb-5">
                 Bonjour, je suis
               </p>
-              <p className="font-display leading-[1.05] mb-6 lg:mb-8">
+              <h1 className="font-display leading-[1.05] mb-6 lg:mb-8">
                 <span className="block text-primary text-7xl lg:text-[5.5rem]">
                   Manon
                 </span>
@@ -101,7 +100,7 @@ export function Hero() {
                   Votre partenaire équestre et animalier
                   <br /> dans la région Vannetaise
                 </span>
-              </p>
+              </h1>
             </div>
 
             <div className="max-w-[600px] mx-auto lg:mx-0 mb-8 md:mb-10 lg:mb-12">
