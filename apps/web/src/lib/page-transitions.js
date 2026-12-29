@@ -5,11 +5,20 @@
   // la page glisserait depuis le haut au milieu de la transition.
   const instantScroll = new CSSStyleSheet();
   instantScroll.replaceSync("html { scroll-behavior: auto !important }");
-  document.adoptedStyleSheets.push(instantScroll);
-  addEventListener("load", () => {
-    document.adoptedStyleSheets = document.adoptedStyleSheets.filter(
+  const setInstantScroll = (on) => {
+    const others = document.adoptedStyleSheets.filter(
       (sheet) => sheet !== instantScroll,
     );
+    document.adoptedStyleSheets = on ? [...others, instantScroll] : others;
+  };
+  setInstantScroll(true);
+  addEventListener("load", () => setInstantScroll(false));
+
+  // Au retour arrière, Safari ressort la page de son cache défilée tout en haut,
+  // puis la redescend : on la replace avant le premier affichage.
+  let leftAt = null;
+  addEventListener("pageshow", (e) => {
+    if (e.persisted) setTimeout(() => setInstantScroll(false), 500);
   });
 
   let clicked = null;
@@ -49,6 +58,8 @@
       for (const el of named) el.style.viewTransitionName = "";
     };
     transition.finished.then(reset, reset);
+    // Une transition interrompue rejette aussi `ready` : sans conséquence.
+    transition.ready.catch(() => {});
   };
 
   addEventListener(
@@ -58,10 +69,13 @@
     },
     true,
   );
-  addEventListener("pageswap", (e) =>
-    prepare(e.viewTransition, e.activation?.entry?.url),
-  );
-  addEventListener("pagereveal", (e) =>
-    prepare(e.viewTransition, window.navigation?.activation?.from?.url),
-  );
+  addEventListener("pageswap", (e) => {
+    leftAt = scrollY;
+    setInstantScroll(true);
+    prepare(e.viewTransition, e.activation?.entry?.url);
+  });
+  addEventListener("pagereveal", (e) => {
+    if (leftAt !== null) scrollTo(0, leftAt);
+    prepare(e.viewTransition, window.navigation?.activation?.from?.url);
+  });
 })();
