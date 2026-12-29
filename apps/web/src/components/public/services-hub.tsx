@@ -19,6 +19,8 @@ import {
   type ServiceHubCard,
   servicesHub,
 } from "@/content/services-hub";
+import { HORSE_CARE_TOPIC } from "@/content/service-links";
+import { requestContact } from "@/lib/contact-request";
 import { ServiceCard } from "@coequipattes/ui/components/service-card";
 import { SectionHeader } from "./section-header";
 
@@ -72,6 +74,11 @@ function HubCard({ card }: { card: ServiceHubCard }) {
       price={card.price}
       href={card.href}
       cta={cta}
+      onCtaClick={
+        hasPage
+          ? undefined
+          : () => requestContact({ topic: HORSE_CARE_TOPIC, offer: card.title })
+      }
       className="w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]"
     />
   );
@@ -85,7 +92,10 @@ export function ServicesHub() {
   );
 
   return (
-    <section id="services" className="relative bg-background px-6 py-16 md:py-25">
+    <section
+      id="services"
+      className="relative bg-background px-6 py-16 md:py-25"
+    >
       {/* Halo de fond très léger pour donner de la profondeur */}
       <div
         aria-hidden="true"
@@ -112,7 +122,7 @@ export function ServicesHub() {
             const cards = servicesHub.filter((c) => c.category === cat.id);
             if (cards.length === 0) return null;
             return (
-              <div key={cat.id}>
+              <div key={cat.id} id={`services-${cat.id}`}>
                 <div className="mb-8 flex items-center justify-center gap-4 md:mb-10">
                   <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-blush">
                     <ServiceIcon

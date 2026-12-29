@@ -1,12 +1,6 @@
 import { Facebook, Instagram } from "lucide-react";
 import { COVERAGE } from "@/content/coverage";
-
-const serviceLinks = [
-  { slug: "visites-chien-vannes", label: "Visites à domicile (chien)" },
-  { slug: "visites-chat-vannes", label: "Visites à domicile (chat)" },
-  { slug: "promenade-chien-vannes", label: "Promenades de chien" },
-  { slug: "equitation-vannes", label: "Cours d'équitation" },
-];
+import { serviceLinks } from "@/content/service-links";
 
 const socialLinks = [
   {
@@ -82,7 +76,7 @@ export function Footer() {
             Tous droits réservés
           </p>
           <p className="text-muted-foreground/70">
-            Entreprise individuelle — SIREN 90417432300025 — 4 rue Tamara de
+            Entreprise individuelle — SIRET 90417432300025 — 4 rue Tamara de
             Lempicka, 56000 Vannes
             <br />
             TVA non applicable — article 293 B du CGI · Assurance : Abeille

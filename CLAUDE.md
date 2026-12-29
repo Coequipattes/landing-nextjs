@@ -17,6 +17,13 @@
 - Redirections 301 de l'ex-`next.config.ts` → routes `beforeLoad` + `redirect({statusCode:301})` (`/garde-{chien,chat}-vannes` → `/visites-...`).
 - Validé : `typecheck` + `build` + runtime (serveur Nitro + image Docker) verts.
 
+## SEO technique
+- **Indexation** : `__root.tsx` est en `noindex` par défaut (404, admin) ; le layout `_public` passe en `index`. Une page à indexer va donc sous `_public/`.
+- **Head** : passer par `pageHead()` / `serviceHead()` (`src/lib/service-head.ts`), qui posent title, description, canonical, OG et Twitter ensemble.
+- **JSON-LD** : prix dérivés de `content/pricing-data.ts` via `src/lib/structured-data.ts`, jamais en dur. Pas de `Review`/`AggregateRating` : Google exclut des étoiles les avis publiés par l'entreprise sur elle-même et interdit d'agréger ceux d'un autre site.
+- **Sitemap** : pas de `lastmod` tant qu'aucune vraie date de modification n'est suivie.
+- **Redirections 301** des anciens liens courts (`/qr`, `/google`...) et du slash final : `src/start.ts`.
+
 ## Marque & design → voir `packages/ui/BRAND.md` (north-star)
 - **Mood** : chaleureux, rassurant, doux, personnel/artisanal, soigné. But : **« rassurer, pas impressionner »**.
 - **Direction visuelle : clair chaleureux** (fond crème, texte brun, rose profond = action, blush = fonds doux). Virage depuis l'ancien dark-first néon. **Rose = accent signature unique** (pas de terracotta/caramel — c'est le cliché AI à éviter).
@@ -25,6 +32,11 @@
 - **Grille & rythme** : `px-6` sur la section, contenu `max-w-[1200px]` à l'intérieur (nav, hero et sections partagent le même bord gauche) ; sections `py-16 md:py-25`. Titres de cartes et d'étapes en `font-display`.
 - **Cartes cliquables** (`ServiceCard`, `InfoCard`) : le lien couvre toute la carte (`after:absolute after:inset-0`), ne pas y imbriquer d'autre lien.
 - Migrer les couleurs en dur (`bg-black-card`, `text-white`, `bg-black`) vers les tokens sémantiques (`bg-card`, `text-foreground`, `bg-background`) pour que les sections suivent le thème.
+
+## Parcours de contact
+- `src/content/service-links.ts` = liste unique des pages de service (menu, footer, sujets du formulaire). Ajouter une page de service = l'ajouter ici aussi.
+- Les cartes de tarif préremplissent le formulaire via `requestContact()` (`src/lib/contact-request.ts`).
+- **Resend ne lève pas d'exception** : toujours lire `error` dans sa réponse, sinon un envoi refusé s'affiche comme réussi.
 
 ## Déploiement
 - **Build & serve** : `pnpm build` (Vite) → serveur Node autonome Nitro `apps/web/.output/server/index.mjs`. `pnpm --filter web start` = `node .output/server/index.mjs` (remplace l'ex `output: standalone` + `next start`). Preset Nitro dans `apps/web/vite.config.ts`.

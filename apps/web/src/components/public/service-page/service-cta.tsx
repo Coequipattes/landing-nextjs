@@ -1,4 +1,5 @@
 import { Button } from "@coequipattes/ui/components/button";
+import { PHONE } from "@/content/contact-info";
 import type { ServicePageData } from "@/content/service-pages/types";
 
 export function ServiceCta({ data }: { data: ServicePageData }) {
@@ -17,7 +18,7 @@ export function ServiceCta({ data }: { data: ServicePageData }) {
             <a href="#contact">Me contacter</a>
           </Button>
           <Button asChild variant="outline" size="lg">
-            <a href="tel:+33766744337">Appeler</a>
+            <a href={PHONE.href}>Appeler le {PHONE.display}</a>
           </Button>
         </div>
       </div>

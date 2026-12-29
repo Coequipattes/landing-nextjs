@@ -9,13 +9,15 @@ export function SectionHeader({
   title?: ReactNode;
   subtitle?: string;
 }) {
+  const Label = title ? "div" : "h2";
+
   return (
     <div className="text-center mb-10 md:mb-14">
       <div className="inline-flex items-center gap-3 mb-4">
         <span className="block w-8 h-px bg-primary/40" />
-        <div className="text-[0.8rem] uppercase tracking-[4px] text-primary font-semibold">
+        <Label className="text-[0.8rem] uppercase tracking-[4px] text-primary font-semibold">
           {label}
-        </div>
+        </Label>
         <span className="block w-8 h-px bg-primary/40" />
       </div>
       {title && (
