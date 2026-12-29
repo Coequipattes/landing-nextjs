@@ -1,12 +1,16 @@
 import { PriceCard } from "@coequipattes/ui/components/price-card";
 import { getPriceCardBySlug } from "@/content/pricing-data";
 import type { ServicePageData } from "@/content/service-pages/types";
+import { getServiceLink } from "@/content/service-links";
+import { requestContact } from "@/lib/contact-request";
 import { SectionHeader } from "../section-header";
 
 export function ServicePricing({ data }: { data: ServicePageData }) {
   const cards = data.pricing.cardSlugs
     .map((slug) => getPriceCardBySlug(slug))
     .filter((c): c is NonNullable<typeof c> => Boolean(c));
+
+  const topic = getServiceLink(data.slug)?.label ?? data.serviceSchema.name;
 
   return (
     <section id="tarifs" className="py-16 md:py-25 px-6 bg-secondary">
@@ -34,6 +38,12 @@ export function ServicePricing({ data }: { data: ServicePageData }) {
               subtitle={card.description}
               features={card.features}
               href="#contact"
+              onCtaClick={() =>
+                requestContact({
+                  topic,
+                  offer: `${card.title} (${card.price}${card.unit ?? ""})`,
+                })
+              }
               popular={card.featured}
               className="w-full max-w-md sm:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.334rem)]"
             />

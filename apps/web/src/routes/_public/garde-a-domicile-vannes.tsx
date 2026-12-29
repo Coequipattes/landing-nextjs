@@ -42,7 +42,7 @@ function GardeADomicileVannesPage() {
       <ServiceTestimonials data={gardeADomicileVannes} reviews={reviews} />
       <ServiceCta data={gardeADomicileVannes} />
       <ServiceRelated data={gardeADomicileVannes} />
-      <Contact />
+      <Contact serviceSlug={gardeADomicileVannes.slug} />
     </>
   );
 }

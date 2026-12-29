@@ -12,6 +12,7 @@ function ServiceCard({
   href,
   cta = "Découvrir",
   className,
+  onCtaClick,
 }: {
   icon: React.ReactNode;
   title: React.ReactNode;
@@ -20,6 +21,7 @@ function ServiceCard({
   href: string;
   cta?: string;
   className?: string;
+  onCtaClick?: () => void;
 }) {
   return (
     <Card interactive className={cn("group h-full", className)}>
@@ -38,6 +40,7 @@ function ServiceCard({
         )}
         <a
           href={href}
+          onClick={onCtaClick}
           className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary"
         >
           {cta}

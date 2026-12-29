@@ -1,12 +1,6 @@
 import { Facebook, Instagram } from "lucide-react";
 import { COVERAGE } from "@/content/coverage";
-
-const serviceLinks = [
-  { slug: "visites-chien-vannes", label: "Visites à domicile (chien)" },
-  { slug: "visites-chat-vannes", label: "Visites à domicile (chat)" },
-  { slug: "promenade-chien-vannes", label: "Promenades de chien" },
-  { slug: "equitation-vannes", label: "Cours d'équitation" },
-];
+import { serviceLinks } from "@/content/service-links";
 
 const socialLinks = [
   {
