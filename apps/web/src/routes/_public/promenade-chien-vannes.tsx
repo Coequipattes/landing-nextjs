@@ -42,7 +42,7 @@ function PromenadeChienVannesPage() {
       <ServiceTestimonials data={promenadeChienVannes} reviews={reviews} />
       <ServiceCta data={promenadeChienVannes} />
       <ServiceRelated data={promenadeChienVannes} />
-      <Contact />
+      <Contact serviceSlug={promenadeChienVannes.slug} />
     </>
   );
 }

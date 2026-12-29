@@ -42,7 +42,7 @@ function EquitationVannesPage() {
       <ServiceTestimonials data={equitationVannes} reviews={reviews} />
       <ServiceCta data={equitationVannes} />
       <ServiceRelated data={equitationVannes} />
-      <Contact />
+      <Contact serviceSlug={equitationVannes.slug} />
     </>
   );
 }

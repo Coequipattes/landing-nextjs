@@ -13,19 +13,23 @@ function getResend() {
 export async function sendContactEmail({
   name,
   email,
+  phone,
   subject,
   message,
 }: {
   name: string;
   email: string;
+  phone?: string;
   subject: string;
   message: string;
 }) {
-  return getResend().emails.send({
+  // Resend ne lève pas d'exception : un refus revient dans `error`.
+  const { error } = await getResend().emails.send({
     from: serverEnv.contactEmailFrom,
     to: serverEnv.contactEmailTo,
     replyTo: email,
     subject: `[Co'équi'pattes] ${subject} — ${name}`,
-    text: `Nouveau message de ${name} (${email})\n\nSujet : ${subject}\n\n${message}`,
+    text: `Nouveau message de ${name} (${email})\n${phone ? `Téléphone : ${phone}\n` : ""}\nSujet : ${subject}\n\n${message}`,
   });
+  if (error) throw new Error(`Resend: ${error.name} ${error.message}`);
 }
