@@ -37,7 +37,11 @@ export function ServiceHero({ data }: { data: ServicePageData }) {
             facts={reassurance ? [reassurance] : []}
           />
         </div>
-        <MediaFrame className="h-[320px] md:h-[440px]" focus={imageFocus}>
+        <MediaFrame
+          data-transition-photo
+          className="h-[320px] md:h-[440px]"
+          focus={imageFocus}
+        >
           {isPlaceholder ? (
             <div className="absolute inset-0 flex items-center justify-center text-primary text-sm p-6 text-center">
               {image}
