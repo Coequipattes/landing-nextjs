@@ -1,10 +1,13 @@
 import { Button } from "@coequipattes/ui/components/button";
 import { MediaFrame } from "@coequipattes/ui/components/media-frame";
+import { getServiceLink } from "@/content/service-links";
 import type { ServicePageData } from "@/content/service-pages/types";
+import { TrustLine } from "../trust-line";
 import { ServiceBreadcrumb } from "./service-breadcrumb";
 
 export function ServiceHero({ data }: { data: ServicePageData }) {
   const { h1, baseline, image, imageAlt, imageFocus } = data.hero;
+  const reassurance = getServiceLink(data.slug)?.reassurance;
   const isPlaceholder = image.startsWith("TODO");
 
   return (
@@ -27,6 +30,11 @@ export function ServiceHero({ data }: { data: ServicePageData }) {
               <a href="#tarifs">Voir les tarifs</a>
             </Button>
           </div>
+          <TrustLine
+            className="mt-6"
+            reviewsHref="#avis"
+            facts={reassurance ? [reassurance] : []}
+          />
         </div>
         <MediaFrame className="h-[320px] md:h-[440px]" focus={imageFocus}>
           {isPlaceholder ? (

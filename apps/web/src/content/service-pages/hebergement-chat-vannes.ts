@@ -93,6 +93,9 @@ export const hebergementChatVannes: ServicePageData = {
   },
   related: [
     { slug: "garde-a-domicile-vannes", label: "Garde à domicile" },
-    { slug: "visites-chat-vannes", label: "Visites à domicile pour chat" },
+    {
+      slug: "visites-chat-vannes",
+      label: "Garde de chat en visites à domicile",
+    },
   ],
 };
