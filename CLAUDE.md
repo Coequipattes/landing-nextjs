@@ -22,6 +22,8 @@
 - **Direction visuelle : clair chaleureux** (fond crème, texte brun, rose profond = action, blush = fonds doux). Virage depuis l'ancien dark-first néon. **Rose = accent signature unique** (pas de terracotta/caramel — c'est le cliché AI à éviter).
 - **Budget motion sobre** : hover = couleur/opacité douce 150-200 ms. **Zéro** saut (`-translate-y`), scale, rotation, glow néon.
 - Typo : **Fraunces** (display) / **Hanken Grotesk** (sans) / **Caveat** (accent manuscrit). Pas Playfair (serif-défaut).
+- **Grille & rythme** : `px-6` sur la section, contenu `max-w-[1200px]` à l'intérieur (nav, hero et sections partagent le même bord gauche) ; sections `py-16 md:py-25`. Titres de cartes et d'étapes en `font-display`.
+- **Cartes cliquables** (`ServiceCard`, `InfoCard`) : le lien couvre toute la carte (`after:absolute after:inset-0`), ne pas y imbriquer d'autre lien.
 - Migrer les couleurs en dur (`bg-black-card`, `text-white`, `bg-black`) vers les tokens sémantiques (`bg-card`, `text-foreground`, `bg-background`) pour que les sections suivent le thème.
 
 ## Déploiement

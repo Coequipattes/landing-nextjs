@@ -72,7 +72,7 @@ export function Footer() {
           <p className="text-muted-foreground text-sm max-w-[640px] mx-auto leading-relaxed">
             {COVERAGE.city} et alentours :{" "}
             {COVERAGE.communes.filter((c) => c !== COVERAGE.city).join(", ")} et
-            communes voisines dans un rayon de {COVERAGE.radiusKm} km.
+            communes voisines dans un rayon de {COVERAGE.radiusKm}&nbsp;km.
           </p>
         </div>
 

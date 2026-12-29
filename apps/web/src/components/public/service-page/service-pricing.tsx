@@ -16,7 +16,7 @@ export function ServicePricing({ data }: { data: ServicePageData }) {
           title="Des offres transparentes"
           subtitle={data.pricing.highlight}
         />
-        <div className="flex flex-wrap justify-center gap-8">
+        <div className="flex flex-wrap justify-center gap-6">
           {cards.map((card) => (
             <PriceCard
               key={card.slug}
@@ -35,7 +35,11 @@ export function ServicePricing({ data }: { data: ServicePageData }) {
               features={card.features}
               href="#contact"
               popular={card.featured}
-              className="w-full max-w-md sm:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.334rem)]"
+              className={`w-full max-w-md sm:w-[calc(50%-0.75rem)] ${
+                cards.length === 4
+                  ? "lg:w-[calc(25%-1.125rem)]"
+                  : "lg:w-[calc(33.333%-1rem)]"
+              }`}
             />
           ))}
         </div>

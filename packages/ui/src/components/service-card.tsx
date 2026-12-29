@@ -22,7 +22,7 @@ function ServiceCard({
   className?: string;
 }) {
   return (
-    <Card interactive className={cn("group h-full", className)}>
+    <Card interactive className={cn("group relative h-full", className)}>
       <div className="flex items-center gap-4">
         <IconMedallion>{icon}</IconMedallion>
         <CardTitle>{title}</CardTitle>
@@ -38,7 +38,7 @@ function ServiceCard({
         )}
         <a
           href={href}
-          className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary"
+          className="inline-flex items-center gap-1.5 rounded-2xl text-sm font-semibold text-primary after:absolute after:inset-0 after:rounded-2xl after:content-['']"
         >
           {cta}
           <span

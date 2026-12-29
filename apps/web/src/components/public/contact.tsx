@@ -71,15 +71,15 @@ export function Contact() {
     >
       <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[radial-gradient(ellipse,var(--blush)_0%,transparent_70%)] opacity-50 pointer-events-none" />
       <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-[radial-gradient(ellipse,var(--blush)_0%,transparent_70%)] opacity-40 pointer-events-none" />
-      <div className="max-w-[1200px] mx-auto">
+      <div className="relative max-w-[1200px] mx-auto">
         <SectionHeader
           label="Réservation & Contact"
           title="Prenez rendez-vous ou posez vos questions"
         />
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 max-w-[1000px] mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 max-w-[1000px] mx-auto">
           {/* Contact info */}
-          <div className="space-y-8">
+          <div className="space-y-4">
             <InfoCard
               icon={<Mail strokeWidth={1.6} aria-hidden="true" />}
               label="Email"

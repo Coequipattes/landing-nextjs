@@ -10,14 +10,14 @@ export function ServiceArea({ data }: { data: ServicePageData }) {
   const radiusKm = data.area?.radiusKm ?? COVERAGE.radiusKm;
 
   return (
-    <section className="py-16 md:py-20 px-6">
+    <section className="py-16 md:py-25 px-6">
       <div className="max-w-[1000px] mx-auto">
         <SectionHeader
           label="Zone d'intervention"
-          title={`J'interviens à ${city} et dans un rayon de ${radiusKm} km`}
+          title={`J'interviens à ${city} et dans un rayon de ${radiusKm}\u00a0km`}
         />
         <Card className="p-6 md:p-10">
-          <p className="text-muted-foreground leading-[1.7] mb-5">
+          <p className="text-muted-foreground leading-[1.7]">
             Communes desservies (à titre indicatif) :
           </p>
           <ul className="flex flex-wrap gap-3">
@@ -29,7 +29,7 @@ export function ServiceArea({ data }: { data: ServicePageData }) {
               </li>
             ))}
           </ul>
-          <p className="text-muted-foreground text-[0.9rem] mt-6 italic">
+          <p className="text-muted-foreground text-[0.9rem] italic">
             C'est la distance réelle depuis mon point de départ qui compte :
             jusqu'à {radiusKm} km, aucun frais ; au-delà (par exemple à
             l'extrémité d'une commune éloignée), des frais kilométriques de{" "}
