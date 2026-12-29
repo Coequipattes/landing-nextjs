@@ -36,6 +36,7 @@ export const Route = createFileRoute("/opengraph-image")({
                 flexDirection: "column",
                 justifyContent: "space-between",
                 padding: "52px 56px 52px 64px",
+                boxSizing: "border-box",
                 position: "relative",
                 flexShrink: 0,
               }}

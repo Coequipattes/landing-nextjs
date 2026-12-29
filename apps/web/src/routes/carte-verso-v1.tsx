@@ -54,6 +54,7 @@ export const Route = createFileRoute("/carte-verso-v1")({
                 display: "flex",
                 alignItems: "center",
                 padding: "0 140px",
+                boxSizing: "border-box",
                 gap: 100,
                 overflow: "hidden",
               }}

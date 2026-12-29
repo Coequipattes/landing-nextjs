@@ -69,6 +69,7 @@ export const Route = createFileRoute("/carte-logo")({
                   height: 1180,
                   borderRadius: "50%",
                   border: "9px solid rgba(232,91,121,0.40)",
+                  boxSizing: "border-box",
                   display: "flex",
                 }}
               />
@@ -79,6 +80,7 @@ export const Route = createFileRoute("/carte-logo")({
                   height: 1280,
                   borderRadius: "50%",
                   border: "9px dashed rgba(232,91,121,0.22)",
+                  boxSizing: "border-box",
                   display: "flex",
                 }}
               />

@@ -2,7 +2,7 @@ name: site-coequipattes
 
 services:
   cron:
-    image: alpine:3.21
+    image: alpine:3.25
     env_file:
       - .env
     networks:

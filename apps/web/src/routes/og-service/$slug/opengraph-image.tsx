@@ -45,6 +45,7 @@ export const Route = createFileRoute("/og-service/$slug/opengraph-image")({
                 flexDirection: "column",
                 justifyContent: "space-between",
                 padding: "56px 56px 52px 64px",
+                boxSizing: "border-box",
                 position: "relative",
                 flexShrink: 0,
               }}

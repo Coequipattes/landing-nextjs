@@ -64,5 +64,13 @@
 - Le service `cron` (compose) n'a **aucun volume monté** — il appelle uniquement `GET http://web:3000/api/admin/reviews` en HTTP ; c'est le conteneur `web` qui lit/écrit sur son propre volume. Pas de partage de volume à gérer entre les deux services.
 - `DEPLOY_TODO.md` : notes historiques du passage en monorepo (chemins mis à jour ici).
 
+## Versions & mises à jour
+- **Runtime = Node 26 LTS**, version exacte dans `Dockerfile` (correctifs de sécurité = monter ce tag, puis reconstruire l'image). **Pas Bun** (testé le 2026-12-29, Bun 1.5.0) : le build démarre mais toutes les pages répondent 500, car les paquets copiés par Nitro (`react-dom/server`, `@vercel/og`) ne contiennent pas les fichiers que Bun charge.
+- Plus de `latest` dans les `package.json` : versions `^`, montées avec `pnpm update -r --latest`, puis `pnpm audit`.
+- `packages/ui` reste en **TypeScript 6** : `tsup` ne génère pas les `.d.ts` avec TypeScript 7 (utilisé par `apps/web`).
+- `overrides` dans `pnpm-workspace.yaml` = correctifs de sécurité de dépendances indirectes, à retirer quand `pnpm audit` reste vide sans eux.
+- **Images Satori** (`@vercel/og` ≥ 1) : le défaut est `content-box`, donc mettre `boxSizing: "border-box"` sur tout bloc de taille fixe avec `padding` ou `border`. Comparer les images avant/après chaque montée.
+- lucide-react 1.x n'a plus de logos de marques : `components/public/brand-icons.tsx`.
+
 ## Ne pas toucher
 - Gradients des routes OG/print (`opengraph-image.tsx`, `og-service/$slug/opengraph-image.tsx`, `post-parrainage-d.tsx`) : rendu Satori intentionnel, pas du slop.

@@ -23,6 +23,9 @@ const config = defineConfig({
     tailwindcss(),
     tanstackStart(),
     nitroV2Plugin({
+      // Sans ça, Nitro réimporte getCookie & co. de h3 dans le bundle SSR, qui
+      // les déclare déjà (« symbol has already been declared »).
+      imports: false,
       // .br/.gz générés au build pour le JS, le CSS et les SVG.
       compressPublicAssets: { brotli: true, gzip: true },
       routeRules: {
