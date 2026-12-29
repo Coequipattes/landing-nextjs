@@ -1,13 +1,115 @@
-import { Link, useLocation } from "@tanstack/react-router";
-import { useEffect, useRef, useState } from "react";
 import { Button } from "@coequipattes/ui/components/button";
+import { Link, useLocation } from "@tanstack/react-router";
+import { ChevronDown, Phone } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { PHONE } from "@/content/contact-info";
+import { serviceLinks } from "@/content/service-links";
 
 const links = [
   { hash: "about", label: "Qui suis-je" },
-  { hash: "services", label: "Services" },
   { hash: "galerie", label: "Galerie" },
   { hash: "temoignages", label: "Témoignages" },
 ];
+
+const animals = [...new Set(serviceLinks.map((s) => s.animal))];
+
+function ServiceGroups({
+  pathname,
+  onNavigate,
+}: {
+  pathname: string;
+  onNavigate: () => void;
+}) {
+  return animals.map((animal) => (
+    <div key={animal}>
+      <p className="mb-1 text-[0.75rem] font-semibold uppercase tracking-[2px] text-primary">
+        {animal}
+      </p>
+      <ul>
+        {serviceLinks
+          .filter((s) => s.animal === animal)
+          .map((s) => (
+            <li key={s.slug}>
+              <a
+                href={`/${s.slug}`}
+                onClick={onNavigate}
+                aria-current={pathname === `/${s.slug}` ? "page" : undefined}
+                className="flex min-h-11 items-center font-medium text-foreground transition-colors hover:text-primary aria-[current=page]:text-primary md:min-h-9 md:text-[0.95rem]"
+              >
+                {s.label}
+              </a>
+            </li>
+          ))}
+      </ul>
+    </div>
+  ));
+}
+
+function ServicesMenu({ pathname }: { pathname: string }) {
+  const [open, setOpen] = useState(false);
+  const rootRef = useRef<HTMLLIElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const onPointerDown = (e: PointerEvent) => {
+      if (!rootRef.current?.contains(e.target as Node)) setOpen(false);
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      buttonRef.current?.focus();
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [open]);
+
+  return (
+    <li
+      ref={rootRef}
+      className="relative"
+      onBlur={(e) => {
+        if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget))
+          setOpen(false);
+      }}
+    >
+      <button
+        ref={buttonRef}
+        type="button"
+        aria-expanded={open}
+        aria-controls="services-menu"
+        onClick={() => setOpen((v) => !v)}
+        className="flex cursor-pointer items-center gap-1 text-[0.88rem] font-medium uppercase tracking-[0.5px] text-foreground transition-colors duration-200 hover:text-primary"
+      >
+        Services
+        <ChevronDown className="size-4" aria-hidden="true" />
+      </button>
+      <div
+        id="services-menu"
+        hidden={!open}
+        className="absolute left-1/2 top-[calc(100%+1.75rem)] w-[30rem] -translate-x-1/2 rounded-2xl border border-border bg-card p-6 shadow-[0_20px_44px_-22px_rgba(58,46,38,0.35)]"
+      >
+        <div className="grid grid-cols-2 gap-x-8 gap-y-5">
+          <ServiceGroups
+            pathname={pathname}
+            onNavigate={() => setOpen(false)}
+          />
+        </div>
+        <a
+          href="/#services"
+          onClick={() => setOpen(false)}
+          className="mt-5 block border-t border-border pt-4 text-[0.95rem] font-semibold text-primary underline-offset-4 hover:underline"
+        >
+          Comparer tous les services et tarifs
+        </a>
+      </div>
+    </li>
+  );
+}
 
 export function Nav() {
   const pathname = useLocation({ select: (l) => l.pathname });
@@ -41,13 +143,13 @@ export function Nav() {
   return (
     <nav
       aria-label="Navigation principale"
-      className={`fixed top-0 w-full z-50 border-b border-border backdrop-blur-[20px] transition-all duration-400 ${
+      className={`fixed top-0 w-full px-6 z-50 border-b border-border backdrop-blur-[20px] transition-all duration-400 ${
         scrolled
           ? "bg-background/95 shadow-[0_4px_30px_rgba(58,46,38,0.08)]"
           : "bg-background/80"
       }`}
     >
-      <div className="max-w-[1200px] mx-auto px-6 flex items-center justify-between h-[72px]">
+      <div className="max-w-[1200px] mx-auto flex items-center justify-between h-[72px]">
         <Link
           to="/"
           className="font-display text-[1.4rem] font-bold text-primary tracking-[0.5px]"
@@ -55,7 +157,8 @@ export function Nav() {
           Co'équi'pattes
         </Link>
 
-        <ul className="hidden md:flex items-center gap-8 list-none">
+        <ul className="hidden md:flex items-center gap-5 lg:gap-8 list-none">
+          <ServicesMenu pathname={pathname} />
           {links.map((link) => (
             <li key={link.hash}>
               <a
@@ -68,7 +171,7 @@ export function Nav() {
           ))}
           <li>
             <Button asChild size="sm">
-              <a href={hrefFor("contact")}>Réserver</a>
+              <a href="#contact">Réserver</a>
             </Button>
           </li>
         </ul>
@@ -101,33 +204,52 @@ export function Nav() {
         </button>
 
         {/* Mobile menu */}
-        <ul
+        <div
           id="menu-mobile"
-          className={`md:hidden fixed top-[72px] left-0 w-full h-[calc(100dvh-72px)] bg-background/98 backdrop-blur-[30px] flex flex-col items-center justify-center gap-10 list-none transition-[transform,visibility] duration-400 z-50 ${
+          className={`md:hidden fixed top-[72px] left-0 w-full h-[calc(100dvh-72px)] overflow-y-auto overscroll-contain bg-background transition-[opacity,visibility] duration-200 z-50 ${
             menuOpen
-              ? "translate-x-0 visible pointer-events-auto"
-              : "-translate-x-full invisible pointer-events-none"
+              ? "visible opacity-100 pointer-events-auto"
+              : "invisible opacity-0 pointer-events-none"
           }`}
         >
-          {links.map((link) => (
-            <li key={link.hash}>
-              <a
-                href={hrefFor(link.hash)}
-                onClick={() => setMenuOpen(false)}
-                className="text-foreground text-[1.2rem] font-medium uppercase tracking-[0.5px] hover:text-primary transition-colors"
+          <div className="flex min-h-full flex-col gap-5 px-6 py-6">
+            <ServiceGroups
+              pathname={pathname}
+              onNavigate={() => setMenuOpen(false)}
+            />
+            <ul className="flex flex-wrap gap-x-6 border-t border-border pt-3">
+              {links.map((link) => (
+                <li key={link.hash}>
+                  <a
+                    href={hrefFor(link.hash)}
+                    onClick={() => setMenuOpen(false)}
+                    className="flex min-h-11 items-center text-muted-foreground transition-colors hover:text-primary"
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-auto flex gap-3 pb-2">
+              <Button
+                asChild
+                variant="outline"
+                size="lg"
+                className="flex-1 px-4"
               >
-                {link.label}
-              </a>
-            </li>
-          ))}
-          <li>
-            <Button asChild size="lg">
-              <a href={hrefFor("contact")} onClick={() => setMenuOpen(false)}>
-                Réserver
-              </a>
-            </Button>
-          </li>
-        </ul>
+                <a href={PHONE.href}>
+                  <Phone aria-hidden="true" />
+                  Appeler
+                </a>
+              </Button>
+              <Button asChild size="lg" className="flex-1 px-4">
+                <a href="#contact" onClick={() => setMenuOpen(false)}>
+                  Réserver
+                </a>
+              </Button>
+            </div>
+          </div>
+        </div>
       </div>
     </nav>
   );
