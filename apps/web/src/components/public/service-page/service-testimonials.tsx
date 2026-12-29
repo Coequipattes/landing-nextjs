@@ -30,7 +30,7 @@ export function ServiceTestimonials({
   if (filtered.length === 0) return null;
 
   return (
-    <section className="py-16 md:py-25 px-6">
+    <section id="avis" className="py-16 md:py-25 px-6">
       <div className="max-w-[1200px] mx-auto">
         <SectionHeader label="Témoignages" title="Ils m'ont fait confiance" />
         <div className="flex flex-wrap justify-center gap-6 md:gap-8">

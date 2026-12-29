@@ -24,7 +24,7 @@ Event `scroll_depth` déclenché une fois par palier (`25/50/75/90/100`), par pa
 
 ### Conversion formulaire de contact
 
-`apps/web/src/components/public/contact.tsx` envoie un event `contact_form_submit` avec `result: "success" | "error"` (et `subject` si succès), déclenché sur la vraie réponse du `fetch` — pas sur le simple clic du bouton "Envoyer".
+`apps/web/src/components/public/contact.tsx` envoie un event `contact_form_submit` avec `result: "success" | "error"` (et `subject` si succès : le service, suivi de la formule choisie sur une carte de tarif, ex. `Visites à domicile (chat) - Visite 30 min (13,60€)`), déclenché sur la vraie réponse du `fetch` — pas sur le simple clic du bouton "Envoyer".
 
 ## Attribution des sources externes (UTM)
 

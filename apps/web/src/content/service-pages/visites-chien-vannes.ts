@@ -8,7 +8,7 @@ export const visitesChienVannes: ServicePageData = {
   metaDescription:
     "Garde de chien à Vannes pendant vos absences. Visites à domicile, promenades, suivi photo quotidien. Pré-visite gratuite.",
   hero: {
-    h1: "Visites à domicile pour chien à Vannes",
+    h1: "Garde de chien à Vannes\u00a0: visites à domicile",
     baseline:
       "Des visites de 15 min à 1 h chez vous pendant vos absences : votre chien reste dans son environnement, avec ses repères et un suivi à chaque passage.",
     image: "/assets/visite_chien_domicile.webp",
@@ -94,7 +94,10 @@ export const visitesChienVannes: ServicePageData = {
     subline: "Votre chien reste dans son environnement",
   },
   related: [
-    { slug: "promenade-chien-vannes", label: "Promenades de chien à Vannes" },
-    { slug: "visites-chat-vannes", label: "Visites à domicile pour chat" },
+    { slug: "promenade-chien-vannes", label: "Promeneuse de chien à Vannes" },
+    {
+      slug: "visites-chat-vannes",
+      label: "Garde de chat en visites à domicile",
+    },
   ],
 };
