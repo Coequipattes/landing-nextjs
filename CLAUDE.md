@@ -24,6 +24,9 @@
 - **Sitemap** : pas de `lastmod` tant qu'aucune vraie date de modification n'est suivie.
 - **Redirections 301** des anciens liens courts (`/qr`, `/google`...) et du slash final : `src/start.ts`.
 
+## Vocabulaire des services
+- **Visite** = Manon passe chez le client, puis repart. **Garde** = Manon s'installe et dort chez le client. Ne jamais appeler une visite « garde », même pour viser une requête : seule la page `garde-a-domicile-vannes` cible « garde de chien / chat ».
+
 ## Marque & design → voir `packages/ui/BRAND.md` (north-star)
 - **Mood** : chaleureux, rassurant, doux, personnel/artisanal, soigné. But : **« rassurer, pas impressionner »**.
 - **Direction visuelle : clair chaleureux** (fond crème, texte brun, rose profond = action, blush = fonds doux). Virage depuis l'ancien dark-first néon. **Rose = accent signature unique** (pas de terracotta/caramel — c'est le cliché AI à éviter).
