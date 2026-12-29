@@ -42,7 +42,7 @@ export function JsonLd() {
       name: "Co'équi'pattes",
       legalName: "Co'équi'pattes — Manon Millot",
       description:
-        "Monitrice d'équitation diplômée et pet-sitter professionnelle à Vannes. Cours d'équitation personnalisés, garde de chien et de chat à domicile, promenades et pension privative pour chat.",
+        "Monitrice d'équitation diplômée et pet-sitter professionnelle à Vannes. Cours d'équitation personnalisés, visites et garde de chien et de chat à domicile, promenades et pension privative pour chat.",
       url: siteUrl,
       telephone: "+33766744337",
       email: env.contactEmail,

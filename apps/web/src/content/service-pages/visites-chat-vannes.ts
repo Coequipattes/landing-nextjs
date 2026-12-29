@@ -4,11 +4,11 @@ import type { ServicePageData } from "./types";
 // (intro, bénéfices, FAQ, CTA) doit être relu avant publication.
 export const visitesChatVannes: ServicePageData = {
   slug: "visites-chat-vannes",
-  metaTitle: "Garde de chat à Vannes · Visites à domicile | Co'équi'pattes",
+  metaTitle: "Visites à domicile pour chat à Vannes | Co'équi'pattes",
   metaDescription:
-    "Garde de chat à Vannes : votre chat reste chez lui. Visites à domicile, alimentation, jeux, suivi photo. Pré-visite gratuite.",
+    "Pendant votre absence, je passe chez vous à Vannes nourrir votre chat, changer sa litière et jouer avec lui. Visites de 15 min à 1 h, suivi photo.",
   hero: {
-    h1: "Garde de chat à Vannes\u00a0: visites à domicile",
+    h1: "Visites à domicile pour chat à Vannes",
     baseline:
       "Des visites de 15 min à 1 h chez vous pendant vos absences : votre chat reste sur son territoire, avec ses repères et ses habitudes.",
     image: "/assets/visite_chat_domicile.webp",
@@ -66,6 +66,10 @@ export const visitesChatVannes: ServicePageData = {
   },
   faq: [
     {
+      q: "Quelle différence avec la garde à domicile ?",
+      a: "Pour une visite, je passe chez vous de 15 min à 1 h, une ou plusieurs fois par jour, puis je repars. Pour une garde à domicile, je m'installe chez vous et j'y dors pendant toute votre absence.",
+    },
+    {
       q: "Combien de visites par jour pour un chat ?",
       a: "Le nombre de visites se décide avec vous, selon les besoins de votre chat : souvent une à deux par jour pour un chat autonome, davantage pour un chaton, un chat âgé ou sous traitement. Je n'impose pas de limite.",
     },
@@ -78,13 +82,13 @@ export const visitesChatVannes: ServicePageData = {
       a: "Oui, sur prescription vétérinaire et après démonstration lors de la pré-visite. Comprimés mélangés à la nourriture, gouttes, injections sous-cutanées simples : je regarde avec vous ce qui est dans mes compétences ou ce qui nécessite un autre intervenant.",
     },
     {
-      q: "Vous gardez les chats craintifs ?",
+      q: "Vous occupez-vous des chats craintifs ?",
       a: "Oui, je m'adapte totalement au rythme du chat. S'il préfère rester caché, je remplis sa gamelle, change sa litière, je lui parle doucement et je le laisse tranquille. La présence régulière finit souvent par le rassurer au fil des visites.",
     },
   ],
   testimonialKeywords: ["chat", "chats", "visite", "litière"],
   serviceSchema: {
-    name: "Garde de chat à domicile à Vannes",
+    name: "Visites à domicile pour chat à Vannes",
     serviceType: "Cat sitting",
     description:
       "Visites à domicile pour chat à Vannes et alentours : alimentation, litière, jeu, suivi photo. Multi-chats acceptés.",
@@ -94,9 +98,10 @@ export const visitesChatVannes: ServicePageData = {
     subline: "Il reste chez lui, dans ses repères",
   },
   related: [
+    { slug: "visites-chien-vannes", label: "Visites à domicile pour chien" },
     {
-      slug: "visites-chien-vannes",
-      label: "Garde de chien en visites à domicile",
+      slug: "garde-a-domicile-vannes",
+      label: "Garde à domicile, je dors sur place",
     },
     { slug: "promenade-chien-vannes", label: "Promeneuse de chien à Vannes" },
   ],

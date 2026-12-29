@@ -29,13 +29,13 @@ export const Route = createFileRoute("/llms.txt")({
 
 ## À propos
 - **Nom** : Co'équi'pattes (Manon Millot)
-- **Activité** : pet-sitting (garde de chien et de chat), promenades, pension privative pour chat, garde à domicile, cours d'équitation
+- **Activité** : visites à domicile (Manon passe de 15 min à 1 h), garde à domicile (Manon dort sur place), promenades, pension privative pour chat, cours d'équitation
 - **Zone d'intervention** : ${COVERAGE.city} et ~${COVERAGE.radiusKm} km alentour — ${otherCommunes.join(", ")}
 - **Adresse** : 4 rue Tamara de Lempicka, 56000 Vannes, France
 - **Téléphone** : +33 7 66 74 43 37
 - **E-mail** : ${env.contactEmail}
 - **Avis** : 5/5 sur Google (avis vérifiés)
-- **Engagements** : pré-visite gratuite, compte-rendu photo à chaque garde, animaux jamais en cage, professionnelle diplômée et assurée
+- **Engagements** : pré-visite gratuite, compte-rendu photo à chaque prestation, animaux jamais en cage, professionnelle diplômée et assurée
 
 ## Services
 ${serviceLinks}

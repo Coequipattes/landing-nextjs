@@ -5,12 +5,11 @@ import type { ServicePageData } from "./types";
 // le temps de ses autres prestations.
 export const gardeADomicileVannes: ServicePageData = {
   slug: "garde-a-domicile-vannes",
-  metaTitle:
-    "Garde à domicile à Vannes · pet sitter à demeure | Co'équi'pattes",
+  metaTitle: "Garde de chien et chat à domicile à Vannes | Co'équi'pattes",
   metaDescription:
-    "Garde à domicile à Vannes et alentours : je m'installe chez vous pour veiller sur votre animal pendant votre absence. 30€/jour, pré-visite gratuite.",
+    "Garde de chien et de chat à Vannes : je m'installe et je dors chez vous pendant votre absence. 30€/jour, à partir de 3 nuits, pré-visite gratuite.",
   hero: {
-    h1: "Garde à domicile à Vannes",
+    h1: "Garde de chien et de chat à domicile à Vannes",
     baseline:
       "Je m'installe chez vous pendant votre absence : votre animal garde ses repères et une présence à demeure, sans changer d'environnement.",
     image: "/assets/garde_chien_domicile_2.webp",
@@ -62,6 +61,10 @@ export const gardeADomicileVannes: ServicePageData = {
   },
   faq: [
     {
+      q: "Quelle différence avec les visites à domicile ?",
+      a: "Pour une garde, je m'installe chez vous et j'y dors. Pour une visite, je passe de 15 min à 1 h, puis je repars.",
+    },
+    {
       q: "Êtes-vous présente en permanence ?",
       a: "Je m'installe chez vous et j'y dors pour toute la durée convenue. Je m'absente uniquement le temps de mes autres prestations (promenades, visites) ; le reste du temps, je suis auprès de votre animal.",
     },
@@ -98,13 +101,7 @@ export const gardeADomicileVannes: ServicePageData = {
     subline: "Une présence à demeure auprès de votre animal",
   },
   related: [
-    {
-      slug: "visites-chien-vannes",
-      label: "Garde de chien en visites à domicile",
-    },
-    {
-      slug: "visites-chat-vannes",
-      label: "Garde de chat en visites à domicile",
-    },
+    { slug: "visites-chien-vannes", label: "Visites à domicile pour chien" },
+    { slug: "visites-chat-vannes", label: "Visites à domicile pour chat" },
   ],
 };

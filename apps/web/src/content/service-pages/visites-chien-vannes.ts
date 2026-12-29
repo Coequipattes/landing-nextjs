@@ -4,11 +4,11 @@ import type { ServicePageData } from "./types";
 // (intro, bénéfices, FAQ, CTA) doit être relu avant publication.
 export const visitesChienVannes: ServicePageData = {
   slug: "visites-chien-vannes",
-  metaTitle: "Garde de chien à Vannes · Visites à domicile | Co'équi'pattes",
+  metaTitle: "Visites à domicile pour chien à Vannes | Co'équi'pattes",
   metaDescription:
-    "Garde de chien à Vannes pendant vos absences. Visites à domicile, promenades, suivi photo quotidien. Pré-visite gratuite.",
+    "Pendant votre absence, je passe chez vous à Vannes sortir, nourrir et câliner votre chien. Visites de 15 min à 1 h, suivi photo, pré-visite gratuite.",
   hero: {
-    h1: "Garde de chien à Vannes\u00a0: visites à domicile",
+    h1: "Visites à domicile pour chien à Vannes",
     baseline:
       "Des visites de 15 min à 1 h chez vous pendant vos absences : votre chien reste dans son environnement, avec ses repères et un suivi à chaque passage.",
     image: "/assets/visite_chien_domicile.webp",
@@ -62,6 +62,10 @@ export const visitesChienVannes: ServicePageData = {
   },
   faq: [
     {
+      q: "Quelle différence avec la garde à domicile ?",
+      a: "Pour une visite, je passe chez vous de 15 min à 1 h, une ou plusieurs fois par jour, puis je repars. Pour une garde à domicile, je m'installe chez vous et j'y dors pendant toute votre absence.",
+    },
+    {
       q: "Combien de visites par jour proposez-vous ?",
       a: "Jusqu'à 5 visites par jour, selon les besoins de votre chien : un chiot, un chien âgé ou sous traitement demande un rythme plus soutenu. Le nombre se décide avec vous.",
     },
@@ -78,16 +82,16 @@ export const visitesChienVannes: ServicePageData = {
       a: "Je suis en mesure de conduire votre chien chez son vétérinaire habituel ou chez mon vétérinaire sanitaire.",
     },
     {
-      q: "Pouvez-vous garder un chiot ?",
+      q: "Vous occupez-vous des chiots ?",
       a: "Oui, c'est tout à fait possible. Un chiot demande simplement des passages plus fréquents (propreté, repas fractionnés, sociabilisation).",
     },
   ],
   testimonialKeywords: ["chien", "garde", "vacances", "absence", "promenade"],
   serviceSchema: {
-    name: "Garde de chien à domicile à Vannes",
+    name: "Visites à domicile pour chien à Vannes",
     serviceType: "Dog sitting",
     description:
-      "Garde de chien à domicile à Vannes et alentours pendant vos absences : visites quotidiennes, promenades, suivi photo, pré-visite gratuite.",
+      "Visites à domicile pour chien à Vannes et alentours pendant vos absences : sorties, repas, jeux, suivi photo, pré-visite gratuite.",
   },
   cta: {
     headline: "Partez sereinement",
@@ -95,9 +99,10 @@ export const visitesChienVannes: ServicePageData = {
   },
   related: [
     { slug: "promenade-chien-vannes", label: "Promeneuse de chien à Vannes" },
+    { slug: "visites-chat-vannes", label: "Visites à domicile pour chat" },
     {
-      slug: "visites-chat-vannes",
-      label: "Garde de chat en visites à domicile",
+      slug: "garde-a-domicile-vannes",
+      label: "Garde à domicile, je dors sur place",
     },
   ],
 };
