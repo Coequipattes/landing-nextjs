@@ -8,13 +8,13 @@ import { SectionHeader } from "@/components/public/section-header";
 import { ServicesHub } from "@/components/public/services-hub";
 import { Testimonials } from "@/components/public/testimonials";
 import { env } from "@/lib/env";
-import { getGalleryItems } from "@/lib/gallery";
+import { getSizedGalleryItems } from "@/lib/gallery";
 import { getReviews } from "@/lib/google-reviews";
 import { pageHead } from "@/lib/service-head";
 
 const getHomeData = createServerFn({ method: "GET" }).handler(async () => {
   const [gallery, reviews] = await Promise.all([
-    getGalleryItems(),
+    getSizedGalleryItems(),
     getReviews(),
   ]);
   return { gallery, reviews };

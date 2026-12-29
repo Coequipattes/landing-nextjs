@@ -1,10 +1,16 @@
 import { readFile, writeFile, unlink, mkdir } from "node:fs/promises";
 import path from "node:path";
+import { imageSizeFromFile } from "image-size/fromFile";
 
 export type GalleryItem = {
   src: string;
   title: string;
   category: string;
+};
+
+export type SizedGalleryItem = GalleryItem & {
+  width?: number;
+  height?: number;
 };
 
 const DATA_PATH = path.join(process.cwd(), "src/data/gallery.json");
@@ -21,6 +27,42 @@ export async function getGalleryItems(): Promise<GalleryItem[]> {
     }
     throw err;
   }
+}
+
+// Un fichier uploadé n'est jamais modifié (nom unique) : on ne le mesure qu'une fois.
+const sizeCache = new Map<string, { width: number; height: number }>();
+
+async function readImageSize(src: string) {
+  const cached = sizeCache.get(src);
+  if (cached) return cached;
+  try {
+    const { width, height, orientation } = await imageSizeFromFile(
+      path.join(process.cwd(), "public", src),
+    );
+    // Orientation EXIF 5 à 8 : le navigateur affiche la photo tournée de 90°.
+    const size =
+      orientation && orientation >= 5
+        ? { width: height, height: width }
+        : { width, height };
+    sizeCache.set(src, size);
+    return size;
+  } catch (err) {
+    console.warn(`dimensions illisibles pour ${src}`, err);
+    return {};
+  }
+}
+
+// Les vraies dimensions réservent la bonne place avant le chargement. Sans
+// elles, la page s'allonge pendant le défilement et les ancres (#contact)
+// s'arrêtent trop tôt.
+export async function getSizedGalleryItems(): Promise<SizedGalleryItem[]> {
+  const items = await getGalleryItems();
+  return Promise.all(
+    items.map(async (item) => ({
+      ...item,
+      ...(await readImageSize(item.src)),
+    })),
+  );
 }
 
 export async function saveGalleryItems(items: GalleryItem[]) {
