@@ -12,8 +12,8 @@ export function ServiceBenefits({ data }: { data: ServicePageData }) {
         />
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
           {data.benefits.map((b) => (
-            <Card key={b.title} className="p-6 md:p-8">
-              <h3 className="text-xl font-semibold text-foreground mb-3">
+            <Card key={b.title} className="gap-3 p-6 md:p-8">
+              <h3 className="font-display text-xl text-foreground">
                 {b.title}
               </h3>
               <p className="text-muted-foreground leading-[1.7]">

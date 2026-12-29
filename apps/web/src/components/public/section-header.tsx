@@ -12,8 +12,8 @@ export function SectionHeader({
   const Label = title ? "div" : "h2";
 
   return (
-    <div className="text-center mb-16 md:mb-20">
-      <div className="inline-flex items-center gap-3 mb-5">
+    <div className="text-center mb-10 md:mb-14">
+      <div className="inline-flex items-center gap-3 mb-4">
         <span className="block w-8 h-px bg-primary/40" />
         <Label className="text-[0.8rem] uppercase tracking-[4px] text-primary font-semibold">
           {label}
@@ -21,12 +21,12 @@ export function SectionHeader({
         <span className="block w-8 h-px bg-primary/40" />
       </div>
       {title && (
-        <h2 className="font-display text-2xl md:text-[3rem] font-bold text-foreground mb-5 leading-[1.2]">
+        <h2 className="font-display text-[1.75rem] md:text-[3rem] font-bold text-foreground leading-[1.2] text-balance">
           {title}
         </h2>
       )}
       {subtitle && (
-        <p className="text-[1.15rem] text-muted-foreground max-w-[700px] mx-auto leading-[1.7]">
+        <p className="mt-4 md:mt-5 text-base md:text-[1.15rem] text-muted-foreground max-w-[700px] mx-auto leading-[1.7] text-balance">
           {subtitle}
         </p>
       )}

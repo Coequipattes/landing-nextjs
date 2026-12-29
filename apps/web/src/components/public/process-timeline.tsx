@@ -64,7 +64,7 @@ export function ProcessTimeline() {
             <FileCheck strokeWidth={1.8} aria-hidden="true" />
           </IconMedallion>
           <div>
-            <h3 className="text-xl font-semibold text-foreground mb-2">
+            <h3 className="font-display text-xl text-foreground mb-2">
               Un contrat détaillé pour chaque prestation
             </h3>
             <p className="text-muted-foreground leading-[1.7]">
@@ -89,7 +89,7 @@ export function ProcessTimeline() {
                 {index + 1}
               </IconMedallion>
               <div className="pt-1.5">
-                <h3 className="text-lg font-semibold text-foreground mb-1">
+                <h3 className="font-display text-lg text-foreground mb-1">
                   {step.title}
                 </h3>
                 <p className="text-muted-foreground leading-[1.7]">

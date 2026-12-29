@@ -77,10 +77,10 @@ export function Hero() {
         className="absolute inset-0 bg-[radial-gradient(ellipse_at_20%_80%,var(--blush)_0%,transparent_55%),radial-gradient(ellipse_at_85%_15%,var(--blush)_0%,transparent_50%),var(--background)]"
       />
 
-      <div className="relative z-10 w-full max-w-[1200px] mx-auto px-6 lg:px-16">
-        <div className="lg:grid lg:grid-cols-12 lg:gap-16 lg:items-center lg:pt-[100px] lg:pb-16">
+      <div className="relative z-10 w-full px-6">
+        <div className="mx-auto max-w-[1200px] lg:grid lg:grid-cols-12 lg:gap-16 lg:items-center lg:pt-[100px] lg:pb-16">
           {/* Colonne image — mobile : image, h1 et actions dès le premier écran */}
-          <div className="lg:col-span-5 lg:order-2 animate-[fadeInUp_0.9s_var(--transition)]">
+          <div className="lg:col-span-5 lg:order-2">
             <div className="relative flex flex-col items-center gap-5 pt-[104px] pb-14 lg:block lg:pt-0 lg:pb-0 lg:gap-0">
               <div className="w-full max-w-[190px] sm:max-w-[300px] lg:max-w-none">
                 <MediaFrame
@@ -108,9 +108,9 @@ export function Hero() {
                 </p>
                 <h1 className="font-display leading-[1.05]">
                   <span className="block text-primary text-5xl">Manon</span>
-                  <span className="block text-foreground text-xl font-normal mt-3 leading-snug">
-                    Votre partenaire équestre et animalier
-                    <br /> dans la région Vannetaise
+                  <span className="block text-foreground text-xl font-normal mt-3 leading-snug text-balance">
+                    Votre partenaire équestre et animalier dans la région
+                    Vannetaise
                   </span>
                 </h1>
                 <HeroActions className="mt-7" />
@@ -119,7 +119,7 @@ export function Hero() {
           </div>
 
           {/* Colonne texte */}
-          <div className="lg:col-span-7 lg:order-1 text-center lg:text-left pb-16 lg:pb-0 animate-[fadeInUp_1.1s_var(--transition)]">
+          <div className="lg:col-span-7 lg:order-1 text-center lg:text-left pb-16 lg:pb-0">
             {/* H1 — desktop uniquement */}
             <div className="hidden lg:block mb-7">
               <p className="font-accent text-primary text-3xl mb-3">
@@ -137,10 +137,10 @@ export function Hero() {
             </div>
 
             <div className="max-w-[600px] mx-auto lg:mx-0 lg:mb-7">
-              <h2 className="font-display text-xl md:text-2xl text-primary mb-4 md:mb-5 lg:mb-4">
+              <h2 className="font-display text-2xl text-primary text-balance mb-4 md:mb-5 lg:mb-4">
                 Une approche douce, humaine et passionnée
               </h2>
-              <p className="text-base md:text-[1.05rem] text-foreground/90 leading-[1.8] mb-4 text-justify lg:text-left hyphens-auto">
+              <p className="text-base md:text-[1.05rem] text-foreground/90 leading-[1.8] mb-4 text-left">
                 Pour vos animaux de compagnie, je deviens votre{" "}
                 <strong className="text-primary font-semibold">
                   relais de confiance
@@ -154,7 +154,7 @@ export function Hero() {
                   les siens.
                 </strong>
               </p>
-              <p className="text-base md:text-[1.05rem] text-foreground/90 leading-[1.8] text-justify lg:text-left hyphens-auto">
+              <p className="text-base md:text-[1.05rem] text-foreground/90 leading-[1.8] text-left">
                 Côté équitation, j&apos;accompagne cavaliers et cavalières de
                 tous niveaux dans une approche{" "}
                 <strong className="text-primary font-semibold">
@@ -177,7 +177,7 @@ export function Hero() {
       {/* Scroll indicator — desktop uniquement, ancré en bas de la section */}
       <div
         aria-hidden="true"
-        className={`absolute bottom-4 left-1/2 -translate-x-1/2 hidden lg:block animate-bounce transition-opacity duration-500 ${arrowVisible ? "opacity-100" : "opacity-0 pointer-events-none"}`}
+        className={`absolute bottom-4 left-1/2 -translate-x-1/2 hidden lg:block transition-opacity duration-500 ${arrowVisible ? "opacity-100" : "opacity-0 pointer-events-none"}`}
       >
         <ScrollArrow />
       </div>

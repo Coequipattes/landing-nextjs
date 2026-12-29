@@ -1,5 +1,6 @@
 import * as React from "react";
 
+import { cn } from "../lib/utils";
 import { Card } from "./card";
 import { IconMedallion } from "./icon-medallion";
 
@@ -29,9 +30,12 @@ function InfoCard({
   );
 
   return (
-    <Card interactive={Boolean(href)} className={className}>
+    <Card interactive={Boolean(href)} className={cn("relative", className)}>
       {href ? (
-        <a href={href} className="block">
+        <a
+          href={href}
+          className="block after:absolute after:inset-0 after:rounded-2xl after:content-['']"
+        >
           {body}
         </a>
       ) : (
