@@ -41,9 +41,12 @@ function ServiceCard({
         <a
           href={href}
           onClick={onCtaClick}
-          className="inline-flex items-center gap-1.5 rounded-2xl text-sm font-semibold text-primary after:absolute after:inset-0 after:rounded-2xl after:content-['']"
+          className="inline-flex items-center gap-1.5 rounded-2xl text-sm font-semibold text-primary after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-ring after:content-['']"
         >
-          {cta}
+          <span>
+            {cta}
+            <span className="sr-only"> : {title}</span>
+          </span>
           <span
             aria-hidden="true"
             className="transition-transform duration-200 group-hover:translate-x-1"

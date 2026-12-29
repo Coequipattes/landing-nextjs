@@ -33,7 +33,7 @@ export function Footer() {
               href={href}
               target="_blank"
               rel="noopener noreferrer me"
-              aria-label={label}
+              aria-label={`${label} (nouvel onglet)`}
               className="flex h-10 w-10 items-center justify-center rounded-full border border-primary/30 text-primary transition-colors hover:bg-primary/10"
             >
               <Icon className="h-5 w-5" aria-hidden="true" />
@@ -42,9 +42,9 @@ export function Footer() {
         </div>
 
         <div className="mb-10">
-          <div className="text-[0.75rem] uppercase tracking-[3px] text-primary font-semibold mb-4">
+          <h2 className="text-[0.75rem] uppercase tracking-[3px] text-primary font-semibold mb-4">
             Mes services
-          </div>
+          </h2>
           <ul className="flex justify-center gap-x-6 gap-y-2 flex-wrap">
             {serviceLinks.map((s) => (
               <li key={s.slug}>
@@ -60,9 +60,9 @@ export function Footer() {
         </div>
 
         <div className="mb-10">
-          <div className="text-[0.75rem] uppercase tracking-[3px] text-primary font-semibold mb-4">
+          <h2 className="text-[0.75rem] uppercase tracking-[3px] text-primary font-semibold mb-4">
             Zones d&apos;intervention
-          </div>
+          </h2>
           <p className="text-muted-foreground text-sm max-w-[640px] mx-auto leading-relaxed">
             {COVERAGE.city} et alentours :{" "}
             {COVERAGE.communes.filter((c) => c !== COVERAGE.city).join(", ")} et
@@ -75,7 +75,7 @@ export function Footer() {
             &copy; {new Date().getFullYear()} Co'équi'pattes — Manon Millot —
             Tous droits réservés
           </p>
-          <p className="text-muted-foreground/70">
+          <p className="text-muted-foreground">
             Entreprise individuelle — SIRET 90417432300025 — 4 rue Tamara de
             Lempicka, 56000 Vannes
             <br />

@@ -6,7 +6,7 @@
 - Monorepo pnpm : `apps/web` (**TanStack Start**, React 19, Vite 8, Tailwind v4, file-router) + `packages/ui` (`@coequipattes/ui`, design system).
 - **Design system = shadcn/ui.** Tokens = source unique dans `packages/ui/src/styles/globals.css` ; `apps/web/src/styles.css` importe `@coequipattes/ui/globals.css` (+ les polices via `@import`).
 - Ajouter un composant : `cd apps/web && pnpm dlx shadcn@latest add <x>` (routé vers `packages/ui` via `components.json`).
-- Composants DS existants : `Button`, `ToggleChip`, `Select`. Importer via `@coequipattes/ui/components/<x>`.
+- Composants DS existants : `Button`, `ToggleChip`, `Select`, `NativeSelect`. Importer via `@coequipattes/ui/components/<x>`.
 - Routes : file-based dans `apps/web/src/routes/` (layout pathless `_public` pour Nav/Footer/JsonLd ; `admin/` séparé). Régénérer l'arbre : `pnpm --filter web generate-routes`.
 - Avant un changement TanStack (Router/Start/Vite/server fn/route) : `pnpm dlx @tanstack/intent list` puis `... load <pkg>#<skill>` — suivre la guidance shippée plutôt que deviner.
 
@@ -37,6 +37,14 @@
 - `src/content/service-links.ts` = liste unique des pages de service (menu, footer, sujets du formulaire). Ajouter une page de service = l'ajouter ici aussi.
 - Les cartes de tarif préremplissent le formulaire via `requestContact()` (`src/lib/contact-request.ts`).
 - **Resend ne lève pas d'exception** : toujours lire `error` dans sa réponse, sinon un envoi refusé s'affiche comme réussi.
+
+## Performance & accessibilité
+- **Contraste AA obligatoire** : `--rose` (#bd2766) est le rose le plus clair qui passe 4.5:1 comme texte sur blanc, crème, surface-2, blush et `primary/15`. Ne pas l'éclaircir sans revérifier ces fonds. Contour des champs = `--field` (3:1).
+- **Polices auto-hébergées** via `@fontsource-variable/*` (plus de Google Fonts). Fraunces + Hanken préchargées dans `__root.tsx`, polices de repli recalées dans `styles.css`.
+- **Photos des pages** : passer par `ResponsiveImage` ; après ajout/remplacement d'une photo, `pnpm --filter web images` régénère `public/assets/responsive/` + `src/content/responsive-images.ts`.
+- **Cache** (`vite.config.ts`) : build Vite dans `/_build/` (haché, `immutable`), `/assets/` et `/logo/` = 7 jours, donc **renommer** un fichier remplacé. JS/CSS précompressés en br/gzip ; le HTML SSR, lui, doit être compressé par Caddy (`encode zstd gzip`).
+- Pages publiques : `NativeSelect` plutôt que `Select` (Radix, ~70 Ko de JS).
+- Animations : `prefers-reduced-motion` géré globalement dans `styles.css` ; tout mouvement continu doit pouvoir être mis en pause.
 
 ## Déploiement
 - **Build & serve** : `pnpm build` (Vite) → serveur Node autonome Nitro `apps/web/.output/server/index.mjs`. `pnpm --filter web start` = `node .output/server/index.mjs` (remplace l'ex `output: standalone` + `next start`). Preset Nitro dans `apps/web/vite.config.ts`.

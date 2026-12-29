@@ -62,7 +62,10 @@ function PriceCard({
       )}
       <Button asChild className="mt-auto w-full">
         <a href={href} onClick={onCtaClick}>
-          {ctaLabel}
+          <span>
+            {ctaLabel}
+            <span className="sr-only"> : {title}</span>
+          </span>
         </a>
       </Button>
     </Card>

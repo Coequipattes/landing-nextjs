@@ -1,13 +1,7 @@
 import { Button } from "@coequipattes/ui/components/button";
 import { InfoCard } from "@coequipattes/ui/components/info-card";
 import { Input } from "@coequipattes/ui/components/input";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@coequipattes/ui/components/select";
+import { NativeSelect } from "@coequipattes/ui/components/native-select";
 import { Textarea } from "@coequipattes/ui/components/textarea";
 import { Mail, MapPin, Phone, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
@@ -190,27 +184,23 @@ export function Contact({ serviceSlug }: { serviceSlug?: string }) {
                   <FieldLabel htmlFor="contact-subject">
                     Votre besoin
                   </FieldLabel>
-                  <Select
+                  <NativeSelect
+                    id="contact-subject"
                     value={topic}
-                    onValueChange={(value) => {
-                      setTopic(value);
+                    onChange={(e) => {
+                      setTopic(e.target.value);
                       setOffer("");
                     }}
                   >
-                    <SelectTrigger
-                      id="contact-subject"
-                      className={`w-full data-[size=default]:h-11 ${fieldText}`}
-                    >
-                      <SelectValue placeholder="Choisissez un service" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {contactTopics.map((option) => (
-                        <SelectItem key={option} value={option}>
-                          {option}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
+                    <option value="" disabled>
+                      Choisissez un service
+                    </option>
+                    {contactTopics.map((option) => (
+                      <option key={option} value={option}>
+                        {option}
+                      </option>
+                    ))}
+                  </NativeSelect>
                   {offer && (
                     <p className="mt-3 inline-flex items-center gap-1 rounded-full bg-blush pl-4 text-sm text-foreground">
                       Votre choix : {offer}

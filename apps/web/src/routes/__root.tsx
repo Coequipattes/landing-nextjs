@@ -6,6 +6,8 @@ import { ArrowRight, PawPrint } from "lucide-react";
 import { Button } from "@coequipattes/ui/components/button";
 import { initAnalyticsTracking } from "@/lib/analytics";
 
+import frauncesUrl from "@fontsource-variable/fraunces/files/fraunces-latin-opsz-normal.woff2?url";
+import hankenUrl from "@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2?url";
 import appCss from "../styles.css?url";
 
 const SITE_NAME = "Co'équi'pattes";
@@ -22,6 +24,13 @@ export const Route = createRootRoute({
       { property: "og:site_name", content: SITE_NAME },
     ],
     links: [
+      ...[frauncesUrl, hankenUrl].map((href) => ({
+        rel: "preload",
+        href,
+        as: "font",
+        type: "font/woff2",
+        crossOrigin: "anonymous" as const,
+      })),
       { rel: "stylesheet", href: appCss },
       { rel: "icon", href: "/favicon.ico", sizes: "any" },
       { rel: "icon", href: "/icon.svg", type: "image/svg+xml" },

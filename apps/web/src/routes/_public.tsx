@@ -22,8 +22,14 @@ function PublicLayout() {
   return (
     <>
       <JsonLd />
+      <a
+        href="#contenu"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-primary focus:px-5 focus:py-3 focus:font-semibold focus:text-primary-foreground"
+      >
+        Aller au contenu
+      </a>
       <Nav />
-      <main>
+      <main id="contenu" tabIndex={-1} className="outline-none">
         <Outlet />
       </main>
       <Footer />

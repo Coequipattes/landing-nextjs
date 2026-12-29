@@ -111,20 +111,13 @@ function ServicesMenu({ pathname }: { pathname: string }) {
   );
 }
 
-function scrollToSection(hash: string) {
-  const el = document.getElementById(hash);
-  if (!el) return;
-  const navHeight = 80;
-  const top = el.getBoundingClientRect().top + window.scrollY - navHeight;
-  window.scrollTo({ top, behavior: "smooth" });
-}
-
 export function Nav() {
   const pathname = useLocation({ select: (l) => l.pathname });
   const isHome = pathname === "/";
   const hrefFor = (hash: string) => (isHome ? `#${hash}` : `/#${hash}`);
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 50);
@@ -134,13 +127,22 @@ export function Nav() {
 
   useEffect(() => {
     document.body.style.overflow = menuOpen ? "hidden" : "";
+    if (!menuOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setMenuOpen(false);
+      toggleRef.current?.focus();
+    };
+    document.addEventListener("keydown", onKeyDown);
     return () => {
+      document.removeEventListener("keydown", onKeyDown);
       document.body.style.overflow = "";
     };
   }, [menuOpen]);
 
   return (
     <nav
+      aria-label="Navigation principale"
       className={`fixed top-0 w-full px-6 z-50 border-b border-border backdrop-blur-[20px] transition-all duration-400 ${
         scrolled
           ? "bg-background/95 shadow-[0_4px_30px_rgba(58,46,38,0.08)]"
@@ -159,25 +161,12 @@ export function Nav() {
           <ServicesMenu pathname={pathname} />
           {links.map((link) => (
             <li key={link.hash}>
-              {isHome ? (
-                <a
-                  href={`#${link.hash}`}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    scrollToSection(link.hash);
-                  }}
-                  className="text-foreground text-[0.88rem] font-medium tracking-[0.5px] uppercase relative hover:text-primary transition-colors duration-300 after:content-[''] after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-[2px] after:bg-primary after:transition-[width] after:duration-300 hover:after:w-full"
-                >
-                  {link.label}
-                </a>
-              ) : (
-                <a
-                  href={hrefFor(link.hash)}
-                  className="text-foreground text-[0.88rem] font-medium tracking-[0.5px] uppercase relative hover:text-primary transition-colors duration-300 after:content-[''] after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-[2px] after:bg-primary after:transition-[width] after:duration-300 hover:after:w-full"
-                >
-                  {link.label}
-                </a>
-              )}
+              <a
+                href={hrefFor(link.hash)}
+                className="text-foreground text-[0.88rem] font-medium tracking-[0.5px] uppercase relative hover:text-primary transition-colors duration-300 after:content-[''] after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-[2px] after:bg-primary after:transition-[width] after:duration-300 hover:after:w-full"
+              >
+                {link.label}
+              </a>
             </li>
           ))}
           <li>
@@ -192,11 +181,9 @@ export function Nav() {
           type="button"
           className="flex md:hidden flex-col gap-[5px] cursor-pointer z-[1001] p-3 -mr-3 touch-manipulation select-none"
           onClick={() => setMenuOpen((v) => !v)}
-          onTouchEnd={(e) => {
-            e.preventDefault();
-            setMenuOpen((v) => !v);
-          }}
-          aria-label="Menu"
+          ref={toggleRef}
+          aria-label={menuOpen ? "Fermer le menu" : "Ouvrir le menu"}
+          aria-controls="menu-mobile"
           aria-expanded={menuOpen}
         >
           <span
@@ -218,6 +205,7 @@ export function Nav() {
 
         {/* Mobile menu */}
         <div
+          id="menu-mobile"
           className={`md:hidden fixed top-[72px] left-0 w-full h-[calc(100dvh-72px)] overflow-y-auto overscroll-contain bg-background transition-[opacity,visibility] duration-200 z-50 ${
             menuOpen
               ? "visible opacity-100 pointer-events-auto"
@@ -234,12 +222,7 @@ export function Nav() {
                 <li key={link.hash}>
                   <a
                     href={hrefFor(link.hash)}
-                    onClick={(e) => {
-                      setMenuOpen(false);
-                      if (!isHome) return;
-                      e.preventDefault();
-                      setTimeout(() => scrollToSection(link.hash), 220);
-                    }}
+                    onClick={() => setMenuOpen(false)}
                     className="flex min-h-11 items-center text-muted-foreground transition-colors hover:text-primary"
                   >
                     {link.label}

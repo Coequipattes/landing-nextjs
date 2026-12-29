@@ -9,6 +9,7 @@ export function SectionHeader({
   title?: ReactNode;
   subtitle?: string;
 }) {
+  // Sans titre, le libellé devient le titre de section (jamais de <h2> vide).
   const Label = title ? "div" : "h2";
 
   return (

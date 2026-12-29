@@ -34,7 +34,7 @@ function InfoCard({
       {href ? (
         <a
           href={href}
-          className="block after:absolute after:inset-0 after:rounded-2xl after:content-['']"
+          className="block after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-ring after:content-['']"
         >
           {body}
         </a>

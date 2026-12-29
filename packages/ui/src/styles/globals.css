@@ -20,10 +20,11 @@
   --surface-2: #f5ece3; /* fonds doux alternés */
   --brown: #3a2e26; /* texte principal (chaud, pas noir froid) */
   --taupe: #6b5a49; /* texte secondaire (assez foncé pour AA sur crème) */
-  --rose: #e05b8a; /* action (rose profond, lisible sur crème) */
-  --rose-strong: #c9426f; /* rose action au hover */
+  --rose: #bd2766; /* action (rose profond, AA 4.5:1 sur crème, surface-2, blush et blanc) */
+  --rose-strong: #941d4f; /* rose action au hover */
   --blush: #ffe1ec; /* fonds doux roses */
   --line: #efe3d8; /* bordures douces */
+  --field: #948677; /* contour des champs (3:1 sur blanc et crème) */
 
   --ease-brand: cubic-bezier(0.4, 0, 0.2, 1);
 
@@ -47,7 +48,7 @@
   --accent-foreground: var(--rose-strong);
   --destructive: #e5484d;
   --border: var(--line);
-  --input: var(--line);
+  --input: var(--field);
   --ring: var(--rose);
 
   /* -----------------------------------------------------------------------
@@ -106,5 +107,9 @@
 @layer base {
   * {
     @apply border-border outline-ring/50;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
   }
 }

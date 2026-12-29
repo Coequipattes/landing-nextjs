@@ -36,7 +36,7 @@ function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50 px-4">
+    <main className="min-h-screen flex items-center justify-center bg-gray-50 px-4">
       <div className="w-full max-w-sm">
         <h1 className="text-2xl font-bold text-center mb-8 text-gray-900">
           Administration
@@ -47,30 +47,43 @@ function LoginPage() {
           className="bg-white rounded-xl shadow-sm border border-gray-200 p-8 space-y-5"
         >
           {error && (
-            <div className="bg-red-50 text-red-600 px-4 py-2 rounded-lg text-sm">
+            <div
+              role="alert"
+              className="bg-red-50 text-red-700 px-4 py-2 rounded-lg text-sm"
+            >
               {error}
             </div>
           )}
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
+            <label
+              htmlFor="login-email"
+              className="block text-sm font-medium text-gray-700 mb-1"
+            >
               Email
             </label>
             <input
+              id="login-email"
               type="email"
               name="email"
+              autoComplete="username"
               required
               className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-pink-300 focus:border-pink-400 outline-none"
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
+            <label
+              htmlFor="login-password"
+              className="block text-sm font-medium text-gray-700 mb-1"
+            >
               Mot de passe
             </label>
             <input
+              id="login-password"
               type="password"
               name="password"
+              autoComplete="current-password"
               required
               className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-pink-300 focus:border-pink-400 outline-none"
             />
@@ -79,12 +92,12 @@ function LoginPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-pink-500 text-white py-2.5 rounded-lg font-medium text-sm hover:bg-pink-600 transition-colors disabled:opacity-50"
+            className="w-full bg-pink-700 text-white py-2.5 rounded-lg font-medium text-sm hover:bg-pink-800 transition-colors disabled:opacity-50"
           >
             {loading ? "Connexion..." : "Se connecter"}
           </button>
         </form>
       </div>
-    </div>
+    </main>
   );
 }

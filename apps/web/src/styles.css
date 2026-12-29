@@ -1,23 +1,64 @@
-/* Fonts — replaces next/font/google. The design system (globals.css) maps
-   --font-sans/-display/-accent onto these three CSS variables. */
-@import url("https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Fraunces:opsz,wght@9..144,400..700&family=Hanken+Grotesk:wght@100..900&display=swap");
+/* Polices auto-hébergées (fontsource) : aucune requête vers Google, et plus de
+   feuille de style tierce bloquante. Les deux polices visibles au premier écran
+   sont préchargées dans __root.tsx. Le design system (globals.css) mappe
+   --font-sans/-display/-accent sur les trois variables CSS ci-dessous. */
+@import "@fontsource-variable/fraunces/opsz.css";
+@import "@fontsource-variable/hanken-grotesk";
+@import "@fontsource-variable/caveat";
 
 @import "@coequipattes/ui/globals.css";
 
 /* Make sure Tailwind scans the app's own source for utility classes. */
 @source "./";
 
+/* Polices de repli recalées sur les métriques des vraies polices : le texte ne
+   bouge pas quand elles arrivent. Valeurs calculées avec @capsizecss/metrics. */
+@font-face {
+  font-family: "Fraunces Fallback";
+  src: local("Georgia");
+  size-adjust: 105.2%;
+  ascent-override: 92.96%;
+  descent-override: 24.24%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Hanken Grotesk Fallback";
+  src: local("Arial");
+  size-adjust: 100.94%;
+  ascent-override: 99.07%;
+  descent-override: 30.02%;
+  line-gap-override: 0%;
+}
+
 :root {
-  --font-hanken: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
-  --font-fraunces: "Fraunces", Georgia, "Times New Roman", serif;
-  --font-caveat: "Caveat", ui-sans-serif, cursive;
+  --font-hanken:
+    "Hanken Grotesk Variable", "Hanken Grotesk Fallback", ui-sans-serif,
+    system-ui, sans-serif;
+  --font-fraunces:
+    "Fraunces Variable", "Fraunces Fallback", Georgia, "Times New Roman", serif;
+  --font-caveat: "Caveat Variable", ui-sans-serif, cursive;
 }
 
 /* App-specific chrome (tokens live in @coequipattes/ui). */
 
 html {
-  scroll-behavior: smooth;
   scroll-padding-top: 80px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 html::before {
@@ -102,6 +143,37 @@ body {
   to {
     transform: scale(1);
     opacity: 1;
+  }
+}
+
+/* Bandeau d'avis : animation 100 % CSS (compositeur), en pause au survol, au
+   focus et via le bouton. Sans animation, la rangée se parcourt au défilement. */
+.marquee-row {
+  overflow-x: auto;
+}
+.marquee-track {
+  width: max-content;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .marquee-row {
+    overflow-x: hidden;
+  }
+  .marquee-track {
+    animation: marquee-left var(--marquee-duration) linear infinite;
+  }
+  .marquee-track[data-direction="right"] {
+    animation-name: marquee-right;
+  }
+  .marquee-row:hover .marquee-track,
+  .marquee-row:focus-within .marquee-track,
+  .marquee-track[data-paused="true"] {
+    animation-play-state: paused;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-copy,
+  .marquee-toggle {
+    display: none;
   }
 }
 
