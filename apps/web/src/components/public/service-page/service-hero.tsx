@@ -3,6 +3,7 @@ import { MediaFrame } from "@coequipattes/ui/components/media-frame";
 import { getServiceLink } from "@/content/service-links";
 import type { ServicePageData } from "@/content/service-pages/types";
 import { TrustLine } from "../trust-line";
+import { ServiceBreadcrumb } from "./service-breadcrumb";
 
 export function ServiceHero({ data }: { data: ServicePageData }) {
   const { h1, baseline, image, imageAlt, imageFocus } = data.hero;
@@ -14,6 +15,7 @@ export function ServiceHero({ data }: { data: ServicePageData }) {
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_20%_80%,var(--blush)_0%,transparent_55%),radial-gradient(ellipse_at_80%_20%,var(--blush)_0%,transparent_50%),var(--background)]" />
       <div className="max-w-[1200px] mx-auto relative grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-15 items-center">
         <div>
+          <ServiceBreadcrumb data={data} />
           <h1 className="font-display text-3xl md:text-[3rem] font-bold text-foreground mb-5 leading-[1.15]">
             {h1}
           </h1>

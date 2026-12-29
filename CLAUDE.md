@@ -17,6 +17,13 @@
 - Redirections 301 de l'ex-`next.config.ts` → routes `beforeLoad` + `redirect({statusCode:301})` (`/garde-{chien,chat}-vannes` → `/visites-...`).
 - Validé : `typecheck` + `build` + runtime (serveur Nitro + image Docker) verts.
 
+## SEO technique
+- **Indexation** : `__root.tsx` est en `noindex` par défaut (404, admin) ; le layout `_public` passe en `index`. Une page à indexer va donc sous `_public/`.
+- **Head** : passer par `pageHead()` / `serviceHead()` (`src/lib/service-head.ts`), qui posent title, description, canonical, OG et Twitter ensemble.
+- **JSON-LD** : prix dérivés de `content/pricing-data.ts` via `src/lib/structured-data.ts`, jamais en dur. Pas de `Review`/`AggregateRating` : Google exclut des étoiles les avis publiés par l'entreprise sur elle-même et interdit d'agréger ceux d'un autre site.
+- **Sitemap** : pas de `lastmod` tant qu'aucune vraie date de modification n'est suivie.
+- **Redirections 301** des anciens liens courts (`/qr`, `/google`...) et du slash final : `src/start.ts`.
+
 ## Marque & design → voir `packages/ui/BRAND.md` (north-star)
 - **Mood** : chaleureux, rassurant, doux, personnel/artisanal, soigné. But : **« rassurer, pas impressionner »**.
 - **Direction visuelle : clair chaleureux** (fond crème, texte brun, rose profond = action, blush = fonds doux). Virage depuis l'ancien dark-first néon. **Rose = accent signature unique** (pas de terracotta/caramel — c'est le cliché AI à éviter).

@@ -177,3 +177,10 @@ export function getPriceCardBySlug(slug: string): PriceCard | undefined {
     gardeADomicileCard,
   ].find((c) => c.slug === slug);
 }
+
+// "13,60€" -> 13.6
+export function parsePrice(price: string): number {
+  const value = Number.parseFloat(price.replace(",", "."));
+  if (Number.isNaN(value)) throw new Error(`Prix illisible : ${price}`);
+  return value;
+}
