@@ -8,7 +8,7 @@ export const visitesChatVannes: ServicePageData = {
   metaDescription:
     "Garde de chat à Vannes : votre chat reste chez lui. Visites à domicile, alimentation, jeux, suivi photo. Pré-visite gratuite.",
   hero: {
-    h1: "Visites à domicile pour chat à Vannes",
+    h1: "Garde de chat à Vannes\u00a0: visites à domicile",
     baseline:
       "Des visites de 15 min à 1 h chez vous pendant vos absences : votre chat reste sur son territoire, avec ses repères et ses habitudes.",
     image: "/assets/visite_chat_domicile.webp",
@@ -94,7 +94,10 @@ export const visitesChatVannes: ServicePageData = {
     subline: "Il reste chez lui, dans ses repères",
   },
   related: [
-    { slug: "visites-chien-vannes", label: "Visites à domicile pour chien" },
-    { slug: "promenade-chien-vannes", label: "Promenades de chien à Vannes" },
+    {
+      slug: "visites-chien-vannes",
+      label: "Garde de chien en visites à domicile",
+    },
+    { slug: "promenade-chien-vannes", label: "Promeneuse de chien à Vannes" },
   ],
 };
