@@ -22,6 +22,7 @@ export const Route = createFileRoute("/post-parrainage-d")({
               flexDirection: "column",
               justifyContent: "space-between",
               padding: "64px 72px 60px",
+              boxSizing: "border-box",
               position: "relative",
               overflow: "hidden",
             }}

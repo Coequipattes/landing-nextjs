@@ -7,3 +7,9 @@ allowBuilds:
   lightningcss: true
   sharp: true
   unrs-resolver: false
+# Correctifs de sécurité que nitropack et @tailwindcss/typography ne tirent pas
+# encore. À retirer dès que `pnpm audit` reste vide sans eux.
+overrides:
+  '@mapbox/node-pre-gyp>tar': ^8.0.2
+  '@tailwindcss/typography>postcss-selector-parser': ^6.1.6
+  'readdir-glob>minimatch': ^11.0.8

@@ -1,17 +1,17 @@
-import { Facebook, Instagram } from "lucide-react";
 import { COVERAGE } from "@/content/coverage";
 import { serviceLinks } from "@/content/service-links";
+import { FacebookIcon, InstagramIcon } from "./brand-icons";
 
 const socialLinks = [
   {
     label: "Instagram",
     href: "https://www.instagram.com/coequipattes/",
-    Icon: Instagram,
+    Icon: InstagramIcon,
   },
   {
     label: "Facebook",
     href: "https://www.facebook.com/share/16y4rKuQPP/",
-    Icon: Facebook,
+    Icon: FacebookIcon,
   },
 ];
 

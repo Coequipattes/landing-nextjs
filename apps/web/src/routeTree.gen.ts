@@ -9,100 +9,40 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
-import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
-import { Route as PostParrainageDRouteImport } from './routes/post-parrainage-d'
-import { Route as PensionChienVannesRouteImport } from './routes/pension-chien-vannes'
-import { Route as OpengraphImageRouteImport } from './routes/opengraph-image'
-import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
-import { Route as GardeChienVannesRouteImport } from './routes/garde-chien-vannes'
-import { Route as GardeChatVannesRouteImport } from './routes/garde-chat-vannes'
-import { Route as DsRouteImport } from './routes/ds'
-import { Route as CarteVersoV2RouteImport } from './routes/carte-verso-v2'
-import { Route as CarteVersoV1RouteImport } from './routes/carte-verso-v1'
-import { Route as CarteLogoRouteImport } from './routes/carte-logo'
 import { Route as PublicRouteImport } from './routes/_public'
 import { Route as AdminRouteRouteImport } from './routes/admin/route'
+import { Route as CarteLogoRouteImport } from './routes/carte-logo'
+import { Route as CarteVersoV1RouteImport } from './routes/carte-verso-v1'
+import { Route as CarteVersoV2RouteImport } from './routes/carte-verso-v2'
+import { Route as DsRouteImport } from './routes/ds'
+import { Route as GardeChatVannesRouteImport } from './routes/garde-chat-vannes'
+import { Route as GardeChienVannesRouteImport } from './routes/garde-chien-vannes'
+import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
+import { Route as OpengraphImageRouteImport } from './routes/opengraph-image'
+import { Route as PensionChienVannesRouteImport } from './routes/pension-chien-vannes'
+import { Route as PostParrainageDRouteImport } from './routes/post-parrainage-d'
+import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as PublicIndexRouteImport } from './routes/_public/index'
-import { Route as UploadsSplatRouteImport } from './routes/uploads/$'
-import { Route as ApiContactRouteImport } from './routes/api/contact'
-import { Route as AdminLoginRouteImport } from './routes/admin/login'
-import { Route as PublicVisitesChienVannesRouteImport } from './routes/_public/visites-chien-vannes'
-import { Route as PublicVisitesChatVannesRouteImport } from './routes/_public/visites-chat-vannes'
-import { Route as PublicPromenadeChienVannesRouteImport } from './routes/_public/promenade-chien-vannes'
-import { Route as PublicPensionChatVannesRouteImport } from './routes/_public/pension-chat-vannes'
-import { Route as PublicGardeADomicileVannesRouteImport } from './routes/_public/garde-a-domicile-vannes'
 import { Route as PublicEquitationVannesRouteImport } from './routes/_public/equitation-vannes'
+import { Route as PublicGardeADomicileVannesRouteImport } from './routes/_public/garde-a-domicile-vannes'
+import { Route as PublicPensionChatVannesRouteImport } from './routes/_public/pension-chat-vannes'
+import { Route as PublicPromenadeChienVannesRouteImport } from './routes/_public/promenade-chien-vannes'
+import { Route as PublicVisitesChatVannesRouteImport } from './routes/_public/visites-chat-vannes'
+import { Route as PublicVisitesChienVannesRouteImport } from './routes/_public/visites-chien-vannes'
 import { Route as AdminDashboardRouteRouteImport } from './routes/admin/dashboard/route'
+import { Route as AdminLoginRouteImport } from './routes/admin/login'
+import { Route as ApiContactRouteImport } from './routes/api/contact'
+import { Route as UploadsSplatRouteImport } from './routes/uploads/$'
 import { Route as AdminDashboardIndexRouteImport } from './routes/admin/dashboard/index'
-import { Route as SChannelChar123CampaignChar125RouteImport } from './routes/s.$channel.{-$campaign}'
-import { Route as OgServiceSlugOpengraphImageRouteImport } from './routes/og-service/$slug/opengraph-image'
-import { Route as ApiAdminReviewsRouteImport } from './routes/api/admin/reviews'
-import { Route as ApiAdminGalerieRouteImport } from './routes/api/admin/galerie'
-import { Route as ApiAdminAuthRouteImport } from './routes/api/admin/auth'
-import { Route as AdminDashboardTemoignagesRouteImport } from './routes/admin/dashboard/temoignages'
 import { Route as AdminDashboardGalerieRouteImport } from './routes/admin/dashboard/galerie'
+import { Route as AdminDashboardTemoignagesRouteImport } from './routes/admin/dashboard/temoignages'
+import { Route as ApiAdminAuthRouteImport } from './routes/api/admin/auth'
+import { Route as ApiAdminGalerieRouteImport } from './routes/api/admin/galerie'
+import { Route as ApiAdminReviewsRouteImport } from './routes/api/admin/reviews'
+import { Route as OgServiceSlugOpengraphImageRouteImport } from './routes/og-service/$slug/opengraph-image'
+import { Route as SChannelChar123CampaignChar125RouteImport } from './routes/s.$channel.{-$campaign}'
 
-const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
-  id: '/sitemap.xml',
-  path: '/sitemap.xml',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
-  id: '/robots.txt',
-  path: '/robots.txt',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PostParrainageDRoute = PostParrainageDRouteImport.update({
-  id: '/post-parrainage-d',
-  path: '/post-parrainage-d',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PensionChienVannesRoute = PensionChienVannesRouteImport.update({
-  id: '/pension-chien-vannes',
-  path: '/pension-chien-vannes',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const OpengraphImageRoute = OpengraphImageRouteImport.update({
-  id: '/opengraph-image',
-  path: '/opengraph-image',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
-  id: '/llms.txt',
-  path: '/llms.txt',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const GardeChienVannesRoute = GardeChienVannesRouteImport.update({
-  id: '/garde-chien-vannes',
-  path: '/garde-chien-vannes',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const GardeChatVannesRoute = GardeChatVannesRouteImport.update({
-  id: '/garde-chat-vannes',
-  path: '/garde-chat-vannes',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DsRoute = DsRouteImport.update({
-  id: '/ds',
-  path: '/ds',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CarteVersoV2Route = CarteVersoV2RouteImport.update({
-  id: '/carte-verso-v2',
-  path: '/carte-verso-v2',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CarteVersoV1Route = CarteVersoV1RouteImport.update({
-  id: '/carte-verso-v1',
-  path: '/carte-verso-v1',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CarteLogoRoute = CarteLogoRouteImport.update({
-  id: '/carte-logo',
-  path: '/carte-logo',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const PublicRoute = PublicRouteImport.update({
   id: '/_public',
   getParentRoute: () => rootRouteImport,
@@ -112,46 +52,74 @@ const AdminRouteRoute = AdminRouteRouteImport.update({
   path: '/admin',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CarteLogoRoute = CarteLogoRouteImport.update({
+  id: '/carte-logo',
+  path: '/carte-logo',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CarteVersoV1Route = CarteVersoV1RouteImport.update({
+  id: '/carte-verso-v1',
+  path: '/carte-verso-v1',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CarteVersoV2Route = CarteVersoV2RouteImport.update({
+  id: '/carte-verso-v2',
+  path: '/carte-verso-v2',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DsRoute = DsRouteImport.update({
+  id: '/ds',
+  path: '/ds',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GardeChatVannesRoute = GardeChatVannesRouteImport.update({
+  id: '/garde-chat-vannes',
+  path: '/garde-chat-vannes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GardeChienVannesRoute = GardeChienVannesRouteImport.update({
+  id: '/garde-chien-vannes',
+  path: '/garde-chien-vannes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
+  id: '/llms.txt',
+  path: '/llms.txt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OpengraphImageRoute = OpengraphImageRouteImport.update({
+  id: '/opengraph-image',
+  path: '/opengraph-image',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PensionChienVannesRoute = PensionChienVannesRouteImport.update({
+  id: '/pension-chien-vannes',
+  path: '/pension-chien-vannes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PostParrainageDRoute = PostParrainageDRouteImport.update({
+  id: '/post-parrainage-d',
+  path: '/post-parrainage-d',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
+  id: '/robots.txt',
+  path: '/robots.txt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PublicIndexRoute = PublicIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => PublicRoute,
 } as any)
-const UploadsSplatRoute = UploadsSplatRouteImport.update({
-  id: '/uploads/$',
-  path: '/uploads/$',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiContactRoute = ApiContactRouteImport.update({
-  id: '/api/contact',
-  path: '/api/contact',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AdminLoginRoute = AdminLoginRouteImport.update({
-  id: '/login',
-  path: '/login',
-  getParentRoute: () => AdminRouteRoute,
-} as any)
-const PublicVisitesChienVannesRoute =
-  PublicVisitesChienVannesRouteImport.update({
-    id: '/visites-chien-vannes',
-    path: '/visites-chien-vannes',
-    getParentRoute: () => PublicRoute,
-  } as any)
-const PublicVisitesChatVannesRoute = PublicVisitesChatVannesRouteImport.update({
-  id: '/visites-chat-vannes',
-  path: '/visites-chat-vannes',
-  getParentRoute: () => PublicRoute,
-} as any)
-const PublicPromenadeChienVannesRoute =
-  PublicPromenadeChienVannesRouteImport.update({
-    id: '/promenade-chien-vannes',
-    path: '/promenade-chien-vannes',
-    getParentRoute: () => PublicRoute,
-  } as any)
-const PublicPensionChatVannesRoute = PublicPensionChatVannesRouteImport.update({
-  id: '/pension-chat-vannes',
-  path: '/pension-chat-vannes',
+const PublicEquitationVannesRoute = PublicEquitationVannesRouteImport.update({
+  id: '/equitation-vannes',
+  path: '/equitation-vannes',
   getParentRoute: () => PublicRoute,
 } as any)
 const PublicGardeADomicileVannesRoute =
@@ -160,47 +128,57 @@ const PublicGardeADomicileVannesRoute =
     path: '/garde-a-domicile-vannes',
     getParentRoute: () => PublicRoute,
   } as any)
-const PublicEquitationVannesRoute = PublicEquitationVannesRouteImport.update({
-  id: '/equitation-vannes',
-  path: '/equitation-vannes',
+const PublicPensionChatVannesRoute = PublicPensionChatVannesRouteImport.update({
+  id: '/pension-chat-vannes',
+  path: '/pension-chat-vannes',
   getParentRoute: () => PublicRoute,
 } as any)
+const PublicPromenadeChienVannesRoute =
+  PublicPromenadeChienVannesRouteImport.update({
+    id: '/promenade-chien-vannes',
+    path: '/promenade-chien-vannes',
+    getParentRoute: () => PublicRoute,
+  } as any)
+const PublicVisitesChatVannesRoute = PublicVisitesChatVannesRouteImport.update({
+  id: '/visites-chat-vannes',
+  path: '/visites-chat-vannes',
+  getParentRoute: () => PublicRoute,
+} as any)
+const PublicVisitesChienVannesRoute =
+  PublicVisitesChienVannesRouteImport.update({
+    id: '/visites-chien-vannes',
+    path: '/visites-chien-vannes',
+    getParentRoute: () => PublicRoute,
+  } as any)
 const AdminDashboardRouteRoute = AdminDashboardRouteRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
   getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminLoginRoute = AdminLoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const ApiContactRoute = ApiContactRouteImport.update({
+  id: '/api/contact',
+  path: '/api/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UploadsSplatRoute = UploadsSplatRouteImport.update({
+  id: '/uploads/$',
+  path: '/uploads/$',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const AdminDashboardIndexRoute = AdminDashboardIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => AdminDashboardRouteRoute,
 } as any)
-const SChannelChar123CampaignChar125Route =
-  SChannelChar123CampaignChar125RouteImport.update({
-    id: '/s/$channel/{-$campaign}',
-    path: '/s/$channel/{-$campaign}',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const OgServiceSlugOpengraphImageRoute =
-  OgServiceSlugOpengraphImageRouteImport.update({
-    id: '/og-service/$slug/opengraph-image',
-    path: '/og-service/$slug/opengraph-image',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const ApiAdminReviewsRoute = ApiAdminReviewsRouteImport.update({
-  id: '/api/admin/reviews',
-  path: '/api/admin/reviews',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiAdminGalerieRoute = ApiAdminGalerieRouteImport.update({
-  id: '/api/admin/galerie',
-  path: '/api/admin/galerie',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiAdminAuthRoute = ApiAdminAuthRouteImport.update({
-  id: '/api/admin/auth',
-  path: '/api/admin/auth',
-  getParentRoute: () => rootRouteImport,
+const AdminDashboardGalerieRoute = AdminDashboardGalerieRouteImport.update({
+  id: '/galerie',
+  path: '/galerie',
+  getParentRoute: () => AdminDashboardRouteRoute,
 } as any)
 const AdminDashboardTemoignagesRoute =
   AdminDashboardTemoignagesRouteImport.update({
@@ -208,11 +186,33 @@ const AdminDashboardTemoignagesRoute =
     path: '/temoignages',
     getParentRoute: () => AdminDashboardRouteRoute,
   } as any)
-const AdminDashboardGalerieRoute = AdminDashboardGalerieRouteImport.update({
-  id: '/galerie',
-  path: '/galerie',
-  getParentRoute: () => AdminDashboardRouteRoute,
+const ApiAdminAuthRoute = ApiAdminAuthRouteImport.update({
+  id: '/api/admin/auth',
+  path: '/api/admin/auth',
+  getParentRoute: () => rootRouteImport,
 } as any)
+const ApiAdminGalerieRoute = ApiAdminGalerieRouteImport.update({
+  id: '/api/admin/galerie',
+  path: '/api/admin/galerie',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAdminReviewsRoute = ApiAdminReviewsRouteImport.update({
+  id: '/api/admin/reviews',
+  path: '/api/admin/reviews',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OgServiceSlugOpengraphImageRoute =
+  OgServiceSlugOpengraphImageRouteImport.update({
+    id: '/og-service/$slug/opengraph-image',
+    path: '/og-service/$slug/opengraph-image',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const SChannelChar123CampaignChar125Route =
+  SChannelChar123CampaignChar125RouteImport.update({
+    id: '/s/$channel/{-$campaign}',
+    path: '/s/$channel/{-$campaign}',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/admin': typeof AdminRouteRouteWithChildren
@@ -448,90 +448,6 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/sitemap.xml': {
-      id: '/sitemap.xml'
-      path: '/sitemap.xml'
-      fullPath: '/sitemap.xml'
-      preLoaderRoute: typeof SitemapDotxmlRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/robots.txt': {
-      id: '/robots.txt'
-      path: '/robots.txt'
-      fullPath: '/robots.txt'
-      preLoaderRoute: typeof RobotsDottxtRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/post-parrainage-d': {
-      id: '/post-parrainage-d'
-      path: '/post-parrainage-d'
-      fullPath: '/post-parrainage-d'
-      preLoaderRoute: typeof PostParrainageDRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/pension-chien-vannes': {
-      id: '/pension-chien-vannes'
-      path: '/pension-chien-vannes'
-      fullPath: '/pension-chien-vannes'
-      preLoaderRoute: typeof PensionChienVannesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/opengraph-image': {
-      id: '/opengraph-image'
-      path: '/opengraph-image'
-      fullPath: '/opengraph-image'
-      preLoaderRoute: typeof OpengraphImageRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/llms.txt': {
-      id: '/llms.txt'
-      path: '/llms.txt'
-      fullPath: '/llms.txt'
-      preLoaderRoute: typeof LlmsDottxtRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/garde-chien-vannes': {
-      id: '/garde-chien-vannes'
-      path: '/garde-chien-vannes'
-      fullPath: '/garde-chien-vannes'
-      preLoaderRoute: typeof GardeChienVannesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/garde-chat-vannes': {
-      id: '/garde-chat-vannes'
-      path: '/garde-chat-vannes'
-      fullPath: '/garde-chat-vannes'
-      preLoaderRoute: typeof GardeChatVannesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/ds': {
-      id: '/ds'
-      path: '/ds'
-      fullPath: '/ds'
-      preLoaderRoute: typeof DsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/carte-verso-v2': {
-      id: '/carte-verso-v2'
-      path: '/carte-verso-v2'
-      fullPath: '/carte-verso-v2'
-      preLoaderRoute: typeof CarteVersoV2RouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/carte-verso-v1': {
-      id: '/carte-verso-v1'
-      path: '/carte-verso-v1'
-      fullPath: '/carte-verso-v1'
-      preLoaderRoute: typeof CarteVersoV1RouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/carte-logo': {
-      id: '/carte-logo'
-      path: '/carte-logo'
-      fullPath: '/carte-logo'
-      preLoaderRoute: typeof CarteLogoRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/_public': {
       id: '/_public'
       path: ''
@@ -546,67 +462,95 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/carte-logo': {
+      id: '/carte-logo'
+      path: '/carte-logo'
+      fullPath: '/carte-logo'
+      preLoaderRoute: typeof CarteLogoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/carte-verso-v1': {
+      id: '/carte-verso-v1'
+      path: '/carte-verso-v1'
+      fullPath: '/carte-verso-v1'
+      preLoaderRoute: typeof CarteVersoV1RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/carte-verso-v2': {
+      id: '/carte-verso-v2'
+      path: '/carte-verso-v2'
+      fullPath: '/carte-verso-v2'
+      preLoaderRoute: typeof CarteVersoV2RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ds': {
+      id: '/ds'
+      path: '/ds'
+      fullPath: '/ds'
+      preLoaderRoute: typeof DsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/garde-chat-vannes': {
+      id: '/garde-chat-vannes'
+      path: '/garde-chat-vannes'
+      fullPath: '/garde-chat-vannes'
+      preLoaderRoute: typeof GardeChatVannesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/garde-chien-vannes': {
+      id: '/garde-chien-vannes'
+      path: '/garde-chien-vannes'
+      fullPath: '/garde-chien-vannes'
+      preLoaderRoute: typeof GardeChienVannesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/llms.txt': {
+      id: '/llms.txt'
+      path: '/llms.txt'
+      fullPath: '/llms.txt'
+      preLoaderRoute: typeof LlmsDottxtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/opengraph-image': {
+      id: '/opengraph-image'
+      path: '/opengraph-image'
+      fullPath: '/opengraph-image'
+      preLoaderRoute: typeof OpengraphImageRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pension-chien-vannes': {
+      id: '/pension-chien-vannes'
+      path: '/pension-chien-vannes'
+      fullPath: '/pension-chien-vannes'
+      preLoaderRoute: typeof PensionChienVannesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/post-parrainage-d': {
+      id: '/post-parrainage-d'
+      path: '/post-parrainage-d'
+      fullPath: '/post-parrainage-d'
+      preLoaderRoute: typeof PostParrainageDRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/robots.txt': {
+      id: '/robots.txt'
+      path: '/robots.txt'
+      fullPath: '/robots.txt'
+      preLoaderRoute: typeof RobotsDottxtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_public/': {
       id: '/_public/'
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof PublicIndexRouteImport
-      parentRoute: typeof PublicRoute
-    }
-    '/uploads/$': {
-      id: '/uploads/$'
-      path: '/uploads/$'
-      fullPath: '/uploads/$'
-      preLoaderRoute: typeof UploadsSplatRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/contact': {
-      id: '/api/contact'
-      path: '/api/contact'
-      fullPath: '/api/contact'
-      preLoaderRoute: typeof ApiContactRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/admin/login': {
-      id: '/admin/login'
-      path: '/login'
-      fullPath: '/admin/login'
-      preLoaderRoute: typeof AdminLoginRouteImport
-      parentRoute: typeof AdminRouteRoute
-    }
-    '/_public/visites-chien-vannes': {
-      id: '/_public/visites-chien-vannes'
-      path: '/visites-chien-vannes'
-      fullPath: '/visites-chien-vannes'
-      preLoaderRoute: typeof PublicVisitesChienVannesRouteImport
-      parentRoute: typeof PublicRoute
-    }
-    '/_public/visites-chat-vannes': {
-      id: '/_public/visites-chat-vannes'
-      path: '/visites-chat-vannes'
-      fullPath: '/visites-chat-vannes'
-      preLoaderRoute: typeof PublicVisitesChatVannesRouteImport
-      parentRoute: typeof PublicRoute
-    }
-    '/_public/promenade-chien-vannes': {
-      id: '/_public/promenade-chien-vannes'
-      path: '/promenade-chien-vannes'
-      fullPath: '/promenade-chien-vannes'
-      preLoaderRoute: typeof PublicPromenadeChienVannesRouteImport
-      parentRoute: typeof PublicRoute
-    }
-    '/_public/pension-chat-vannes': {
-      id: '/_public/pension-chat-vannes'
-      path: '/pension-chat-vannes'
-      fullPath: '/pension-chat-vannes'
-      preLoaderRoute: typeof PublicPensionChatVannesRouteImport
-      parentRoute: typeof PublicRoute
-    }
-    '/_public/garde-a-domicile-vannes': {
-      id: '/_public/garde-a-domicile-vannes'
-      path: '/garde-a-domicile-vannes'
-      fullPath: '/garde-a-domicile-vannes'
-      preLoaderRoute: typeof PublicGardeADomicileVannesRouteImport
       parentRoute: typeof PublicRoute
     }
     '/_public/equitation-vannes': {
@@ -616,12 +560,68 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PublicEquitationVannesRouteImport
       parentRoute: typeof PublicRoute
     }
+    '/_public/garde-a-domicile-vannes': {
+      id: '/_public/garde-a-domicile-vannes'
+      path: '/garde-a-domicile-vannes'
+      fullPath: '/garde-a-domicile-vannes'
+      preLoaderRoute: typeof PublicGardeADomicileVannesRouteImport
+      parentRoute: typeof PublicRoute
+    }
+    '/_public/pension-chat-vannes': {
+      id: '/_public/pension-chat-vannes'
+      path: '/pension-chat-vannes'
+      fullPath: '/pension-chat-vannes'
+      preLoaderRoute: typeof PublicPensionChatVannesRouteImport
+      parentRoute: typeof PublicRoute
+    }
+    '/_public/promenade-chien-vannes': {
+      id: '/_public/promenade-chien-vannes'
+      path: '/promenade-chien-vannes'
+      fullPath: '/promenade-chien-vannes'
+      preLoaderRoute: typeof PublicPromenadeChienVannesRouteImport
+      parentRoute: typeof PublicRoute
+    }
+    '/_public/visites-chat-vannes': {
+      id: '/_public/visites-chat-vannes'
+      path: '/visites-chat-vannes'
+      fullPath: '/visites-chat-vannes'
+      preLoaderRoute: typeof PublicVisitesChatVannesRouteImport
+      parentRoute: typeof PublicRoute
+    }
+    '/_public/visites-chien-vannes': {
+      id: '/_public/visites-chien-vannes'
+      path: '/visites-chien-vannes'
+      fullPath: '/visites-chien-vannes'
+      preLoaderRoute: typeof PublicVisitesChienVannesRouteImport
+      parentRoute: typeof PublicRoute
+    }
     '/admin/dashboard': {
       id: '/admin/dashboard'
       path: '/dashboard'
       fullPath: '/admin/dashboard'
       preLoaderRoute: typeof AdminDashboardRouteRouteImport
       parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/login': {
+      id: '/admin/login'
+      path: '/login'
+      fullPath: '/admin/login'
+      preLoaderRoute: typeof AdminLoginRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/api/contact': {
+      id: '/api/contact'
+      path: '/api/contact'
+      fullPath: '/api/contact'
+      preLoaderRoute: typeof ApiContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/uploads/$': {
+      id: '/uploads/$'
+      path: '/uploads/$'
+      fullPath: '/uploads/$'
+      preLoaderRoute: typeof UploadsSplatRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/admin/dashboard/': {
       id: '/admin/dashboard/'
@@ -630,25 +630,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminDashboardIndexRouteImport
       parentRoute: typeof AdminDashboardRouteRoute
     }
-    '/s/$channel/{-$campaign}': {
-      id: '/s/$channel/{-$campaign}'
-      path: '/s/$channel/{-$campaign}'
-      fullPath: '/s/$channel/{-$campaign}'
-      preLoaderRoute: typeof SChannelChar123CampaignChar125RouteImport
-      parentRoute: typeof rootRouteImport
+    '/admin/dashboard/galerie': {
+      id: '/admin/dashboard/galerie'
+      path: '/galerie'
+      fullPath: '/admin/dashboard/galerie'
+      preLoaderRoute: typeof AdminDashboardGalerieRouteImport
+      parentRoute: typeof AdminDashboardRouteRoute
     }
-    '/og-service/$slug/opengraph-image': {
-      id: '/og-service/$slug/opengraph-image'
-      path: '/og-service/$slug/opengraph-image'
-      fullPath: '/og-service/$slug/opengraph-image'
-      preLoaderRoute: typeof OgServiceSlugOpengraphImageRouteImport
-      parentRoute: typeof rootRouteImport
+    '/admin/dashboard/temoignages': {
+      id: '/admin/dashboard/temoignages'
+      path: '/temoignages'
+      fullPath: '/admin/dashboard/temoignages'
+      preLoaderRoute: typeof AdminDashboardTemoignagesRouteImport
+      parentRoute: typeof AdminDashboardRouteRoute
     }
-    '/api/admin/reviews': {
-      id: '/api/admin/reviews'
-      path: '/api/admin/reviews'
-      fullPath: '/api/admin/reviews'
-      preLoaderRoute: typeof ApiAdminReviewsRouteImport
+    '/api/admin/auth': {
+      id: '/api/admin/auth'
+      path: '/api/admin/auth'
+      fullPath: '/api/admin/auth'
+      preLoaderRoute: typeof ApiAdminAuthRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/admin/galerie': {
@@ -658,26 +658,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAdminGalerieRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/admin/auth': {
-      id: '/api/admin/auth'
-      path: '/api/admin/auth'
-      fullPath: '/api/admin/auth'
-      preLoaderRoute: typeof ApiAdminAuthRouteImport
+    '/api/admin/reviews': {
+      id: '/api/admin/reviews'
+      path: '/api/admin/reviews'
+      fullPath: '/api/admin/reviews'
+      preLoaderRoute: typeof ApiAdminReviewsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/admin/dashboard/temoignages': {
-      id: '/admin/dashboard/temoignages'
-      path: '/temoignages'
-      fullPath: '/admin/dashboard/temoignages'
-      preLoaderRoute: typeof AdminDashboardTemoignagesRouteImport
-      parentRoute: typeof AdminDashboardRouteRoute
+    '/og-service/$slug/opengraph-image': {
+      id: '/og-service/$slug/opengraph-image'
+      path: '/og-service/$slug/opengraph-image'
+      fullPath: '/og-service/$slug/opengraph-image'
+      preLoaderRoute: typeof OgServiceSlugOpengraphImageRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/admin/dashboard/galerie': {
-      id: '/admin/dashboard/galerie'
-      path: '/galerie'
-      fullPath: '/admin/dashboard/galerie'
-      preLoaderRoute: typeof AdminDashboardGalerieRouteImport
-      parentRoute: typeof AdminDashboardRouteRoute
+    '/s/$channel/{-$campaign}': {
+      id: '/s/$channel/{-$campaign}'
+      path: '/s/$channel/{-$campaign}'
+      fullPath: '/s/$channel/{-$campaign}'
+      preLoaderRoute: typeof SChannelChar123CampaignChar125RouteImport
+      parentRoute: typeof rootRouteImport
     }
   }
 }
