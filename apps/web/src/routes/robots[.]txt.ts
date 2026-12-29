@@ -11,6 +11,8 @@ export const Route = createFileRoute("/robots.txt")({
 Allow: /
 Disallow: /admin/
 Disallow: /api/
+Disallow: /carte-
+Disallow: /post-parrainage-d
 
 Sitemap: ${siteUrl}/sitemap.xml`;
 
