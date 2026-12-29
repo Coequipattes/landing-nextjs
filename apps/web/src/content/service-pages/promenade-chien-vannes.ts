@@ -93,13 +93,7 @@ export const promenadeChienVannes: ServicePageData = {
     subline: "Même quand vous êtes débordé",
   },
   related: [
-    {
-      slug: "visites-chien-vannes",
-      label: "Garde de chien en visites à domicile",
-    },
-    {
-      slug: "visites-chat-vannes",
-      label: "Garde de chat en visites à domicile",
-    },
+    { slug: "visites-chien-vannes", label: "Visites à domicile pour chien" },
+    { slug: "visites-chat-vannes", label: "Visites à domicile pour chat" },
   ],
 };

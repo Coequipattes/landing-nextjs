@@ -18,7 +18,7 @@ const steps: { title: string; description: string }[] = [
   {
     title: "Pré-visite de rencontre",
     description:
-      "On se rencontre pour faire connaissance avec votre animal et découvrir le lieu de garde.",
+      "On se rencontre pour faire connaissance avec votre animal et découvrir son lieu de vie.",
   },
   {
     title: "Contrat électronique",
@@ -68,7 +68,7 @@ export function ProcessTimeline() {
               Un contrat détaillé pour chaque prestation
             </h3>
             <p className="text-muted-foreground leading-[1.7]">
-              Avant chaque garde, un contrat électronique est établi et signé en
+              Avant chaque prestation, un contrat électronique est établi et signé en
               ligne. Il reprend toutes les informations sur votre animal
               (habitudes, alimentation, soins, contacts vétérinaire et
               d'urgence) et les modalités de la prestation. Vous savez

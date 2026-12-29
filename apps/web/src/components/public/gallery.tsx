@@ -7,6 +7,8 @@ type GalleryImage = {
   src: string;
   title: string;
   category: string;
+  width?: number;
+  height?: number;
 };
 
 const categories = [
@@ -96,8 +98,8 @@ export function Gallery({ images }: { images: GalleryImage[] }) {
             <img
               src={img.src}
               alt={imageAlt(img)}
-              width={600}
-              height={400}
+              width={img.width}
+              height={img.height}
               loading="lazy"
               decoding="async"
               className="w-full h-auto"
@@ -164,9 +166,9 @@ export function Gallery({ images }: { images: GalleryImage[] }) {
             <img
               src={images[lightbox].src}
               alt={imageAlt(images[lightbox])}
-              width={1200}
-              height={800}
-              className="max-w-full max-h-[85vh] rounded-xl shadow-[0_20px_80px_rgba(0,0,0,0.5)] object-contain"
+              width={images[lightbox].width}
+              height={images[lightbox].height}
+              className="h-auto w-auto max-w-full max-h-[85vh] rounded-xl shadow-[0_20px_80px_rgba(0,0,0,0.5)] object-contain"
             />
 
             <button
