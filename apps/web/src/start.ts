@@ -34,6 +34,38 @@ const adminAuthMiddleware = createMiddleware().server(
   },
 );
 
+// Anciens liens courts remplacés par /s/<channel> : ils peuvent encore circuler
+// (QR code imprimé, bio, signature), on les renvoie vers leur équivalent.
+const LEGACY_SHORT_LINKS: Record<string, string> = {
+  "/google": "/s/google-business",
+  "/qr": "/s/qr/carte-visite",
+  "/facebook": "/s/fb-bio",
+  "/instagram": "/s/insta-bio",
+  "/mail": "/s/mail-signature",
+};
+
+// Redirections 301 : anciens liens courts, et `/page/` vers `/page` (que le
+// routeur ferait en 307, temporaire).
+const permanentRedirectMiddleware = createMiddleware().server(
+  async ({ next, request }) => {
+    const { pathname, search } = new URL(request.url);
+    // Un seul "/" en tête : `//hote/` deviendrait une redirection externe.
+    const path = `/${pathname.replace(/^[/\\]+|\/+$/g, "")}`;
+    const target =
+      LEGACY_SHORT_LINKS[path] ?? (pathname.endsWith("/") ? path : pathname);
+    const isRead = request.method === "GET" || request.method === "HEAD";
+
+    if (isRead && target !== pathname) {
+      return new Response(null, {
+        status: 301,
+        headers: { Location: `${target}${search}` },
+      });
+    }
+
+    return next();
+  },
+);
+
 export const startInstance = createStart(() => ({
-  requestMiddleware: [adminAuthMiddleware],
+  requestMiddleware: [permanentRedirectMiddleware, adminAuthMiddleware],
 }));

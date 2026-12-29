@@ -76,7 +76,7 @@ export function Footer() {
             Tous droits réservés
           </p>
           <p className="text-muted-foreground/70">
-            Entreprise individuelle — SIREN 90417432300025 — 4 rue Tamara de
+            Entreprise individuelle — SIRET 90417432300025 — 4 rue Tamara de
             Lempicka, 56000 Vannes
             <br />
             TVA non applicable — article 293 B du CGI · Assurance : Abeille
