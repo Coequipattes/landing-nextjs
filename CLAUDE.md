@@ -24,6 +24,11 @@
 - Typo : **Fraunces** (display) / **Hanken Grotesk** (sans) / **Caveat** (accent manuscrit). Pas Playfair (serif-défaut).
 - Migrer les couleurs en dur (`bg-black-card`, `text-white`, `bg-black`) vers les tokens sémantiques (`bg-card`, `text-foreground`, `bg-background`) pour que les sections suivent le thème.
 
+## Parcours de contact
+- `src/content/service-links.ts` = liste unique des pages de service (menu, footer, sujets du formulaire). Ajouter une page de service = l'ajouter ici aussi.
+- Les cartes de tarif préremplissent le formulaire via `requestContact()` (`src/lib/contact-request.ts`).
+- **Resend ne lève pas d'exception** : toujours lire `error` dans sa réponse, sinon un envoi refusé s'affiche comme réussi.
+
 ## Déploiement
 - **Build & serve** : `pnpm build` (Vite) → serveur Node autonome Nitro `apps/web/.output/server/index.mjs`. `pnpm --filter web start` = `node .output/server/index.mjs` (remplace l'ex `output: standalone` + `next start`). Preset Nitro dans `apps/web/vite.config.ts`.
 - **Docker** : `Dockerfile` + `docker-compose.yml` migrés vers TanStack (build args `VITE_*`, runner sur `.output`, `CMD node .output/server/index.mjs`). Image build + run **testés OK** (docker build + smoke HTTP 200/301/307).

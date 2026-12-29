@@ -42,7 +42,7 @@ function VisitesChienVannesPage() {
       <ServiceTestimonials data={visitesChienVannes} reviews={reviews} />
       <ServiceCta data={visitesChienVannes} />
       <ServiceRelated data={visitesChienVannes} />
-      <Contact />
+      <Contact serviceSlug={visitesChienVannes.slug} />
     </>
   );
 }

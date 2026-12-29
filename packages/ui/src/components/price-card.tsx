@@ -13,6 +13,7 @@ function PriceCard({
   ctaLabel = "Réserver",
   popular = false,
   className,
+  onCtaClick,
 }: {
   title: React.ReactNode;
   price: React.ReactNode;
@@ -22,6 +23,7 @@ function PriceCard({
   ctaLabel?: string;
   popular?: boolean;
   className?: string;
+  onCtaClick?: () => void;
 }) {
   return (
     <Card
@@ -57,7 +59,9 @@ function PriceCard({
         ))}
       </ul>
       <Button asChild className="w-full">
-        <a href={href}>{ctaLabel}</a>
+        <a href={href} onClick={onCtaClick}>
+          {ctaLabel}
+        </a>
       </Button>
     </Card>
   );
