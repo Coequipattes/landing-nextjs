@@ -29,7 +29,7 @@
 - **Polices auto-hébergées** via `@fontsource-variable/*` (plus de Google Fonts). Fraunces + Hanken préchargées dans `__root.tsx`, polices de repli recalées dans `styles.css`.
 - **Photos des pages** : passer par `ResponsiveImage` ; après ajout/remplacement d'une photo, `pnpm --filter web images` régénère `public/assets/responsive/` + `src/content/responsive-images.ts`.
 - **Cache** (`vite.config.ts`) : build Vite dans `/_build/` (haché, `immutable`), `/assets/` et `/logo/` = 7 jours, donc **renommer** un fichier remplacé. JS/CSS précompressés en br/gzip ; le HTML SSR, lui, doit être compressé par Caddy (`encode zstd gzip`).
-- Pages publiques : `NativeSelect` plutôt que `Select` (Radix, ~75 Ko de JS).
+- Pages publiques : `NativeSelect` plutôt que `Select` (Radix, ~70 Ko de JS).
 - Animations : `prefers-reduced-motion` géré globalement dans `styles.css` ; tout mouvement continu doit pouvoir être mis en pause.
 
 ## Déploiement
