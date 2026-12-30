@@ -47,6 +47,14 @@
 - Les cartes de tarif préremplissent le formulaire via `requestContact()` (`src/lib/contact-request.ts`).
 - **Resend ne lève pas d'exception** : toujours lire `error` dans sa réponse, sinon un envoi refusé s'affiche comme réussi.
 
+## Sécurité
+- **Avis** : les pages publiques passent par `getVisibleReviews()`. Tout ce que renvoie un loader est lisible dans le HTML.
+- **Server functions admin** : elles ont leur propre URL, hors de `/admin` : appeler `verifySession()` dans le handler, le middleware de `src/start.ts` ne suffit pas.
+- **`ADMIN_PASSWORD_HASH`** : `scrypt:<sel>:<hash>`, généré par `apps/web/scripts/hash-password.mjs`. L'ancien SHA-256 est encore accepté, à retirer de `src/lib/password.ts` une fois le hash régénéré en production.
+- **Déconnexion** = révocation de toutes les sessions admin (`src/data/session.json`, sur le volume).
+- **Limites d'essais** (`src/lib/rate-limit.ts`) : en mémoire, par IP (dernière valeur de `X-Forwarded-For`, posée par Caddy). À revoir si le site passe à plusieurs conteneurs ou derrière un CDN.
+- En-têtes de sécurité : `routeRules` dans `vite.config.ts`.
+
 ## Performance & accessibilité
 - **Contraste AA obligatoire** : `--rose` (#bd2766) est le rose le plus clair qui passe 4.5:1 comme texte sur blanc, crème, surface-2, blush et `primary/15`. Ne pas l'éclaircir sans revérifier ces fonds. Contour des champs = `--field` (3:1).
 - **Polices auto-hébergées** via `@fontsource-variable/*` (plus de Google Fonts). Fraunces + Hanken préchargées dans `__root.tsx`, polices de repli recalées dans `styles.css`.

@@ -69,6 +69,8 @@ export async function saveGalleryItems(items: GalleryItem[]) {
   await writeFile(DATA_PATH, JSON.stringify(items, null, 2));
 }
 
+export class InvalidImageError extends Error {}
+
 export async function addGalleryImage(
   file: File,
   title: string,
@@ -76,25 +78,23 @@ export async function addGalleryImage(
 ): Promise<GalleryItem> {
   await mkdir(UPLOAD_DIR, { recursive: true });
 
-  const ext = path.extname(file.name) || ".jpg";
-  const filename = `${Date.now()}-${Math.random().toString(36).slice(2)}${ext}`;
-  const filepath = path.join(UPLOAD_DIR, filename);
-
+  const filename = `${Date.now()}-${Math.random().toString(36).slice(2)}.jpg`;
   const buffer = Buffer.from(await file.arrayBuffer());
 
-  // Resize with sharp if available
+  // Toujours réencodé en JPEG : un fichier qui n'est pas une image est refusé.
+  const { default: sharp } = await import("sharp");
+  let image: Buffer;
   try {
-    const sharp = (await import("sharp")).default;
-    await sharp(buffer)
+    image = await sharp(buffer)
       .resize(1200, 1200, { fit: "inside", withoutEnlargement: true })
       .jpeg({ quality: 80 })
-      .toFile(filepath.replace(ext, ".jpg"));
-  } catch {
-    // Fallback: save raw file
-    await writeFile(filepath, buffer);
+      .toBuffer();
+  } catch (cause) {
+    throw new InvalidImageError("Image illisible", { cause });
   }
+  await writeFile(path.join(UPLOAD_DIR, filename), image);
 
-  const src = `/uploads/gallery/${filename.replace(ext, ".jpg")}`;
+  const src = `/uploads/gallery/${filename}`;
   const item: GalleryItem = { src, title, category };
 
   const items = await getGalleryItems();
@@ -106,11 +106,14 @@ export async function addGalleryImage(
 
 export async function deleteGalleryImage(src: string) {
   const items = await getGalleryItems();
+  // Uniquement une photo de la galerie : `src` vient de la requête et pourrait
+  // viser un autre fichier (`/../...`).
+  if (!items.some((i) => i.src === src)) return;
   const filtered = items.filter((i) => i.src !== src);
   await saveGalleryItems(filtered);
 
   // Delete file
-  const filepath = path.join(process.cwd(), "public", src);
+  const filepath = path.join(UPLOAD_DIR, path.basename(src));
   try {
     await unlink(filepath);
   } catch {

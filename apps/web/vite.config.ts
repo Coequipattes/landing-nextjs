@@ -29,6 +29,14 @@ const config = defineConfig({
       // .br/.gz générés au build pour le JS, le CSS et les SVG.
       compressPublicAssets: { brotli: true, gzip: true },
       routeRules: {
+        "/**": {
+          headers: {
+            "x-content-type-options": "nosniff",
+            "x-frame-options": "DENY",
+            "content-security-policy": "frame-ancestors 'none'",
+            "referrer-policy": "strict-origin-when-cross-origin",
+          },
+        },
         // Fichiers de build, nom haché : cache définitif.
         [`/${BUILD_ASSETS_DIR}/**`]: {
           headers: { "cache-control": "public, max-age=31536000, immutable" },

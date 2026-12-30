@@ -44,6 +44,9 @@ yarn-error.log*
 # runtime uploads
 public/uploads/gallery/
 
+# date de dernière déconnexion admin (runtime)
+apps/web/src/data/session.json
+
 # print exports (scripts/export-cards.mjs)
 /print/
 

@@ -4,13 +4,13 @@ import { Nav } from "@/components/public/nav";
 import { Footer } from "@/components/public/footer";
 import { MobileCtaBar } from "@/components/public/mobile-cta-bar";
 import { JsonLd } from "@/components/public/json-ld";
-import { getReviews } from "@/lib/google-reviews";
+import { getVisibleReviews } from "@/lib/google-reviews";
 import pageTransitions from "@/lib/page-transitions.js?raw";
 import { INDEXABLE } from "@/lib/service-head";
 
 // Lu par TrustLine (note et nombre d'avis).
 const getLayoutReviews = createServerFn({ method: "GET" }).handler(async () =>
-  getReviews(),
+  getVisibleReviews(),
 );
 
 export const Route = createFileRoute("/_public")({
