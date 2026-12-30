@@ -29,7 +29,7 @@
 
 ## Marque & design → voir `packages/ui/BRAND.md` (north-star)
 - **Mood** : chaleureux, rassurant, doux, personnel/artisanal, soigné. But : **« rassurer, pas impressionner »**.
-- **Direction visuelle : clair chaleureux** (DA de Manon : fond beige `#f8ecea`, rose `#e85b79`, texte brun). Virage depuis l'ancien dark-first néon. **Rose = accent signature unique** (pas de terracotta/caramel — c'est le cliché AI à éviter).
+- **Direction visuelle : clair chaleureux** (DA de Manon : fond beige `#f8ecea`, rose fluo `#fc1a70`, texte brun). Virage depuis l'ancien dark-first néon. **Rose = accent signature unique** (pas de terracotta/caramel — c'est le cliché AI à éviter).
 - **Budget motion sobre** : hover = couleur/opacité douce 150-200 ms. **Zéro** saut (`-translate-y`), scale, rotation, glow néon.
 - Typo (DA de Manon) : **DM Serif Display** (titres, graisse 400 uniquement) / **Inter** (texte) / **Breathing** (signature), remplacée par **Caveat** tant que la licence web n'est pas achetée (voir `BRAND.md`).
 - **Grille & rythme** : `px-6` sur la section, contenu `max-w-[1200px]` à l'intérieur (nav, hero et sections partagent le même bord gauche) ; sections `py-16 md:py-25`. Titres de cartes et d'étapes en `font-display`.
@@ -56,7 +56,7 @@
 - En-têtes de sécurité : `routeRules` dans `vite.config.ts`.
 
 ## Performance & accessibilité
-- **Contraste AA obligatoire** : `--rose` (#e85b79, rose de Manon) = décor uniquement, jamais de texte ni de fond sous du texte. Textes roses et boutons = `--rose-deep` (#b92a4a, via `primary`), 4.5:1 sur blanc, beige, surface-2, blush et `primary/15` : ne pas l'éclaircir sans revérifier ces fonds. Contour des champs = `--field` (3:1).
+- **Contraste AA obligatoire** : `--rose` (#fc1a70, fluo) = décor et grands textes (≥ 24px, 3:1), jamais de petit texte ni de fond sous du texte. Petits textes roses et boutons = `--rose-deep` (#cb0051, via `primary`), 4.5:1 sur blanc, beige, surface-2, blush et `primary/10` (pas `/15`) : ne pas l'éclaircir sans revérifier ces fonds. Contour des champs = `--field` (3:1).
 - **Polices auto-hébergées** via `@fontsource*` (plus de Google Fonts). Caveat, DM Serif Display et Inter préchargées dans `__root.tsx`, polices de repli recalées dans `styles.css`.
 - **Photos des pages** : passer par `ResponsiveImage` ; après ajout/remplacement d'une photo, `pnpm --filter web images` régénère `public/assets/responsive/` + `src/content/responsive-images.ts`.
 - **Cache** (`vite.config.ts`) : build Vite dans `/_build/` (haché, `immutable`), `/assets/` et `/logo/` = 7 jours, donc **renommer** un fichier remplacé. JS/CSS précompressés en br/gzip ; le HTML SSR, lui, doit être compressé par Caddy (`encode zstd gzip`).

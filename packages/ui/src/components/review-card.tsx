@@ -66,7 +66,7 @@ function ReviewCard({
         « {quote} »
       </p>
       <div className="flex items-center gap-3">
-        <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary/15 text-sm font-bold text-primary">
+        <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-sm font-bold text-primary">
           {initials}
         </span>
         <div className="min-w-0">

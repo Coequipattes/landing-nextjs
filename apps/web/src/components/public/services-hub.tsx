@@ -108,7 +108,7 @@ export function ServicesHub() {
           title={
             <>
               <span className="block">Comment je peux</span>
-              <span className="text-primary">vous aider</span>
+              <span className="text-rose">vous aider</span>
             </>
           }
           subtitle="Chien, chat ou cheval : je m'occupe des trois, avec la même attention, à Vannes et alentours."

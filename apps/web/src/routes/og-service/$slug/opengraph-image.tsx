@@ -70,7 +70,7 @@ export const Route = createFileRoute("/og-service/$slug/opengraph-image")({
                     width: 5,
                     height: 5,
                     borderRadius: "50%",
-                    background: "#e85b79",
+                    background: "#fc1a70",
                     display: "flex",
                   }}
                 />

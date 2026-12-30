@@ -106,7 +106,7 @@ export function Hero() {
                   Bonjour, je suis
                 </p>
                 <h1 className="font-display leading-[1.05]">
-                  <span className="block font-accent text-primary text-7xl">
+                  <span className="block font-accent text-rose text-7xl">
                     Manon
                   </span>
                   <span className="block text-foreground text-xl font-normal mt-3 leading-snug text-balance">
@@ -127,7 +127,7 @@ export function Hero() {
                 Bonjour, je suis
               </p>
               <h1 className="font-display leading-[1.05] mb-6">
-                <span className="block font-accent text-primary text-[6.5rem] leading-[0.9]">
+                <span className="block font-accent text-rose text-[6.5rem] leading-[0.9]">
                   Manon
                 </span>
                 <span className="block text-foreground text-2xl lg:text-[1.75rem] font-normal mt-4 leading-snug">
@@ -138,7 +138,7 @@ export function Hero() {
             </div>
 
             <div className="max-w-[600px] mx-auto lg:mx-0 lg:mb-7">
-              <h2 className="font-display text-2xl text-primary text-balance mb-4 md:mb-5 lg:mb-4">
+              <h2 className="font-display text-2xl text-rose text-balance mb-4 md:mb-5 lg:mb-4">
                 Une approche douce, humaine et passionnée
               </h2>
               <p className="text-base text-foreground/90 leading-[1.8] mb-4 text-left">
