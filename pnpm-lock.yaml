@@ -26,11 +26,11 @@ importers:
         specifier: ^6.0.1
         version: 6.0.1
       '@fontsource-variable/inter':
-        specifier: ^6.0.2
-        version: 6.0.2
-      '@fontsource/dm-serif-display':
         specifier: ^6.0.1
         version: 6.0.1
+      '@fontsource/dm-serif-display':
+        specifier: ^6.0.0
+        version: 6.0.0
       '@tailwindcss/vite':
         specifier: ^4.3.5
         version: 4.3.5(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4))
@@ -517,11 +517,11 @@ packages:
   '@fontsource-variable/caveat@6.0.1':
     resolution: {integrity: sha512-QwFAezobA9u7BXYjWMWWfd70dfps/wLBGBNwKa78x7meT/b/vdyzOkFZ9zKz0E3WxNrGK7Zu5arvpwb8aGERvg==}
 
-  '@fontsource-variable/inter@6.0.2':
-    resolution: {integrity: sha512-uAlj+iKhhJb1UCISBoaEvsUrZXHK/ku2MP63EB9jTkODXic6Huob0PSAkXhWLuGEN7Ug5lpjDtGF/T56ku3tNA==}
+  '@fontsource-variable/inter@6.0.1':
+    resolution: {integrity: sha512-VFakf7imBMTVCdtuReS2pq/Bg7oD+aN6iEl50LgA9Xtw8+IiI94JDRfTNhzbtSrOB5a30GddSB0xLOxqvaa8Hw==}
 
-  '@fontsource/dm-serif-display@6.0.1':
-    resolution: {integrity: sha512-ZzL4j+t5LnjMDGxJW3pw9mfbyS4PcB478Gq1ku7mYnlhHJCFr4eo3OEXHWwlc6JabiD1vg+pxV+rTT2u00a67Q==}
+  '@fontsource/dm-serif-display@6.0.0':
+    resolution: {integrity: sha512-FCD8QZ3yBwDiQLBWAHHm0lwkYCa5zsK4C9xI8SWfWTFPKn1hkMuTfYryQhQOABJYSYxwx9xfsPfy9niGy/B3zg==}
 
   '@img/colour@1.1.0':
     resolution: {integrity: sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ==}
@@ -4755,9 +4755,9 @@ snapshots:
 
   '@fontsource-variable/caveat@6.0.1': {}
 
-  '@fontsource-variable/inter@6.0.2': {}
+  '@fontsource-variable/inter@6.0.1': {}
 
-  '@fontsource/dm-serif-display@6.0.1': {}
+  '@fontsource/dm-serif-display@6.0.0': {}
 
   '@img/colour@1.1.0': {}
 
