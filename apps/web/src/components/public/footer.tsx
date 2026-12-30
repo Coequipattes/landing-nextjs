@@ -19,7 +19,7 @@ export function Footer() {
   return (
     <footer className="border-t border-border bg-secondary py-16 text-center">
       <div className="max-w-[1200px] mx-auto px-6">
-        <div className="font-display text-2xl text-primary mb-3">
+        <div className="font-display text-2xl text-rose mb-3">
           Co'équi'pattes
         </div>
         <p className="text-muted-foreground text-sm mb-6">
@@ -34,7 +34,7 @@ export function Footer() {
               target="_blank"
               rel="noopener noreferrer me"
               aria-label={`${label} (nouvel onglet)`}
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-rose/30 text-primary transition-colors hover:bg-primary/10"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-rose/30 text-rose transition-colors hover:bg-rose/10"
             >
               <Icon className="h-5 w-5" aria-hidden="true" />
             </a>

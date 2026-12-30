@@ -11,7 +11,7 @@ function IconMedallion({
     <span
       data-slot="icon-medallion"
       className={cn(
-        "inline-flex size-12 shrink-0 items-center justify-center rounded-xl border border-rose/20 bg-blush/60 text-primary [&_svg]:size-5",
+        "inline-flex size-12 shrink-0 items-center justify-center rounded-xl border border-rose/20 bg-blush/60 text-rose [&_svg]:size-5",
         className,
       )}
       {...props}

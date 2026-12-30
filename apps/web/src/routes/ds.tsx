@@ -110,7 +110,7 @@ function DesignSystemPage() {
   return (
     <main className="min-h-screen bg-background px-8 py-14 text-foreground">
       <div className="mx-auto max-w-4xl">
-        <p className="text-primary">
+        <p className="text-rose">
           <Handwriting word="Manon" className="w-40" />
         </p>
         <h1 className="mb-2 font-display text-4xl text-foreground">

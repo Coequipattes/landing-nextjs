@@ -56,7 +56,7 @@
 - En-têtes de sécurité : `routeRules` dans `vite.config.ts`.
 
 ## Performance & accessibilité
-- **Contraste AA obligatoire, une exception** : le rose de Manon, `--rose` (#e85b79), sert aux boutons (texte blanc, 3.4:1) et aux grands titres (≥ 24px, 2.9:1 sur le beige). Choix assumé (2026-12-30), ne pas l'étendre au petit texte. Petits textes roses = `--rose-deep` (#b92a4a, via `primary`), 4.5:1 sur blanc, beige, surface-2, blush et `primary/10` : ne pas l'éclaircir sans revérifier ces fonds. Contour des champs = `--field` (3:1).
+- **Contraste AA obligatoire, une exception** : le rose de Manon, `--rose` (#e85b79), sert au logo, aux icônes, aux boutons (texte blanc, 3.4:1) et aux grands titres (≥ 24px, 2.9:1 sur le beige). Choix assumé (2026-12-30), ne pas l'étendre au petit texte. Petits textes roses = `--rose-deep` (#be2467, via `primary`), 4.5:1 sur blanc, beige, surface-2 et blush : ne pas l'éclaircir sans revérifier ces fonds. Contour des champs = `--field` (3:1).
 - **Polices auto-hébergées** via `@fontsource*` (plus de Google Fonts). DM Serif Display et Inter préchargées dans `__root.tsx`, polices de repli recalées dans `styles.css`.
 - **Photos des pages** : passer par `ResponsiveImage` ; après ajout/remplacement d'une photo, `pnpm --filter web images` régénère `public/assets/responsive/` + `src/content/responsive-images.ts`.
 - **Cache** (`vite.config.ts`) : build Vite dans `/_build/` (haché, `immutable`), `/assets/` et `/logo/` = 7 jours, donc **renommer** un fichier remplacé. JS/CSS précompressés en br/gzip ; le HTML SSR, lui, doit être compressé par Caddy (`encode zstd gzip`).

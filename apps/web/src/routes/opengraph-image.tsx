@@ -118,7 +118,7 @@ export const Route = createFileRoute("/opengraph-image")({
                       height={(210 * vannes.height) / vannes.width}
                       viewBox={`0 0 ${vannes.width} ${vannes.height}`}
                     >
-                      <path d={vannes.path} fill="#b92a4a" />
+                      <path d={vannes.path} fill="#be2467" />
                     </svg>
                   </div>
                 </div>

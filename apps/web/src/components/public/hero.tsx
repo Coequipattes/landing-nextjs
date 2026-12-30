@@ -9,7 +9,7 @@ import { TrustLine } from "./trust-line";
 const ScrollArrow = () => (
   <div className="flex items-center justify-center w-10 h-10 rounded-full border border-rose/30 bg-background/60 backdrop-blur-sm">
     <ArrowDown
-      className="w-5 h-5 text-primary/70"
+      className="w-5 h-5 text-rose"
       strokeWidth={1.8}
       aria-hidden="true"
     />
@@ -103,7 +103,7 @@ export function Hero() {
 
               {/* H1 — mobile uniquement */}
               <div className="text-center lg:hidden">
-                <p className="text-primary">
+                <p className="text-rose">
                   <Handwriting
                     word="Bonjour, je suis"
                     className="mx-auto w-44"
@@ -127,7 +127,7 @@ export function Hero() {
           <div className="lg:col-span-7 lg:order-1 text-center lg:text-left pb-16 lg:pb-0">
             {/* H1 — desktop uniquement */}
             <div className="hidden lg:block mb-5">
-              <p className="text-primary">
+              <p className="text-rose">
                 <Handwriting word="Bonjour, je suis" className="w-44" />
               </p>
               <h1 className="font-display leading-[1.05]">

@@ -85,7 +85,7 @@ export function ProcessTimeline() {
           />
           {steps.map((step, index) => (
             <li key={step.title} className="relative flex gap-5 pb-8 last:pb-0">
-              <IconMedallion className="relative z-10 bg-blush font-display text-lg">
+              <IconMedallion className="relative z-10 bg-blush font-display text-lg text-primary">
                 {index + 1}
               </IconMedallion>
               <div className="pt-1.5">

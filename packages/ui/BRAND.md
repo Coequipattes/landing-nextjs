@@ -20,8 +20,8 @@ Anti-mood : clinique, corporate, flashy, « startup tech », néon.
 | Rôle | Valeur | Usage |
 | --- | --- | --- |
 | Beige | `#f8ecea` (`--cream`) | fond du site |
-| Rose | `#e85b79` (`--rose`) | boutons, grands titres (≥ 24px) et décor : filets, contours, étoiles, cadres |
-| Rose foncé | `#b92a4a` (`--rose-deep`, `--primary`) | petits textes roses, survol des boutons |
+| Rose | `#e85b79` (`--rose`) | logo, icônes, boutons, grands titres (≥ 24px) et décor : filets, contours, étoiles, cadres |
+| Rose foncé | `#be2467` (`--rose-deep`, `--primary`) | petits textes roses, survol des boutons. Teinte tirée vers le fuchsia : assombrir `#e85b79` tel quel donne du rouge |
 
 Rose choisi sur image le 2026-12-30, face à deux versions fluo (`#fc1a70`). Il passe sous le seuil AA sur les boutons (3,4:1 pour 4,5) et les grands titres (2,9:1 pour 3) : exception assumée, à ne pas étendre au petit texte.
 

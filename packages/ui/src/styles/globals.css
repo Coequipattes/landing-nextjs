@@ -21,8 +21,8 @@
   --brown: #3a2e26; /* texte principal (chaud, pas noir froid) */
   --taupe: #6b5a49; /* texte secondaire (assez foncé pour AA sur crème) */
   --rose: #e85b79; /* rose de Manon : boutons, grands titres et décor */
-  --rose-deep: #b92a4a; /* même teinte, plus foncée : petits textes (AA 4.5:1), survol des boutons */
-  --rose-strong: #b8405b; /* bord des boutons */
+  --rose-deep: #be2467; /* rose foncé, tiré vers le fuchsia pour ne pas virer au rouge : petits textes (AA 4.5:1), survol des boutons */
+  --rose-strong: #bd3f66; /* bord des boutons */
   --blush: #fbdde3; /* fonds doux roses */
   --line: #ecd8d4; /* bordures douces */
   --field: #8c7b74; /* contour des champs (3:1 sur blanc et beige) */

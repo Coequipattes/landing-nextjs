@@ -9,10 +9,10 @@ const toggleChipVariants = cva(
     variants: {
       active: {
         // Selected: solid pink pill, black text — no glow, no lift.
-        true: "border-transparent bg-primary text-primary-foreground",
+        true: "border-transparent bg-rose text-primary-foreground",
         // Unselected: quiet border, brightens on hover — no fill, no lift.
         false:
-          "border-border bg-transparent text-muted-foreground hover:border-primary hover:text-foreground",
+          "border-border bg-transparent text-muted-foreground hover:border-rose hover:text-foreground",
       },
     },
     defaultVariants: {

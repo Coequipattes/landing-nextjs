@@ -52,7 +52,7 @@ function NotFoundPage() {
       <header className="mx-auto flex w-full max-w-6xl items-center py-6">
         <a
           href="/"
-          className="font-display text-2xl text-primary"
+          className="font-display text-2xl text-rose"
           aria-label="Co'équi'pattes, accueil"
         >
           Co'équi'pattes
@@ -61,14 +61,14 @@ function NotFoundPage() {
 
       <section className="mx-auto flex w-full max-w-3xl flex-1 items-center justify-center py-12">
         <div className="w-full rounded-[2rem] border border-rose/10 bg-card/80 px-7 py-12 text-center shadow-[0_24px_80px_rgba(95,57,50,0.07)] backdrop-blur-sm sm:px-14 sm:py-16">
-          <div className="mx-auto mb-7 flex h-20 w-20 items-center justify-center rounded-full border border-rose/15 bg-primary/10 text-primary">
+          <div className="mx-auto mb-7 flex h-20 w-20 items-center justify-center rounded-full border border-rose/15 bg-rose/10 text-rose">
             <PawPrint
               className="h-9 w-9"
               strokeWidth={1.6}
               aria-hidden="true"
             />
           </div>
-          <p className="text-primary">
+          <p className="text-rose">
             <Handwriting word="Ah mince…" className="mx-auto w-40" />
           </p>
           <p className="mt-3 text-xs font-medium uppercase tracking-[0.24em] text-muted-foreground">
