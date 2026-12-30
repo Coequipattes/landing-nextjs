@@ -55,6 +55,11 @@
 - **Limites d'essais** (`src/lib/rate-limit.ts`) : en mémoire, par IP (dernière valeur de `X-Forwarded-For`, posée par Caddy). À revoir si le site passe à plusieurs conteneurs ou derrière un CDN.
 - En-têtes de sécurité : `routeRules` dans `vite.config.ts`.
 
+## Admin
+- **Doit marcher au téléphone** : vérifier chaque page `/admin` à 360 px (aucun défilement horizontal, cibles de 44 px, champs en `text-base`). Menu en onglets en haut, colonne à gauche dès `md`.
+- Appels API : `adminFetch()` (`src/lib/admin-api.ts`) dans `attempt()` (`useAdminAction`, `components/admin/notice.tsx`), jamais `fetch` nu : un échec doit s'afficher, et une session expirée renvoie à la connexion.
+- Photos envoyées : garder `autoOrient()` avant le réencodage, sinon les photos prises à la verticale au téléphone s'affichent couchées.
+
 ## Performance & accessibilité
 - **Contraste AA obligatoire, une exception** : le rose de Manon, `--rose` (#e85b79), sert aux boutons (texte blanc, 3.4:1) et aux grands titres (≥ 24px, 2.9:1 sur le beige). Choix assumé (2026-12-30), ne pas l'étendre au petit texte. Petits textes roses = `--rose-deep` (#b92a4a, via `primary`), 4.5:1 sur blanc, beige, surface-2, blush et `primary/10` : ne pas l'éclaircir sans revérifier ces fonds. Contour des champs = `--field` (3:1).
 - **Polices auto-hébergées** via `@fontsource*` (plus de Google Fonts). Caveat, DM Serif Display et Inter préchargées dans `__root.tsx`, polices de repli recalées dans `styles.css`.
