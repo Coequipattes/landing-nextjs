@@ -1,9 +1,13 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
+import { verifySession } from "@/lib/auth";
 import { getGalleryItems } from "@/lib/gallery";
 import { getReviews } from "@/lib/google-reviews";
 
 const getDashboardData = createServerFn({ method: "GET" }).handler(async () => {
+  // Une server function a sa propre URL, hors de /admin : elle se protège seule.
+  if (!(await verifySession())) throw redirect({ to: "/admin/login" });
+
   const gallery = await getGalleryItems();
   const reviews = await getReviews();
   return {

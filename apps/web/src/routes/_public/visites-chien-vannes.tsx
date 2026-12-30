@@ -14,11 +14,11 @@ import {
   ServiceTestimonials,
 } from "@/components/public/service-page";
 import { visitesChienVannes } from "@/content/service-pages/visites-chien-vannes";
-import { getReviews } from "@/lib/google-reviews";
+import { getVisibleReviews } from "@/lib/google-reviews";
 import { serviceHead } from "@/lib/service-head";
 
 const getServiceReviews = createServerFn({ method: "GET" }).handler(async () =>
-  getReviews(),
+  getVisibleReviews(),
 );
 
 export const Route = createFileRoute("/_public/visites-chien-vannes")({

@@ -30,7 +30,11 @@ function LoginPage() {
     if (res.ok) {
       navigate({ to: "/admin/dashboard" });
     } else {
-      setError("Identifiants invalides");
+      setError(
+        res.status === 429
+          ? "Trop de tentatives, réessayez dans 15 minutes"
+          : "Identifiants invalides",
+      );
       setLoading(false);
     }
   }

@@ -44,6 +44,12 @@ export async function getReviews(): Promise<Review[]> {
   }
 }
 
+// Pour les pages publiques : ce que renvoie un loader est lisible dans le HTML,
+// un avis masqué ne doit donc jamais y arriver.
+export async function getVisibleReviews(): Promise<Review[]> {
+  return (await getReviews()).filter((r) => r.visible !== false);
+}
+
 export async function saveReviews(reviews: Review[]) {
   await writeFile(DATA_PATH, JSON.stringify(reviews, null, 2));
 }

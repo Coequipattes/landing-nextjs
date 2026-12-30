@@ -1,3 +1,5 @@
+import { readFile, writeFile } from "node:fs/promises";
+import path from "node:path";
 import { SignJWT, jwtVerify } from "jose";
 import {
   getCookie,
@@ -5,12 +7,39 @@ import {
   deleteCookie,
 } from "@tanstack/react-start/server";
 import { serverEnv } from "./env.server";
+import { matchesPasswordHash } from "./password";
 
 const getSecret = () => new TextEncoder().encode(serverEnv.authSecret);
 const COOKIE_NAME = "admin-session";
 
+// Date de la dernière déconnexion : toute session ouverte avant est refusée,
+// même si son cookie a été copié. Sur le volume, pour survivre aux redémarrages.
+const REVOCATION_PATH = path.join(process.cwd(), "src/data/session.json");
+
+async function getRevokedBefore(): Promise<number> {
+  try {
+    return JSON.parse(await readFile(REVOCATION_PATH, "utf-8")).revokedBefore;
+  } catch (err) {
+    if ((err as NodeJS.ErrnoException).code === "ENOENT") return 0;
+    throw err;
+  }
+}
+
+async function isValidToken(token: string): Promise<boolean> {
+  try {
+    const { payload } = await jwtVerify(token, getSecret());
+    const openedAt =
+      typeof payload.openedAt === "number"
+        ? payload.openedAt
+        : (payload.iat ?? 0) * 1000;
+    return openedAt > (await getRevokedBefore());
+  } catch {
+    return false;
+  }
+}
+
 export async function createSession() {
-  const token = await new SignJWT({ role: "admin" })
+  const token = await new SignJWT({ role: "admin", openedAt: Date.now() })
     .setProtectedHeader({ alg: "HS256" })
     .setExpirationTime("7d")
     .setIssuedAt()
@@ -26,29 +55,21 @@ export async function createSession() {
 }
 
 export async function verifySession(): Promise<boolean> {
-  try {
-    const token = getCookie(COOKIE_NAME);
-    if (!token) return false;
-    await jwtVerify(token, getSecret());
-    return true;
-  } catch {
-    return false;
-  }
+  const token = getCookie(COOKIE_NAME);
+  return token ? isValidToken(token) : false;
 }
 
 export async function destroySession() {
+  // Seule une session valide peut déconnecter les autres.
+  if (await verifySession()) {
+    await writeFile(
+      REVOCATION_PATH,
+      JSON.stringify({ revokedBefore: Date.now() }),
+    );
+  }
   deleteCookie(COOKIE_NAME);
 }
 
 export async function verifyPassword(password: string): Promise<boolean> {
-  const storedHash = serverEnv.adminPasswordHash || undefined;
-  if (!storedHash) return false;
-
-  const { createHash } = await import("node:crypto");
-  const { timingSafeEqual } = await import("node:crypto");
-  const inputHash = createHash("sha256").update(password).digest("hex");
-  const a = Buffer.from(inputHash);
-  const b = Buffer.from(storedHash);
-  if (a.length !== b.length) return false;
-  return timingSafeEqual(a, b);
+  return matchesPasswordHash(password, serverEnv.adminPasswordHash);
 }

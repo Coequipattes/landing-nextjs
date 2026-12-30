@@ -5,6 +5,7 @@ import {
   addGalleryImage,
   deleteGalleryImage,
   updateGalleryImage,
+  InvalidImageError,
 } from "@/lib/gallery";
 
 async function requireAuth(): Promise<Response | null> {
@@ -29,19 +30,24 @@ export const Route = createFileRoute("/api/admin/galerie")({
         if (denied) return denied;
 
         const formData = await request.formData();
-        const file = formData.get("file") as File;
+        const file = formData.get("file");
         const title = formData.get("title") as string;
         const category = formData.get("category") as string;
 
-        if (!file || !title || !category) {
+        if (!(file instanceof File) || !title || !category) {
           return Response.json(
             { error: "Champs requis manquants" },
             { status: 400 },
           );
         }
 
-        const item = await addGalleryImage(file, title, category);
-        return Response.json(item, { status: 201 });
+        try {
+          const item = await addGalleryImage(file, title, category);
+          return Response.json(item, { status: 201 });
+        } catch (error) {
+          if (!(error instanceof InvalidImageError)) throw error;
+          return Response.json({ error: error.message }, { status: 400 });
+        }
       },
 
       PUT: async ({ request }) => {
