@@ -4,9 +4,9 @@ import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 import { TanStackDevtools } from "@tanstack/react-devtools";
 import { ArrowRight, PawPrint } from "lucide-react";
 import { Button } from "@coequipattes/ui/components/button";
+import { Handwriting } from "@/components/public/handwriting";
 import { initAnalyticsTracking } from "@/lib/analytics";
 
-import caveatUrl from "@fontsource-variable/caveat/files/caveat-latin-wght-normal.woff2?url";
 import interUrl from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
 import dmSerifUrl from "@fontsource/dm-serif-display/files/dm-serif-display-latin-400-normal.woff2?url";
 import appCss from "../styles.css?url";
@@ -25,7 +25,7 @@ export const Route = createRootRoute({
       { property: "og:site_name", content: SITE_NAME },
     ],
     links: [
-      ...[caveatUrl, dmSerifUrl, interUrl].map((href) => ({
+      ...[dmSerifUrl, interUrl].map((href) => ({
         rel: "preload",
         href,
         as: "font",
@@ -68,7 +68,9 @@ function NotFoundPage() {
               aria-hidden="true"
             />
           </div>
-          <p className="font-accent text-2xl text-primary">Ah mince…</p>
+          <p className="text-primary">
+            <Handwriting word="Ah mince…" className="mx-auto w-40" />
+          </p>
           <p className="mt-3 text-xs font-medium uppercase tracking-[0.24em] text-muted-foreground">
             Erreur 404
           </p>

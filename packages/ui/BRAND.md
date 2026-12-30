@@ -30,8 +30,8 @@ Rose choisi sur image le 2026-12-30, face à deux versions fluo (`#fc1a70`). Il 
 ## Principes de design (dérivés du mood)
 - **Motion** : calme, jamais brusque. *Un mouvement brusque = anxiété ; un mouvement doux = réassurance.* Hover = couleur/opacité douce, transitions 150-200ms, **zéro saut/scale/rotation/glow néon**.
 - **Couleur** : le rose = tendresse/soin, pas un néon qui crie. Le fond clair porte la lumière et la douceur.
-- **Typo** (DA de Manon) : **Breathing** (la plus grande : signature « Manon » du hero, petits mots manuscrits), **DM Serif Display** (titres ; une seule graisse, ne pas y mettre `font-bold` ni `font-semibold`), **Inter** (texte courant).
-- **Breathing n'est pas encore sur le site** : les versions gratuites sont réservées à l'usage personnel, il faut une licence web. **Caveat** la remplace en attendant. Une fois le fichier woff2 obtenu : l'ajouter en `@font-face`, le mettre en tête de `--font-script` (`apps/web/src/styles.css`) et le précharger dans `__root.tsx` à la place de Caveat.
+- **Typo** (DA de Manon) : **DM Serif Display** (titres ; une seule graisse, ne pas y mettre `font-bold` ni `font-semibold`), **Inter** (texte courant).
+- **Manuscrit = la vraie écriture de Manon**, à la place de la police Breathing (licence web payante). Ce sont des dessins, pas une police : composant `Handwriting`, tracés dans `apps/web/src/content/handwriting.ts`. Mots disponibles : « Manon », « Bonjour, je suis », « Ah mince… », « à Vannes ». Tout nouveau mot doit être écrit par Manon puis tracé ; ne pas imiter son écriture avec une police.
 - **Photos** : Manon avec les animaux — preuve d'humanité et de proximité.
 - **Voix** : « je », première personne, chaleureuse.
 

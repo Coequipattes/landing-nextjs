@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { ArrowDown } from "lucide-react";
 import { Button } from "@coequipattes/ui/components/button";
 import { MediaFrame } from "@coequipattes/ui/components/media-frame";
+import { Handwriting } from "./handwriting";
 import { ResponsiveImage } from "./responsive-image";
 import { TrustLine } from "./trust-line";
 
@@ -102,12 +103,15 @@ export function Hero() {
 
               {/* H1 — mobile uniquement */}
               <div className="text-center lg:hidden">
-                <p className="font-accent text-primary text-2xl mb-2">
-                  Bonjour, je suis
+                <p className="text-primary">
+                  <Handwriting
+                    word="Bonjour, je suis"
+                    className="mx-auto w-44"
+                  />
                 </p>
                 <h1 className="font-display leading-[1.05]">
-                  <span className="block font-accent text-rose text-7xl">
-                    Manon
+                  <span className="block text-rose">
+                    <Handwriting word="Manon" className="mx-auto w-56" />
                   </span>
                   <span className="block text-foreground text-xl font-normal mt-3 leading-snug text-balance">
                     Votre partenaire équestre et animalier dans la région
@@ -123,12 +127,12 @@ export function Hero() {
           <div className="lg:col-span-7 lg:order-1 text-center lg:text-left pb-16 lg:pb-0">
             {/* H1 — desktop uniquement */}
             <div className="hidden lg:block mb-7">
-              <p className="font-accent text-primary text-3xl mb-3">
-                Bonjour, je suis
+              <p className="text-primary">
+                <Handwriting word="Bonjour, je suis" className="w-48" />
               </p>
-              <h1 className="font-display leading-[1.05] mb-6">
-                <span className="block font-accent text-rose text-[6.5rem] leading-[0.9]">
-                  Manon
+              <h1 className="font-display leading-[1.05]">
+                <span className="block text-rose">
+                  <Handwriting word="Manon" className="mt-3 w-[18rem]" />
                 </span>
                 <span className="block text-foreground text-2xl lg:text-[1.75rem] font-normal mt-4 leading-snug">
                   Votre partenaire équestre et animalier

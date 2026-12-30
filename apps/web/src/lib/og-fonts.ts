@@ -34,23 +34,20 @@ export async function loadBrandFonts() {
   ];
 }
 
-// Polices de la marque (DM Serif Display / Inter / Caveat manuscrit), alignées sur
+// Polices de la marque (DM Serif Display / Inter), alignées sur
 // styles.css. Utilisées par les OG images du site (racine + pages service). Les
 // cartes/posts parrainage gardent loadBrandFonts (rendu Satori historique).
 export async function loadClairFonts() {
-  const [dmSerifDisplay, interSemibold, interMedium, caveatBold] =
-    await Promise.all([
-      loadFont("DM Serif Display", 400),
-      loadFont("Inter", 600),
-      loadFont("Inter", 500),
-      loadFont("Caveat", 700),
-    ]);
+  const [dmSerifDisplay, interSemibold, interMedium] = await Promise.all([
+    loadFont("DM Serif Display", 400),
+    loadFont("Inter", 600),
+    loadFont("Inter", 500),
+  ]);
 
   return [
     { name: "DM Serif Display", data: dmSerifDisplay, weight: 400 as const },
     { name: "Inter", data: interSemibold, weight: 600 as const },
     { name: "Inter", data: interMedium, weight: 500 as const },
-    { name: "Caveat", data: caveatBold, weight: 700 as const },
   ];
 }
 
