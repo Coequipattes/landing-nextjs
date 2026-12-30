@@ -25,10 +25,10 @@ importers:
       '@fontsource-variable/caveat':
         specifier: ^6.0.1
         version: 6.0.1
-      '@fontsource-variable/fraunces':
+      '@fontsource-variable/inter':
         specifier: ^6.0.2
         version: 6.0.2
-      '@fontsource-variable/hanken-grotesk':
+      '@fontsource/dm-serif-display':
         specifier: ^6.0.1
         version: 6.0.1
       '@tailwindcss/vite':
@@ -517,11 +517,11 @@ packages:
   '@fontsource-variable/caveat@6.0.1':
     resolution: {integrity: sha512-QwFAezobA9u7BXYjWMWWfd70dfps/wLBGBNwKa78x7meT/b/vdyzOkFZ9zKz0E3WxNrGK7Zu5arvpwb8aGERvg==}
 
-  '@fontsource-variable/fraunces@6.0.2':
-    resolution: {integrity: sha512-XPrCYBSld7FrpOBTETVF52TcdmHpbs0b69ICQTBhzjuGeNMEVECN1BKXeilAOpjdsMXPYdIxzzFq9/4ohxyI4w==}
+  '@fontsource-variable/inter@6.0.2':
+    resolution: {integrity: sha512-uAlj+iKhhJb1UCISBoaEvsUrZXHK/ku2MP63EB9jTkODXic6Huob0PSAkXhWLuGEN7Ug5lpjDtGF/T56ku3tNA==}
 
-  '@fontsource-variable/hanken-grotesk@6.0.1':
-    resolution: {integrity: sha512-UEqBEkKoF7NM4wkTRtBJYsZAXkqSqa38mwwrQ0dY69eccSXn4m52SxEp7fPezRdn1u93+sv7DgLQHWBJQClyEg==}
+  '@fontsource/dm-serif-display@6.0.1':
+    resolution: {integrity: sha512-ZzL4j+t5LnjMDGxJW3pw9mfbyS4PcB478Gq1ku7mYnlhHJCFr4eo3OEXHWwlc6JabiD1vg+pxV+rTT2u00a67Q==}
 
   '@img/colour@1.1.0':
     resolution: {integrity: sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ==}
@@ -4755,9 +4755,9 @@ snapshots:
 
   '@fontsource-variable/caveat@6.0.1': {}
 
-  '@fontsource-variable/fraunces@6.0.2': {}
+  '@fontsource-variable/inter@6.0.2': {}
 
-  '@fontsource-variable/hanken-grotesk@6.0.1': {}
+  '@fontsource/dm-serif-display@6.0.1': {}
 
   '@img/colour@1.1.0': {}
 

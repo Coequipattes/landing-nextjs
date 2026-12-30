@@ -7,8 +7,8 @@ import { displayUrl } from "@/lib/env";
 import { loadClairFonts } from "@/lib/og-fonts";
 
 // OG image dynamique, une par page service (CTR de partage social + aperçu IA).
-// Route distincte de /opengraph-image (protégée) : palette « clair chaleureux »
-// de la marque, titre/sous-titre injectés depuis le contenu de la page.
+// Route distincte de /opengraph-image (protégée) : palette de la
+// marque, titre/sous-titre injectés depuis le contenu de la page.
 export const Route = createFileRoute("/og-service/$slug/opengraph-image")({
   server: {
     handlers: {
@@ -33,7 +33,7 @@ export const Route = createFileRoute("/og-service/$slug/opengraph-image")({
               display: "flex",
               position: "relative",
               overflow: "hidden",
-              background: "#fbf6f1",
+              background: "#f8ecea",
             }}
           >
             {/* Panneau gauche — texte */}
@@ -70,7 +70,7 @@ export const Route = createFileRoute("/og-service/$slug/opengraph-image")({
                     width: 5,
                     height: 5,
                     borderRadius: "50%",
-                    background: "#e05b8a",
+                    background: "#e85b79",
                     display: "flex",
                   }}
                 />
@@ -78,7 +78,7 @@ export const Route = createFileRoute("/og-service/$slug/opengraph-image")({
                   style={{
                     color: "#6b5a49",
                     fontSize: 14,
-                    fontFamily: "Hanken Grotesk",
+                    fontFamily: "Inter",
                     letterSpacing: "2.5px",
                     textTransform: "uppercase",
                   }}
@@ -98,9 +98,9 @@ export const Route = createFileRoute("/og-service/$slug/opengraph-image")({
                 <div
                   style={{
                     fontSize: 58,
-                    fontWeight: 700,
+                    fontWeight: 400,
                     color: "#3a2e26",
-                    fontFamily: "Fraunces",
+                    fontFamily: "DM Serif Display",
                     lineHeight: 1.1,
                     display: "flex",
                   }}
@@ -111,7 +111,7 @@ export const Route = createFileRoute("/og-service/$slug/opengraph-image")({
                   style={{
                     color: "#6b5a49",
                     fontSize: 22,
-                    fontFamily: "Hanken Grotesk",
+                    fontFamily: "Inter",
                     fontWeight: 500,
                     marginTop: 4,
                     lineHeight: 1.35,
@@ -127,7 +127,7 @@ export const Route = createFileRoute("/og-service/$slug/opengraph-image")({
                 style={{
                   color: "#3a2e26",
                   fontSize: 15,
-                  fontFamily: "Hanken Grotesk",
+                  fontFamily: "Inter",
                   fontWeight: 600,
                   letterSpacing: "1.5px",
                 }}

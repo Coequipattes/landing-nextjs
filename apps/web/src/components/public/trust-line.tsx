@@ -23,7 +23,7 @@ export function TrustLine({
   return (
     <ul
       className={cn(
-        "flex flex-wrap items-center gap-x-5 gap-y-1 text-[0.9rem] text-muted-foreground",
+        "flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.85rem] sm:gap-x-5 sm:text-[0.9rem] text-muted-foreground",
         className,
       )}
     >
@@ -31,12 +31,9 @@ export function TrustLine({
         <li>
           <a
             href={reviewsHref}
-            className="inline-flex min-h-6 items-center gap-1.5 underline decoration-primary/40 underline-offset-4 transition-colors hover:text-foreground"
+            className="inline-flex min-h-6 items-center gap-1.5 underline decoration-rose/40 underline-offset-4 transition-colors hover:text-foreground"
           >
-            <Star
-              className="size-4 fill-primary text-primary"
-              aria-hidden="true"
-            />
+            <Star className="size-4 fill-rose text-rose" aria-hidden="true" />
             {average}/5 sur {visible.length} avis Google
           </a>
         </li>
@@ -45,7 +42,7 @@ export function TrustLine({
         <li key={fact} className="flex min-h-6 items-center gap-2">
           <span
             aria-hidden="true"
-            className="inline-block size-1.5 rounded-full bg-primary"
+            className="inline-block size-1.5 rounded-full bg-rose"
           />
           {fact}
         </li>

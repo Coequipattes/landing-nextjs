@@ -18,7 +18,7 @@ function StarRating({ value = 5 }: { value?: number }) {
           aria-hidden="true"
           className={cn(
             "size-4",
-            i < value ? "fill-primary text-primary" : "fill-none text-border",
+            i < value ? "fill-rose text-rose" : "fill-none text-border",
           )}
         />
       ))}

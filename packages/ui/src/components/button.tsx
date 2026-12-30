@@ -12,11 +12,11 @@ const buttonVariants = cva(
         // Primary CTA: rose pill with a solid deeper-rose bottom edge + soft
         // ambient shadow (tactile "3D" depth, no gradient/glow). Presses down on click.
         primary:
-          "bg-primary text-primary-foreground shadow-[0_3px_0_0_var(--rose-strong),0_7px_16px_-6px_rgba(224,91,138,0.5)] hover:bg-primary/95 hover:shadow-[0_3px_0_0_var(--rose-strong),0_9px_22px_-6px_rgba(224,91,138,0.6)] active:translate-y-[2px] active:shadow-[0_1px_0_0_var(--rose-strong),0_3px_10px_-6px_rgba(224,91,138,0.45)]",
+          "bg-primary text-primary-foreground shadow-[0_3px_0_0_var(--rose-strong),0_7px_16px_-6px_rgba(232,91,121,0.5)] hover:bg-primary/95 hover:shadow-[0_3px_0_0_var(--rose-strong),0_9px_22px_-6px_rgba(232,91,121,0.6)] active:translate-y-[2px] active:shadow-[0_1px_0_0_var(--rose-strong),0_3px_10px_-6px_rgba(232,91,121,0.45)]",
         // Outline pill: rose border; on hover it fills and picks up the same
         // tactile edge + press as the primary (coherent, but quieter at rest).
         outline:
-          "border-2 border-primary text-foreground hover:bg-primary hover:text-primary-foreground hover:shadow-[0_3px_0_0_var(--rose-strong),0_7px_16px_-6px_rgba(224,91,138,0.5)] active:translate-y-[2px] active:shadow-[0_1px_0_0_var(--rose-strong),0_3px_10px_-6px_rgba(224,91,138,0.45)]",
+          "border-2 border-rose text-foreground hover:bg-primary hover:text-primary-foreground hover:shadow-[0_3px_0_0_var(--rose-strong),0_7px_16px_-6px_rgba(232,91,121,0.5)] active:translate-y-[2px] active:shadow-[0_1px_0_0_var(--rose-strong),0_3px_10px_-6px_rgba(232,91,121,0.45)]",
         // Ghost: rose text, faint rose wash on hover.
         ghost: "text-primary hover:bg-primary/10",
         // Secondary: warm surface with a soft neutral edge + press (subtler depth).

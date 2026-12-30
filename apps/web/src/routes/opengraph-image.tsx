@@ -24,7 +24,7 @@ export const Route = createFileRoute("/opengraph-image")({
               display: "flex",
               position: "relative",
               overflow: "hidden",
-              background: "#fbf6f1",
+              background: "#f8ecea",
             }}
           >
             {/* Panneau gauche — texte */}
@@ -61,7 +61,7 @@ export const Route = createFileRoute("/opengraph-image")({
                     width: 5,
                     height: 5,
                     borderRadius: "50%",
-                    background: "#e05b8a",
+                    background: "#e85b79",
                     display: "flex",
                   }}
                 />
@@ -69,7 +69,7 @@ export const Route = createFileRoute("/opengraph-image")({
                   style={{
                     color: "#6b5a49",
                     fontSize: 14,
-                    fontFamily: "Hanken Grotesk",
+                    fontFamily: "Inter",
                     letterSpacing: "2.5px",
                     textTransform: "uppercase",
                   }}
@@ -89,9 +89,9 @@ export const Route = createFileRoute("/opengraph-image")({
                 <div
                   style={{
                     fontSize: 46,
-                    fontWeight: 700,
+                    fontWeight: 400,
                     color: "#3a2e26",
-                    fontFamily: "Fraunces",
+                    fontFamily: "DM Serif Display",
                     lineHeight: 1.15,
                     display: "flex",
                     flexDirection: "column",
@@ -106,9 +106,9 @@ export const Route = createFileRoute("/opengraph-image")({
                     style={{
                       fontSize: 54,
                       fontFamily: "Caveat",
-                      color: "#c9426f",
+                      color: "#b92a4a",
                       lineHeight: 1.05,
-                      background: "rgba(224,91,138,0.10)",
+                      background: "rgba(232,91,121,0.10)",
                       padding: "0 10px",
                       borderRadius: 6,
                     }}
@@ -120,7 +120,7 @@ export const Route = createFileRoute("/opengraph-image")({
                   style={{
                     color: "#6b5a49",
                     fontSize: 16,
-                    fontFamily: "Hanken Grotesk",
+                    fontFamily: "Inter",
                     marginTop: 16,
                     letterSpacing: "0.3px",
                   }}
@@ -133,7 +133,7 @@ export const Route = createFileRoute("/opengraph-image")({
                 style={{
                   color: "#3a2e26",
                   fontSize: 15,
-                  fontFamily: "Hanken Grotesk",
+                  fontFamily: "Inter",
                   fontWeight: 600,
                   letterSpacing: "1.5px",
                 }}

@@ -15,14 +15,14 @@ export function SectionHeader({
   return (
     <div className="text-center mb-10 md:mb-14">
       <div className="inline-flex items-center gap-3 mb-4">
-        <span className="block w-8 h-px bg-primary/40" />
+        <span className="block w-8 h-px bg-rose/40" />
         <Label className="text-[0.8rem] uppercase tracking-[4px] text-primary font-semibold">
           {label}
         </Label>
-        <span className="block w-8 h-px bg-primary/40" />
+        <span className="block w-8 h-px bg-rose/40" />
       </div>
       {title && (
-        <h2 className="font-display text-[1.75rem] md:text-[3rem] font-bold text-foreground leading-[1.2] text-balance">
+        <h2 className="font-display text-[1.75rem] md:text-[3rem] text-foreground leading-[1.2] text-balance">
           {title}
         </h2>
       )}

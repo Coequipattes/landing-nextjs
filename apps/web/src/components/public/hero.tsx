@@ -6,7 +6,7 @@ import { ResponsiveImage } from "./responsive-image";
 import { TrustLine } from "./trust-line";
 
 const ScrollArrow = () => (
-  <div className="flex items-center justify-center w-10 h-10 rounded-full border border-primary/30 bg-background/60 backdrop-blur-sm">
+  <div className="flex items-center justify-center w-10 h-10 rounded-full border border-rose/30 bg-background/60 backdrop-blur-sm">
     <ArrowDown
       className="w-5 h-5 text-primary/70"
       strokeWidth={1.8}
@@ -25,10 +25,10 @@ function HeroActions({ className }: { className?: string }) {
   return (
     <div className={className}>
       <div className="flex flex-wrap gap-3 md:gap-4 justify-center lg:justify-start">
-        <Button asChild size="lg" className="px-5 sm:px-9">
+        <Button asChild size="lg" className="px-4 sm:px-9">
           <a href="#contact">Prendre contact</a>
         </Button>
-        <Button asChild variant="outline" size="lg" className="px-5 sm:px-9">
+        <Button asChild variant="outline" size="lg" className="px-4 sm:px-9">
           <a href="#services">Voir mes services</a>
         </Button>
       </div>
@@ -106,7 +106,9 @@ export function Hero() {
                   Bonjour, je suis
                 </p>
                 <h1 className="font-display leading-[1.05]">
-                  <span className="block text-primary text-5xl">Manon</span>
+                  <span className="block font-accent text-primary text-7xl">
+                    Manon
+                  </span>
                   <span className="block text-foreground text-xl font-normal mt-3 leading-snug text-balance">
                     Votre partenaire équestre et animalier dans la région
                     Vannetaise
@@ -125,7 +127,7 @@ export function Hero() {
                 Bonjour, je suis
               </p>
               <h1 className="font-display leading-[1.05] mb-6">
-                <span className="block text-primary text-7xl lg:text-[5.5rem]">
+                <span className="block font-accent text-primary text-[6.5rem] leading-[0.9]">
                   Manon
                 </span>
                 <span className="block text-foreground text-2xl lg:text-[1.75rem] font-normal mt-4 leading-snug">
@@ -139,7 +141,7 @@ export function Hero() {
               <h2 className="font-display text-2xl text-primary text-balance mb-4 md:mb-5 lg:mb-4">
                 Une approche douce, humaine et passionnée
               </h2>
-              <p className="text-base md:text-[1.05rem] text-foreground/90 leading-[1.8] mb-4 text-left">
+              <p className="text-base text-foreground/90 leading-[1.8] mb-4 text-left">
                 Pour vos animaux de compagnie, je deviens votre{" "}
                 <strong className="text-primary font-semibold">
                   relais de confiance
@@ -153,7 +155,7 @@ export function Hero() {
                   les siens.
                 </strong>
               </p>
-              <p className="text-base md:text-[1.05rem] text-foreground/90 leading-[1.8] text-left">
+              <p className="text-base text-foreground/90 leading-[1.8] text-left">
                 Côté équitation, j&apos;accompagne cavaliers et cavalières de
                 tous niveaux dans une approche{" "}
                 <strong className="text-primary font-semibold">

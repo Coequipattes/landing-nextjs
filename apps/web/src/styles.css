@@ -1,9 +1,9 @@
 /* Polices auto-hébergées (fontsource) : aucune requête vers Google, et plus de
-   feuille de style tierce bloquante. Les deux polices visibles au premier écran
-   sont préchargées dans __root.tsx. Le design system (globals.css) mappe
+   feuille de style tierce bloquante. Les polices visibles au premier écran sont
+   préchargées dans __root.tsx. Le design system (globals.css) mappe
    --font-sans/-display/-accent sur les trois variables CSS ci-dessous. */
-@import "@fontsource-variable/fraunces/opsz.css";
-@import "@fontsource-variable/hanken-grotesk";
+@import "@fontsource/dm-serif-display";
+@import "@fontsource-variable/inter";
 @import "@fontsource-variable/caveat";
 
 @import "@coequipattes/ui/globals.css";
@@ -14,29 +14,39 @@
 /* Polices de repli recalées sur les métriques des vraies polices : le texte ne
    bouge pas quand elles arrivent. Valeurs calculées avec @capsizecss/metrics. */
 @font-face {
-  font-family: "Fraunces Fallback";
+  font-family: "DM Serif Display Fallback";
   src: local("Georgia");
-  size-adjust: 105.2%;
-  ascent-override: 92.96%;
-  descent-override: 24.24%;
+  size-adjust: 100.04%;
+  ascent-override: 103.55%;
+  descent-override: 33.49%;
   line-gap-override: 0%;
 }
 @font-face {
-  font-family: "Hanken Grotesk Fallback";
+  font-family: "Inter Fallback";
   src: local("Arial");
-  size-adjust: 100.94%;
-  ascent-override: 99.07%;
-  descent-override: 30.02%;
+  size-adjust: 107.12%;
+  ascent-override: 90.44%;
+  descent-override: 22.52%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Caveat Fallback";
+  src: local("Arial");
+  size-adjust: 76.94%;
+  ascent-override: 124.77%;
+  descent-override: 38.99%;
   line-gap-override: 0%;
 }
 
 :root {
-  --font-hanken:
-    "Hanken Grotesk Variable", "Hanken Grotesk Fallback", ui-sans-serif,
-    system-ui, sans-serif;
-  --font-fraunces:
-    "Fraunces Variable", "Fraunces Fallback", Georgia, "Times New Roman", serif;
-  --font-caveat: "Caveat Variable", ui-sans-serif, cursive;
+  --font-inter:
+    "Inter Variable", "Inter Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-dm-serif:
+    "DM Serif Display", "DM Serif Display Fallback", Georgia, "Times New Roman",
+    serif;
+  /* Caveat remplace Breathing (DA de Manon) tant que sa licence web n'est pas
+     achetée : voir packages/ui/BRAND.md. */
+  --font-script: "Caveat Variable", "Caveat Fallback", cursive;
 }
 
 /* App-specific chrome (tokens live in @coequipattes/ui). */
@@ -154,7 +164,7 @@ body {
   background: var(--background);
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--primary);
+  background: var(--rose);
   border-radius: 4px;
 }
 
