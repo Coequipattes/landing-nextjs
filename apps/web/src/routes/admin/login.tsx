@@ -1,5 +1,7 @@
-import { useState } from "react";
+import { Button } from "@coequipattes/ui/components/button";
+import { Input } from "@coequipattes/ui/components/input";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { useState } from "react";
 
 export const Route = createFileRoute("/admin/login")({
   component: LoginPage,
@@ -25,35 +27,37 @@ function LoginPage() {
         email: data.get("email"),
         password: data.get("password"),
       }),
-    });
+    }).catch(() => null);
 
-    if (res.ok) {
+    if (res?.ok) {
       navigate({ to: "/admin/dashboard" });
     } else {
       setError(
-        res.status === 429
-          ? "Trop de tentatives, réessayez dans 15 minutes"
-          : "Identifiants invalides",
+        !res
+          ? "Connexion impossible. Vérifiez le réseau et réessayez."
+          : res.status === 429
+            ? "Trop de tentatives, réessayez dans 15 minutes"
+            : "Identifiants invalides",
       );
       setLoading(false);
     }
   }
 
   return (
-    <main className="min-h-screen flex items-center justify-center bg-gray-50 px-4">
+    <main className="flex min-h-svh items-center justify-center px-4 py-8">
       <div className="w-full max-w-sm">
-        <h1 className="text-2xl font-bold text-center mb-8 text-gray-900">
+        <h1 className="mb-8 text-center font-display text-3xl">
           Administration
         </h1>
 
         <form
           onSubmit={handleSubmit}
-          className="bg-white rounded-xl shadow-sm border border-gray-200 p-8 space-y-5"
+          className="space-y-5 rounded-xl border border-border bg-card p-6 shadow-sm sm:p-8"
         >
           {error && (
             <div
               role="alert"
-              className="bg-red-50 text-red-700 px-4 py-2 rounded-lg text-sm"
+              className="rounded-lg bg-blush px-4 py-2 text-sm text-accent-foreground"
             >
               {error}
             </div>
@@ -62,44 +66,38 @@ function LoginPage() {
           <div>
             <label
               htmlFor="login-email"
-              className="block text-sm font-medium text-gray-700 mb-1"
+              className="mb-1 block text-sm font-medium"
             >
               Email
             </label>
-            <input
+            <Input
               id="login-email"
               type="email"
               name="email"
               autoComplete="username"
               required
-              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-pink-300 focus:border-pink-400 outline-none"
             />
           </div>
 
           <div>
             <label
               htmlFor="login-password"
-              className="block text-sm font-medium text-gray-700 mb-1"
+              className="mb-1 block text-sm font-medium"
             >
               Mot de passe
             </label>
-            <input
+            <Input
               id="login-password"
               type="password"
               name="password"
               autoComplete="current-password"
               required
-              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-pink-300 focus:border-pink-400 outline-none"
             />
           </div>
 
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full bg-pink-700 text-white py-2.5 rounded-lg font-medium text-sm hover:bg-pink-800 transition-colors disabled:opacity-50"
-          >
+          <Button type="submit" disabled={loading} className="w-full">
             {loading ? "Connexion..." : "Se connecter"}
-          </button>
+          </Button>
         </form>
       </div>
     </main>

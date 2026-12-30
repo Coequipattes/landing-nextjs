@@ -1,5 +1,11 @@
-import { useEffect, useState } from "react";
+import { Button } from "@coequipattes/ui/components/button";
+import { Input } from "@coequipattes/ui/components/input";
+import { NativeSelect } from "@coequipattes/ui/components/native-select";
 import { createFileRoute } from "@tanstack/react-router";
+import { useCallback, useEffect, useState } from "react";
+import { AdminNotice, useAdminAction } from "@/components/admin/notice";
+import { galleryCategoryNames } from "@/content/gallery-categories";
+import { adminFetch } from "@/lib/admin-api";
 
 export const Route = createFileRoute("/admin/dashboard/galerie")({
   component: GaleriePage,
@@ -11,116 +17,117 @@ type GalleryItem = {
   category: string;
 };
 
-const categories = ["equitation", "chiens", "chats"];
+const categoryOptions = Object.entries(galleryCategoryNames).map(
+  ([value, label]) => (
+    <option key={value} value={value}>
+      {label}
+    </option>
+  ),
+);
 
 function GaleriePage() {
   const [items, setItems] = useState<GalleryItem[]>([]);
   const [uploading, setUploading] = useState(false);
+  const { attempt, notice, dismiss } = useAdminAction();
 
-  async function loadItems() {
-    const res = await fetch("/api/admin/galerie");
-    if (res.ok) setItems(await res.json());
-  }
+  const loadItems = useCallback(async () => {
+    const res = await adminFetch("/api/admin/galerie");
+    setItems(await res.json());
+  }, []);
 
   useEffect(() => {
-    loadItems();
-  }, []);
+    attempt(loadItems);
+  }, [attempt, loadItems]);
 
   async function handleUpload(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setUploading(true);
     const form = e.currentTarget;
-    const data = new FormData(form);
 
-    const res = await fetch("/api/admin/galerie", {
-      method: "POST",
-      body: data,
-    });
-
-    if (res.ok) {
+    await attempt(async () => {
+      await adminFetch("/api/admin/galerie", {
+        method: "POST",
+        body: new FormData(form),
+      });
       form.reset();
       await loadItems();
-    }
+    }, "Photo ajoutée à la fin de la galerie.");
     setUploading(false);
   }
 
   async function handleDelete(src: string) {
     if (!confirm("Supprimer cette image ?")) return;
-    await fetch("/api/admin/galerie", {
-      method: "DELETE",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ src }),
-    });
-    await loadItems();
+    await attempt(async () => {
+      await adminFetch("/api/admin/galerie", {
+        method: "DELETE",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ src }),
+      });
+      await loadItems();
+    }, "Photo supprimée.");
   }
 
-  async function handleUpdate(src: string, title: string, category: string) {
-    await fetch("/api/admin/galerie", {
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ src, title, category }),
-    });
-    await loadItems();
+  function handleUpdate(src: string, title: string, category: string) {
+    return attempt(async () => {
+      await adminFetch("/api/admin/galerie", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ src, title, category }),
+      });
+      await loadItems();
+    }, "Photo modifiée.");
   }
 
   return (
     <div>
-      <h1 className="text-2xl font-bold text-gray-900 mb-8">Galerie</h1>
+      <h1 className="mb-6 font-display text-3xl md:mb-8">Galerie</h1>
 
-      {/* Upload form */}
       <form
         onSubmit={handleUpload}
-        className="bg-white rounded-xl border border-gray-200 p-6 mb-8 flex flex-wrap gap-4 items-end"
+        className="mb-6 grid gap-4 rounded-xl border border-border bg-card p-4 md:mb-8 md:p-6 lg:grid-cols-[2fr_2fr_1fr_auto] lg:items-end"
       >
-        <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">
+        <div className="min-w-0">
+          <label
+            htmlFor="upload-file"
+            className="mb-1 block text-sm font-medium"
+          >
             Image
           </label>
-          <input
+          <Input
+            id="upload-file"
             type="file"
             name="file"
             accept="image/*"
             required
-            className="text-sm"
+            className="py-1.5 pl-1.5 text-sm file:mr-3 file:h-full file:rounded-md file:bg-secondary file:px-3 file:font-medium"
           />
         </div>
-        <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">
+        <div className="min-w-0">
+          <label
+            htmlFor="upload-title"
+            className="mb-1 block text-sm font-medium"
+          >
             Titre
           </label>
-          <input
-            type="text"
-            name="title"
-            required
-            className="border border-gray-300 rounded-lg px-3 py-2 text-sm"
-          />
+          <Input id="upload-title" type="text" name="title" required />
         </div>
-        <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">
+        <div className="min-w-0">
+          <label
+            htmlFor="upload-category"
+            className="mb-1 block text-sm font-medium"
+          >
             Catégorie
           </label>
-          <select
-            name="category"
-            className="border border-gray-300 rounded-lg px-3 py-2 text-sm"
-          >
-            {categories.map((c) => (
-              <option key={c} value={c}>
-                {c}
-              </option>
-            ))}
-          </select>
+          <NativeSelect id="upload-category" name="category">
+            {categoryOptions}
+          </NativeSelect>
         </div>
-        <button
-          type="submit"
-          disabled={uploading}
-          className="bg-pink-500 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-pink-600 disabled:opacity-50"
-        >
-          {uploading ? "Upload..." : "Ajouter"}
-        </button>
+        <Button type="submit" disabled={uploading}>
+          {uploading ? "Envoi..." : "Ajouter"}
+        </Button>
       </form>
 
-      {/* Gallery grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
         {items.map((item) => (
           <GalleryCard
             key={item.src}
@@ -130,6 +137,8 @@ function GaleriePage() {
           />
         ))}
       </div>
+
+      <AdminNotice notice={notice} onDismiss={dismiss} />
     </div>
   );
 }
@@ -141,15 +150,28 @@ function GalleryCard({
 }: {
   item: GalleryItem;
   onDelete: (src: string) => void;
-  onUpdate: (src: string, title: string, category: string) => void;
+  onUpdate: (src: string, title: string, category: string) => Promise<boolean>;
 }) {
   const [editing, setEditing] = useState(false);
   const [title, setTitle] = useState(item.title);
   const [category, setCategory] = useState(item.category);
 
+  function startEditing() {
+    setTitle(item.title);
+    setCategory(item.category);
+    setEditing(true);
+  }
+
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    if (await onUpdate(item.src, title, category)) setEditing(false);
+  }
+
   return (
-    <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
-      <div className="relative aspect-square">
+    // Vignette à gauche sur mobile, pour parcourir la liste sans défiler une
+    // photo plein écran à la fois.
+    <div className="flex overflow-hidden rounded-xl border border-border bg-card sm:block">
+      <div className="relative w-24 shrink-0 sm:aspect-square sm:w-full">
         <img
           src={item.src}
           alt={item.title}
@@ -157,67 +179,65 @@ function GalleryCard({
           className="absolute inset-0 h-full w-full object-cover"
         />
       </div>
-      <div className="p-4">
+      <div className="min-w-0 flex-1 p-3 sm:p-4">
         {editing ? (
-          <div className="space-y-2">
-            <input
+          <form onSubmit={handleSubmit} className="space-y-2">
+            <Input
               type="text"
+              aria-label="Titre"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              className="w-full border border-gray-300 rounded px-2 py-1 text-sm"
+              required
             />
-            <select
+            <NativeSelect
+              aria-label="Catégorie"
               value={category}
               onChange={(e) => setCategory(e.target.value)}
-              className="w-full border border-gray-300 rounded px-2 py-1 text-sm"
             >
-              {categories.map((c) => (
-                <option key={c} value={c}>
-                  {c}
-                </option>
-              ))}
-            </select>
-            <div className="flex gap-2">
-              <button
-                type="button"
-                onClick={() => {
-                  onUpdate(item.src, title, category);
-                  setEditing(false);
-                }}
-                className="text-xs bg-green-500 text-white px-3 py-1 rounded"
-              >
+              {categoryOptions}
+            </NativeSelect>
+            <div className="flex gap-2 pt-1">
+              <Button type="submit" size="sm" className="h-11 px-3 sm:px-4">
                 Sauver
-              </button>
-              <button
+              </Button>
+              <Button
                 type="button"
+                variant="ghost"
+                size="sm"
                 onClick={() => setEditing(false)}
-                className="text-xs bg-gray-200 px-3 py-1 rounded"
+                className="h-11 px-3 sm:px-4"
               >
                 Annuler
-              </button>
+              </Button>
             </div>
-          </div>
+          </form>
         ) : (
           <div>
-            <div className="font-medium text-sm text-gray-900">
-              {item.title}
+            <div className="truncate text-sm font-medium">{item.title}</div>
+            <div className="mb-2 text-xs text-muted-foreground">
+              {galleryCategoryNames[item.category] ?? item.category}
             </div>
-            <div className="text-xs text-gray-500 mb-3">{item.category}</div>
             <div className="flex gap-2">
-              <button
+              <Button
                 type="button"
-                onClick={() => setEditing(true)}
-                className="text-xs text-blue-500 hover:underline"
+                variant="secondary"
+                size="sm"
+                onClick={startEditing}
+                aria-label={`Modifier ${item.title}`}
+                className="h-11 px-3 sm:px-4"
               >
                 Modifier
-              </button>
-              <button
+              </Button>
+              <Button
                 type="button"
+                variant="ghost"
+                size="sm"
                 onClick={() => onDelete(item.src)}
-                className="text-xs text-red-500 hover:underline"
+                aria-label={`Supprimer ${item.title}`}
+                className="h-11 px-3 sm:px-4"
               >
                 Supprimer
-              </button>
+              </Button>
             </div>
           </div>
         )}

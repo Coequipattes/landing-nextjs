@@ -26,25 +26,30 @@ function Dashboard() {
   const { galleryCount, reviewsCount, visibleReviewsCount } =
     Route.useLoaderData();
 
+  const stats = [
+    { value: galleryCount, label: "Photos en galerie" },
+    { value: reviewsCount, label: "Avis Google total" },
+    { value: visibleReviewsCount, label: "Avis visibles" },
+  ];
+
   return (
     <div>
-      <h1 className="text-2xl font-bold text-gray-900 mb-8">Dashboard</h1>
+      <h1 className="mb-6 font-display text-3xl md:mb-8">Dashboard</h1>
 
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-        <div className="bg-white rounded-xl border border-gray-200 p-6">
-          <div className="text-3xl font-bold text-pink-500">{galleryCount}</div>
-          <div className="text-sm text-gray-500 mt-1">Photos en galerie</div>
-        </div>
-        <div className="bg-white rounded-xl border border-gray-200 p-6">
-          <div className="text-3xl font-bold text-pink-500">{reviewsCount}</div>
-          <div className="text-sm text-gray-500 mt-1">Avis Google total</div>
-        </div>
-        <div className="bg-white rounded-xl border border-gray-200 p-6">
-          <div className="text-3xl font-bold text-pink-500">
-            {visibleReviewsCount}
+      <div className="grid gap-3 sm:grid-cols-3 md:gap-6">
+        {stats.map((stat) => (
+          <div
+            key={stat.label}
+            className="flex items-center gap-4 rounded-xl border border-border bg-card p-4 sm:block sm:p-6"
+          >
+            <div className="min-w-12 font-display text-3xl text-rose">
+              {stat.value}
+            </div>
+            <div className="text-sm text-muted-foreground sm:mt-1">
+              {stat.label}
+            </div>
           </div>
-          <div className="text-sm text-gray-500 mt-1">Avis visibles</div>
-        </div>
+        ))}
       </div>
     </div>
   );

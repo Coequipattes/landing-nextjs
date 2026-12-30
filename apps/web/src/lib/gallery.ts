@@ -1,4 +1,4 @@
-import { readFile, writeFile, unlink, mkdir } from "node:fs/promises";
+import { mkdir, readFile, unlink, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { imageSizeFromFile } from "image-size/fromFile";
 
@@ -71,6 +71,25 @@ export async function saveGalleryItems(items: GalleryItem[]) {
 
 export class InvalidImageError extends Error {}
 
+// Toujours réencodé en JPEG : un fichier qui n'est pas une image est refusé.
+// `autoOrient` : un téléphone enregistre le sens de la photo dans l'EXIF, que le
+// réencodage supprime. Sans lui, une photo prise à la verticale s'affiche couchée.
+export async function encodePhoto(buffer: Buffer): Promise<Buffer> {
+  const { default: sharp } = await import("sharp");
+  try {
+    return await sharp(buffer)
+      .autoOrient()
+      .resize(1200, 1200, { fit: "inside", withoutEnlargement: true })
+      .jpeg({ quality: 80 })
+      .toBuffer();
+  } catch (cause) {
+    throw new InvalidImageError(
+      "Photo illisible. Essayez avec une image JPEG ou PNG.",
+      { cause },
+    );
+  }
+}
+
 export async function addGalleryImage(
   file: File,
   title: string,
@@ -81,17 +100,7 @@ export async function addGalleryImage(
   const filename = `${Date.now()}-${Math.random().toString(36).slice(2)}.jpg`;
   const buffer = Buffer.from(await file.arrayBuffer());
 
-  // Toujours réencodé en JPEG : un fichier qui n'est pas une image est refusé.
-  const { default: sharp } = await import("sharp");
-  let image: Buffer;
-  try {
-    image = await sharp(buffer)
-      .resize(1200, 1200, { fit: "inside", withoutEnlargement: true })
-      .jpeg({ quality: 80 })
-      .toBuffer();
-  } catch (cause) {
-    throw new InvalidImageError("Image illisible", { cause });
-  }
+  const image = await encodePhoto(buffer);
   await writeFile(path.join(UPLOAD_DIR, filename), image);
 
   const src = `/uploads/gallery/${filename}`;
