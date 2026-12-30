@@ -20,10 +20,10 @@ Anti-mood : clinique, corporate, flashy, « startup tech », néon.
 | Rôle | Valeur | Usage |
 | --- | --- | --- |
 | Beige | `#f8ecea` (`--cream`) | fond du site |
-| Rose fluo | `#fc1a70` (`--rose`) | grands textes (≥ 24px) et décor : filets, contours, étoiles, cadres |
-| Rose vif | `#cb0051` (`--rose-deep`, `--primary`) | petits textes roses et fond des boutons |
+| Rose | `#e85b79` (`--rose`) | boutons, grands titres (≥ 24px) et décor : filets, contours, étoiles, cadres |
+| Rose foncé | `#b92a4a` (`--rose-deep`, `--primary`) | petits textes roses, survol des boutons |
 
-Manon avait d'abord donné `#e85b79`, puis demandé un rose « plus fluo » (2026-12-30). Le fluo fait 3,3:1 sur le beige et 3,8:1 sur blanc : assez pour un grand titre (3:1), pas pour du petit texte ni un libellé de bouton (4,5:1), d'où le rose vif. Le logo et la carte de visite gardent `#e85b79`.
+Rose choisi sur image le 2026-12-30, face à deux versions fluo (`#fc1a70`). Il passe sous le seuil AA sur les boutons (3,4:1 pour 4,5) et les grands titres (2,9:1 pour 3) : exception assumée, à ne pas étendre au petit texte.
 
 > Anti-cliché : « crème + serif contrasté + terracotta » est le look AI par défaut n°1. On l'évite volontairement — pas de terracotta/caramel, le rose porte seul l'accent, et la typo est choisie caractérielle (voir ci-dessous).
 

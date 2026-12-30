@@ -30,7 +30,7 @@ function PriceCard({
       className={cn(
         "relative items-center gap-4 p-6 pt-9 text-center md:p-8 md:pt-10",
         popular &&
-          "border-rose shadow-[0_1px_2px_rgba(58,46,38,0.05),0_20px_44px_-22px_rgba(252,26,112,0.4)]",
+          "border-rose shadow-[0_1px_2px_rgba(58,46,38,0.05),0_20px_44px_-22px_rgba(232,91,121,0.4)]",
         className,
       )}
     >

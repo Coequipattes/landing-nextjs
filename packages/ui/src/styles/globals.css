@@ -20,10 +20,10 @@
   --surface-2: #f5e6e3; /* fonds doux alternés */
   --brown: #3a2e26; /* texte principal (chaud, pas noir froid) */
   --taupe: #6b5a49; /* texte secondaire (assez foncé pour AA sur crème) */
-  --rose: #fc1a70; /* rose fluo : décor et grands textes ≥ 24px (3:1), jamais de petit texte */
-  --rose-deep: #cb0051; /* rose vif : petits textes et boutons (AA 4.5:1) */
-  --rose-strong: #96003c; /* bord des boutons, texte sur blush */
-  --blush: #ffdce8; /* fonds doux roses */
+  --rose: #e85b79; /* rose de Manon : boutons, grands titres et décor */
+  --rose-deep: #b92a4a; /* même teinte, plus foncée : petits textes (AA 4.5:1), survol des boutons */
+  --rose-strong: #b8405b; /* bord des boutons */
+  --blush: #fbdde3; /* fonds doux roses */
   --line: #ecd8d4; /* bordures douces */
   --field: #8c7b74; /* contour des champs (3:1 sur blanc et beige) */
 
@@ -46,7 +46,7 @@
   --muted: var(--surface-2);
   --muted-foreground: var(--taupe);
   --accent: var(--blush);
-  --accent-foreground: var(--rose-strong);
+  --accent-foreground: var(--rose-deep);
   --destructive: #e5484d;
   --border: var(--line);
   --input: var(--field);
