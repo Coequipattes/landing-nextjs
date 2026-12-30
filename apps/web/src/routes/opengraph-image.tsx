@@ -2,8 +2,11 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { createFileRoute } from "@tanstack/react-router";
 import { ImageResponse } from "@vercel/og";
+import { HANDWRITING } from "@/content/handwriting";
 import { displayUrl } from "@/lib/env";
 import { loadClairFonts } from "@/lib/og-fonts";
+
+const vannes = HANDWRITING["à Vannes"];
 
 export const Route = createFileRoute("/opengraph-image")({
   server: {
@@ -102,19 +105,22 @@ export const Route = createFileRoute("/opengraph-image")({
                   <span>&amp; cours d&apos;équitation</span>
                 </div>
                 <div style={{ display: "flex", marginTop: 6 }}>
-                  <span
+                  <div
                     style={{
-                      fontSize: 54,
-                      fontFamily: "Caveat",
-                      color: "#b92a4a",
-                      lineHeight: 1.05,
+                      display: "flex",
                       background: "rgba(232,91,121,0.10)",
-                      padding: "0 10px",
+                      padding: "8px 14px",
                       borderRadius: 6,
                     }}
                   >
-                    à Vannes.
-                  </span>
+                    <svg
+                      width={210}
+                      height={(210 * vannes.height) / vannes.width}
+                      viewBox={`0 0 ${vannes.width} ${vannes.height}`}
+                    >
+                      <path d={vannes.path} fill="#be2467" />
+                    </svg>
+                  </div>
                 </div>
                 <div
                   style={{

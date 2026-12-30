@@ -154,7 +154,7 @@ export function Nav() {
         <Link
           to="/"
           reloadDocument={!isHome}
-          className="font-display text-[1.4rem] text-primary tracking-[0.5px]"
+          className="font-display text-[1.4rem] text-rose tracking-[0.5px]"
         >
           Co'équi'pattes
         </Link>

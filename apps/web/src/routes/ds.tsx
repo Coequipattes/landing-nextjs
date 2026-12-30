@@ -1,4 +1,5 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
+import { Handwriting } from "@/components/public/handwriting";
 import { Button } from "@coequipattes/ui/components/button";
 import { MediaFrame } from "@coequipattes/ui/components/media-frame";
 import { ToggleChip } from "@coequipattes/ui/components/toggle-chip";
@@ -109,7 +110,9 @@ function DesignSystemPage() {
   return (
     <main className="min-h-screen bg-background px-8 py-14 text-foreground">
       <div className="mx-auto max-w-4xl">
-        <p className="font-accent text-3xl text-primary">Co'équi'pattes</p>
+        <p className="text-rose">
+          <Handwriting word="Manon" className="w-40" />
+        </p>
         <h1 className="mb-2 font-display text-4xl text-foreground">
           Design system
         </h1>

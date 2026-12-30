@@ -50,7 +50,7 @@ function PriceCard({
               key={i}
               className="flex items-center gap-3 border-b border-border py-3 text-left text-sm text-muted-foreground last:border-b-0"
             >
-              <span aria-hidden="true" className="font-bold text-primary">
+              <span aria-hidden="true" className="font-bold text-rose">
                 ✓
               </span>
               <span>{f}</span>

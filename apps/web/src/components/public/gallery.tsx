@@ -143,7 +143,7 @@ export function Gallery({ images }: { images: GalleryImage[] }) {
             <button
               type="button"
               aria-label="Fermer"
-              className="absolute -top-12 right-0 w-10 h-10 bg-primary rounded-full flex items-center justify-center cursor-pointer hover:bg-primary/80 transition-colors duration-200 text-primary-foreground font-bold"
+              className="absolute -top-12 right-0 w-10 h-10 bg-rose rounded-full flex items-center justify-center cursor-pointer hover:bg-primary transition-colors duration-200 text-primary-foreground font-bold"
               onClick={() => dialogRef.current?.close()}
             >
               <X className="h-5 w-5" aria-hidden="true" />

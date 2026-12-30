@@ -29,7 +29,7 @@ function DashboardLayout() {
     <div className="min-h-svh md:flex">
       {/* Bandeau et onglets en haut sur mobile, colonne à gauche dès `md`. */}
       <aside className="sticky top-0 z-10 flex flex-wrap items-center justify-between border-b border-border bg-card px-4 pt-1 md:h-svh md:w-56 md:shrink-0 md:flex-col md:flex-nowrap md:items-stretch md:border-r md:border-b-0 md:p-6">
-        <div className="font-display text-xl text-primary md:mb-8">
+        <div className="font-display text-xl text-rose md:mb-8">
           Co'équi'pattes
         </div>
         <button

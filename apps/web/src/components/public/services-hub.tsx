@@ -68,7 +68,7 @@ function HubCard({ card }: { card: ServiceHubCard }) {
   const cta = hasPage ? "Découvrir" : priced ? "Réserver" : "Demander le tarif";
   return (
     <ServiceCard
-      icon={<ServiceIcon id={card.iconId} className="text-primary" />}
+      icon={<ServiceIcon id={card.iconId} className="text-rose" />}
       title={card.title}
       teaser={card.teaser}
       price={card.price}
@@ -127,7 +127,7 @@ export function ServicesHub() {
                   <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-blush">
                     <ServiceIcon
                       id={cat.iconId}
-                      className="h-7 w-7 text-primary"
+                      className="h-7 w-7 text-rose"
                     />
                   </span>
                   <div className="text-left">

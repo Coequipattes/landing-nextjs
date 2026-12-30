@@ -1,10 +1,9 @@
 /* Polices auto-hébergées (fontsource) : aucune requête vers Google, et plus de
    feuille de style tierce bloquante. Les polices visibles au premier écran sont
    préchargées dans __root.tsx. Le design system (globals.css) mappe
-   --font-sans/-display/-accent sur les trois variables CSS ci-dessous. */
+   --font-sans/-display sur les deux variables CSS ci-dessous. */
 @import "@fontsource/dm-serif-display";
 @import "@fontsource-variable/inter";
-@import "@fontsource-variable/caveat";
 
 @import "@coequipattes/ui/globals.css";
 
@@ -29,14 +28,6 @@
   descent-override: 22.52%;
   line-gap-override: 0%;
 }
-@font-face {
-  font-family: "Caveat Fallback";
-  src: local("Arial");
-  size-adjust: 76.94%;
-  ascent-override: 124.77%;
-  descent-override: 38.99%;
-  line-gap-override: 0%;
-}
 
 :root {
   --font-inter:
@@ -44,9 +35,6 @@
   --font-dm-serif:
     "DM Serif Display", "DM Serif Display Fallback", Georgia, "Times New Roman",
     serif;
-  /* Caveat remplace Breathing (DA de Manon) tant que sa licence web n'est pas
-     achetée : voir packages/ui/BRAND.md. */
-  --font-script: "Caveat Variable", "Caveat Fallback", cursive;
 }
 
 /* App-specific chrome (tokens live in @coequipattes/ui). */

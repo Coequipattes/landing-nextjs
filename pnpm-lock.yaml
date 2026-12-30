@@ -22,9 +22,6 @@ importers:
       '@coequipattes/ui':
         specifier: workspace:*
         version: link:../../packages/ui
-      '@fontsource-variable/caveat':
-        specifier: ^6.0.1
-        version: 6.0.1
       '@fontsource-variable/inter':
         specifier: ^6.0.1
         version: 6.0.1
@@ -513,9 +510,6 @@ packages:
 
   '@floating-ui/utils@0.2.13':
     resolution: {integrity: sha512-5dSoJ3TQsGLtUbvINWs/cpQv8VIzMF7s3axJYsYdhE7D8CFVwT60c3RTEuXZVCmwlIp36dqaeBQ5mvy4c0A2jg==}
-
-  '@fontsource-variable/caveat@6.0.1':
-    resolution: {integrity: sha512-QwFAezobA9u7BXYjWMWWfd70dfps/wLBGBNwKa78x7meT/b/vdyzOkFZ9zKz0E3WxNrGK7Zu5arvpwb8aGERvg==}
 
   '@fontsource-variable/inter@6.0.1':
     resolution: {integrity: sha512-VFakf7imBMTVCdtuReS2pq/Bg7oD+aN6iEl50LgA9Xtw8+IiI94JDRfTNhzbtSrOB5a30GddSB0xLOxqvaa8Hw==}
@@ -4752,8 +4746,6 @@ snapshots:
       react-dom: 19.3.1(react@19.3.1)
 
   '@floating-ui/utils@0.2.13': {}
-
-  '@fontsource-variable/caveat@6.0.1': {}
 
   '@fontsource-variable/inter@6.0.1': {}
 

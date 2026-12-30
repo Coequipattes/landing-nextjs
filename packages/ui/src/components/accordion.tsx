@@ -44,7 +44,7 @@ function Accordion({
                 <span
                   aria-hidden="true"
                   className={cn(
-                    "ml-4 shrink-0 text-2xl leading-none text-primary transition-transform duration-300",
+                    "ml-4 shrink-0 text-2xl leading-none text-rose transition-transform duration-300",
                     isOpen && "rotate-45",
                   )}
                 >

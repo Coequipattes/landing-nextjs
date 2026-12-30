@@ -2,13 +2,14 @@ import { useEffect, useState } from "react";
 import { ArrowDown } from "lucide-react";
 import { Button } from "@coequipattes/ui/components/button";
 import { MediaFrame } from "@coequipattes/ui/components/media-frame";
+import { Handwriting } from "./handwriting";
 import { ResponsiveImage } from "./responsive-image";
 import { TrustLine } from "./trust-line";
 
 const ScrollArrow = () => (
   <div className="flex items-center justify-center w-10 h-10 rounded-full border border-rose/30 bg-background/60 backdrop-blur-sm">
     <ArrowDown
-      className="w-5 h-5 text-primary/70"
+      className="w-5 h-5 text-rose"
       strokeWidth={1.8}
       aria-hidden="true"
     />
@@ -79,7 +80,7 @@ export function Hero() {
       />
 
       <div className="relative z-10 w-full px-6">
-        <div className="mx-auto max-w-[1200px] lg:grid lg:grid-cols-12 lg:gap-16 lg:items-center lg:pt-[100px] lg:pb-16">
+        <div className="mx-auto max-w-[1200px] lg:grid lg:grid-cols-12 lg:gap-16 lg:items-center lg:pt-[92px] lg:pb-16">
           {/* Colonne image — mobile : image, h1 et actions dès le premier écran */}
           <div className="lg:col-span-5 lg:order-2">
             <div className="relative flex flex-col items-center gap-5 pt-[104px] pb-14 lg:block lg:pt-0 lg:pb-0 lg:gap-0">
@@ -102,12 +103,15 @@ export function Hero() {
 
               {/* H1 — mobile uniquement */}
               <div className="text-center lg:hidden">
-                <p className="font-accent text-primary text-2xl mb-2">
-                  Bonjour, je suis
+                <p className="text-rose">
+                  <Handwriting
+                    word="Bonjour, je suis"
+                    className="mx-auto w-44"
+                  />
                 </p>
                 <h1 className="font-display leading-[1.05]">
-                  <span className="block font-accent text-rose text-7xl">
-                    Manon
+                  <span className="block text-rose">
+                    <Handwriting word="Manon" className="mx-auto w-56" />
                   </span>
                   <span className="block text-foreground text-xl font-normal mt-3 leading-snug text-balance">
                     Votre partenaire équestre et animalier dans la région
@@ -122,13 +126,13 @@ export function Hero() {
           {/* Colonne texte */}
           <div className="lg:col-span-7 lg:order-1 text-center lg:text-left pb-16 lg:pb-0">
             {/* H1 — desktop uniquement */}
-            <div className="hidden lg:block mb-7">
-              <p className="font-accent text-primary text-3xl mb-3">
-                Bonjour, je suis
+            <div className="hidden lg:block mb-5">
+              <p className="text-rose">
+                <Handwriting word="Bonjour, je suis" className="w-44" />
               </p>
-              <h1 className="font-display leading-[1.05] mb-6">
-                <span className="block font-accent text-rose text-[6.5rem] leading-[0.9]">
-                  Manon
+              <h1 className="font-display leading-[1.05]">
+                <span className="block text-rose">
+                  <Handwriting word="Manon" className="mt-1 w-[17rem]" />
                 </span>
                 <span className="block text-foreground text-2xl lg:text-[1.75rem] font-normal mt-4 leading-snug">
                   Votre partenaire équestre et animalier
