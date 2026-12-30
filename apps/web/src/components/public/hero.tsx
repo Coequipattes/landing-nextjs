@@ -80,7 +80,7 @@ export function Hero() {
       />
 
       <div className="relative z-10 w-full px-6">
-        <div className="mx-auto max-w-[1200px] lg:grid lg:grid-cols-12 lg:gap-16 lg:items-center lg:pt-[100px] lg:pb-16">
+        <div className="mx-auto max-w-[1200px] lg:grid lg:grid-cols-12 lg:gap-16 lg:items-center lg:pt-[92px] lg:pb-16">
           {/* Colonne image — mobile : image, h1 et actions dès le premier écran */}
           <div className="lg:col-span-5 lg:order-2">
             <div className="relative flex flex-col items-center gap-5 pt-[104px] pb-14 lg:block lg:pt-0 lg:pb-0 lg:gap-0">
@@ -126,13 +126,13 @@ export function Hero() {
           {/* Colonne texte */}
           <div className="lg:col-span-7 lg:order-1 text-center lg:text-left pb-16 lg:pb-0">
             {/* H1 — desktop uniquement */}
-            <div className="hidden lg:block mb-7">
+            <div className="hidden lg:block mb-5">
               <p className="text-primary">
-                <Handwriting word="Bonjour, je suis" className="w-48" />
+                <Handwriting word="Bonjour, je suis" className="w-44" />
               </p>
               <h1 className="font-display leading-[1.05]">
                 <span className="block text-rose">
-                  <Handwriting word="Manon" className="mt-3 w-[18rem]" />
+                  <Handwriting word="Manon" className="mt-1 w-[17rem]" />
                 </span>
                 <span className="block text-foreground text-2xl lg:text-[1.75rem] font-normal mt-4 leading-snug">
                   Votre partenaire équestre et animalier
