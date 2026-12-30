@@ -78,10 +78,6 @@ export const visitesChatVannes: ServicePageData = {
       a: "Oui : la visite couvre l'ensemble du foyer jusqu'à trois chats ; à partir du quatrième, un supplément s'applique. Je m'adapte à la durée nécessaire pour nourrir, brosser et passer du temps avec chaque chat.",
     },
     {
-      q: "Vous donnez les médicaments ?",
-      a: "Oui, sur prescription vétérinaire et après démonstration lors de la pré-visite. Comprimés mélangés à la nourriture, gouttes, injections sous-cutanées simples : je regarde avec vous ce qui est dans mes compétences ou ce qui nécessite un autre intervenant.",
-    },
-    {
       q: "Vous occupez-vous des chats craintifs ?",
       a: "Oui, je m'adapte totalement au rythme du chat. S'il préfère rester caché, je remplis sa gamelle, change sa litière, je lui parle doucement et je le laisse tranquille. La présence régulière finit souvent par le rassurer au fil des visites.",
     },
