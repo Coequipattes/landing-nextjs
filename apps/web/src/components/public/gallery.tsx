@@ -2,6 +2,7 @@ import { Button } from "@coequipattes/ui/components/button";
 import { ToggleChip } from "@coequipattes/ui/components/toggle-chip";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { galleryCategoryNames } from "@/content/gallery-categories";
 
 type GalleryImage = {
   src: string;
@@ -18,14 +19,8 @@ const categories = [
   { key: "chats", label: "Chats" },
 ];
 
-const categoryNames: Record<string, string> = {
-  equitation: "Équitation",
-  chiens: "Chiens",
-  chats: "Chats",
-};
-
 const imageAlt = (img: GalleryImage) =>
-  `${img.title}, photo ${categoryNames[img.category] ?? "galerie"}`;
+  `${img.title}, photo ${galleryCategoryNames[img.category] ?? "galerie"}`;
 
 const PAGE_SIZE = 6;
 
@@ -110,7 +105,7 @@ export function Gallery({ images }: { images: GalleryImage[] }) {
             >
               <span className="text-white text-[1.1rem] mb-1">{img.title}</span>
               <span className="text-white/85 text-[0.85rem]">
-                {categoryNames[img.category]}
+                {galleryCategoryNames[img.category]}
               </span>
             </span>
           </button>
@@ -188,7 +183,7 @@ export function Gallery({ images }: { images: GalleryImage[] }) {
                 {images[lightbox].title}
               </p>
               <p className="text-blush text-[0.95rem]">
-                {categoryNames[images[lightbox].category]}
+                {galleryCategoryNames[images[lightbox].category]}
               </p>
             </div>
           </div>

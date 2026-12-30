@@ -1,7 +1,7 @@
 import {
+  createFileRoute,
   Link,
   Outlet,
-  createFileRoute,
   useLocation,
   useNavigate,
 } from "@tanstack/react-router";
@@ -26,36 +26,41 @@ function DashboardLayout() {
   }
 
   return (
-    <div className="flex min-h-screen">
-      <aside className="w-56 bg-white border-r border-gray-200 p-6 flex flex-col">
-        <div className="font-bold text-lg text-pink-500 mb-8">
+    <div className="min-h-svh md:flex">
+      {/* Bandeau et onglets en haut sur mobile, colonne à gauche dès `md`. */}
+      <aside className="sticky top-0 z-10 flex flex-wrap items-center justify-between border-b border-border bg-card px-4 pt-1 md:h-svh md:w-56 md:shrink-0 md:flex-col md:flex-nowrap md:items-stretch md:border-r md:border-b-0 md:p-6">
+        <div className="font-display text-xl text-primary md:mb-8">
           Co'équi'pattes
         </div>
-        <nav className="space-y-1 flex-1">
+        <button
+          type="button"
+          onClick={handleLogout}
+          className="-mr-2 h-11 cursor-pointer px-2 text-sm text-muted-foreground transition-colors hover:text-primary md:order-last md:mr-0"
+        >
+          Déconnexion
+        </button>
+        <nav
+          aria-label="Administration"
+          className="-mx-4 grid w-[calc(100%+2rem)] grid-cols-3 md:mx-0 md:block md:w-auto md:flex-1 md:space-y-1"
+        >
           {navItems.map((item) => (
             <Link
               key={item.to}
               to={item.to}
-              className={`block px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+              activeOptions={{ exact: true }}
+              className={`flex h-11 items-center justify-center border-b-2 text-sm font-medium transition-colors md:justify-start md:rounded-lg md:border-b-0 md:px-3 ${
                 pathname === item.to
-                  ? "bg-pink-50 text-pink-600"
-                  : "text-gray-600 hover:bg-gray-50"
+                  ? "border-rose text-primary md:bg-blush/60"
+                  : "border-transparent text-muted-foreground hover:text-foreground md:hover:bg-secondary"
               }`}
             >
               {item.label}
             </Link>
           ))}
         </nav>
-        <button
-          type="button"
-          onClick={handleLogout}
-          className="text-sm text-gray-500 hover:text-red-500 transition-colors cursor-pointer"
-        >
-          Déconnexion
-        </button>
       </aside>
 
-      <main className="flex-1 p-8">
+      <main className="min-w-0 flex-1 px-4 pt-6 pb-24 md:p-8">
         <Outlet />
       </main>
     </div>
