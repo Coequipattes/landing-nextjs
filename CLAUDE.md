@@ -29,9 +29,9 @@
 
 ## Marque & design → voir `packages/ui/BRAND.md` (north-star)
 - **Mood** : chaleureux, rassurant, doux, personnel/artisanal, soigné. But : **« rassurer, pas impressionner »**.
-- **Direction visuelle : clair chaleureux** (fond crème, texte brun, rose profond = action, blush = fonds doux). Virage depuis l'ancien dark-first néon. **Rose = accent signature unique** (pas de terracotta/caramel — c'est le cliché AI à éviter).
+- **Direction visuelle : clair chaleureux** (DA de Manon : fond beige `#f8ecea`, rose `#e85b79`, texte brun). Virage depuis l'ancien dark-first néon. **Rose = accent signature unique** (pas de terracotta/caramel — c'est le cliché AI à éviter).
 - **Budget motion sobre** : hover = couleur/opacité douce 150-200 ms. **Zéro** saut (`-translate-y`), scale, rotation, glow néon.
-- Typo : **Fraunces** (display) / **Hanken Grotesk** (sans) / **Caveat** (accent manuscrit). Pas Playfair (serif-défaut).
+- Typo (DA de Manon) : **DM Serif Display** (titres, graisse 400 uniquement) / **Inter** (texte) / **Breathing** (signature), remplacée par **Caveat** tant que la licence web n'est pas achetée (voir `BRAND.md`).
 - **Grille & rythme** : `px-6` sur la section, contenu `max-w-[1200px]` à l'intérieur (nav, hero et sections partagent le même bord gauche) ; sections `py-16 md:py-25`. Titres de cartes et d'étapes en `font-display`.
 - **Cartes cliquables** (`ServiceCard`, `InfoCard`) : le lien couvre toute la carte (`after:absolute after:inset-0`), ne pas y imbriquer d'autre lien.
 - Migrer les couleurs en dur (`bg-black-card`, `text-white`, `bg-black`) vers les tokens sémantiques (`bg-card`, `text-foreground`, `bg-background`) pour que les sections suivent le thème.
@@ -56,8 +56,8 @@
 - En-têtes de sécurité : `routeRules` dans `vite.config.ts`.
 
 ## Performance & accessibilité
-- **Contraste AA obligatoire** : `--rose` (#bd2766) est le rose le plus clair qui passe 4.5:1 comme texte sur blanc, crème, surface-2, blush et `primary/15`. Ne pas l'éclaircir sans revérifier ces fonds. Contour des champs = `--field` (3:1).
-- **Polices auto-hébergées** via `@fontsource-variable/*` (plus de Google Fonts). Fraunces + Hanken préchargées dans `__root.tsx`, polices de repli recalées dans `styles.css`.
+- **Contraste AA obligatoire, une exception** : le rose de Manon, `--rose` (#e85b79), sert aux boutons (texte blanc, 3.4:1) et aux grands titres (≥ 24px, 2.9:1 sur le beige). Choix assumé (2026-12-30), ne pas l'étendre au petit texte. Petits textes roses = `--rose-deep` (#b92a4a, via `primary`), 4.5:1 sur blanc, beige, surface-2, blush et `primary/10` : ne pas l'éclaircir sans revérifier ces fonds. Contour des champs = `--field` (3:1).
+- **Polices auto-hébergées** via `@fontsource*` (plus de Google Fonts). Caveat, DM Serif Display et Inter préchargées dans `__root.tsx`, polices de repli recalées dans `styles.css`.
 - **Photos des pages** : passer par `ResponsiveImage` ; après ajout/remplacement d'une photo, `pnpm --filter web images` régénère `public/assets/responsive/` + `src/content/responsive-images.ts`.
 - **Cache** (`vite.config.ts`) : build Vite dans `/_build/` (haché, `immutable`), `/assets/` et `/logo/` = 7 jours, donc **renommer** un fichier remplacé. JS/CSS précompressés en br/gzip ; le HTML SSR, lui, doit être compressé par Caddy (`encode zstd gzip`).
 - Pages publiques : `NativeSelect` plutôt que `Select` (Radix, ~70 Ko de JS).

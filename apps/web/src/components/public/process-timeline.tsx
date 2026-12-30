@@ -59,7 +59,7 @@ export function ProcessTimeline() {
           subtitle="Chaque prestation suit le même déroulé, pour que tout soit transparent et sans mauvaise surprise."
         />
 
-        <Card className="flex-row items-start gap-5 bg-blush/50 border-primary/20 p-6 md:p-8 mb-12 md:mb-16 max-w-[820px] mx-auto">
+        <Card className="flex-row items-start gap-5 bg-blush/50 border-rose/20 p-6 md:p-8 mb-12 md:mb-16 max-w-[820px] mx-auto">
           <IconMedallion aria-hidden className="hidden md:flex">
             <FileCheck strokeWidth={1.8} aria-hidden="true" />
           </IconMedallion>
@@ -68,9 +68,9 @@ export function ProcessTimeline() {
               Un contrat détaillé pour chaque prestation
             </h3>
             <p className="text-muted-foreground leading-[1.7]">
-              Avant chaque prestation, un contrat électronique est établi et signé en
-              ligne. Il reprend toutes les informations sur votre animal
-              (habitudes, alimentation, soins, contacts vétérinaire et
+              Avant chaque prestation, un contrat électronique est établi et
+              signé en ligne. Il reprend toutes les informations sur votre
+              animal (habitudes, alimentation, soins, contacts vétérinaire et
               d'urgence) et les modalités de la prestation. Vous savez
               précisément ce qui est prévu, et votre animal est pris en charge
               en connaissance de tout ce qui compte pour lui.
@@ -81,11 +81,11 @@ export function ProcessTimeline() {
         <ol className="relative max-w-[760px] mx-auto">
           <span
             aria-hidden
-            className="absolute left-6 top-6 bottom-6 w-px -translate-x-1/2 bg-primary/20"
+            className="absolute left-6 top-6 bottom-6 w-px -translate-x-1/2 bg-rose/20"
           />
           {steps.map((step, index) => (
             <li key={step.title} className="relative flex gap-5 pb-8 last:pb-0">
-              <IconMedallion className="relative z-10 bg-blush font-display text-lg font-bold">
+              <IconMedallion className="relative z-10 bg-blush font-display text-lg">
                 {index + 1}
               </IconMedallion>
               <div className="pt-1.5">

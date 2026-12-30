@@ -154,7 +154,7 @@ export function Nav() {
         <Link
           to="/"
           reloadDocument={!isHome}
-          className="font-display text-[1.4rem] font-bold text-primary tracking-[0.5px]"
+          className="font-display text-[1.4rem] text-primary tracking-[0.5px]"
         >
           Co'équi'pattes
         </Link>
@@ -165,7 +165,7 @@ export function Nav() {
             <li key={link.hash}>
               <a
                 href={hrefFor(link.hash)}
-                className="text-foreground text-[0.88rem] font-medium tracking-[0.5px] uppercase relative hover:text-primary transition-colors duration-300 after:content-[''] after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-[2px] after:bg-primary after:transition-[width] after:duration-300 hover:after:w-full"
+                className="text-foreground text-[0.88rem] font-medium tracking-[0.5px] uppercase relative hover:text-primary transition-colors duration-300 after:content-[''] after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-[2px] after:bg-rose after:transition-[width] after:duration-300 hover:after:w-full"
               >
                 {link.label}
               </a>

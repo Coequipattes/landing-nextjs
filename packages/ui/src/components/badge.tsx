@@ -9,7 +9,7 @@ const badgeVariants = cva(
     variants: {
       tone: {
         neutral: "border-border bg-transparent text-muted-foreground",
-        rose: "border-primary/25 bg-blush/60 text-primary",
+        rose: "border-rose/25 bg-blush/60 text-primary",
         solid: "border-transparent bg-primary text-primary-foreground",
       },
     },

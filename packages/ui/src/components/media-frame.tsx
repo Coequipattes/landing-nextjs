@@ -55,11 +55,11 @@ function MediaFrame({
     <div data-slot="media-frame" className="relative" {...props}>
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 translate-x-3 -translate-y-3 rounded-2xl border border-primary/35"
+        className="pointer-events-none absolute inset-0 translate-x-3 -translate-y-3 rounded-2xl border border-rose/35"
       />
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 translate-x-1.5 -translate-y-1.5 rounded-2xl border border-primary/15"
+        className="pointer-events-none absolute inset-0 translate-x-1.5 -translate-y-1.5 rounded-2xl border border-rose/15"
       />
       {inner}
     </div>

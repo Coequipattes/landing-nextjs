@@ -6,8 +6,9 @@ import { ArrowRight, PawPrint } from "lucide-react";
 import { Button } from "@coequipattes/ui/components/button";
 import { initAnalyticsTracking } from "@/lib/analytics";
 
-import frauncesUrl from "@fontsource-variable/fraunces/files/fraunces-latin-opsz-normal.woff2?url";
-import hankenUrl from "@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2?url";
+import caveatUrl from "@fontsource-variable/caveat/files/caveat-latin-wght-normal.woff2?url";
+import interUrl from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
+import dmSerifUrl from "@fontsource/dm-serif-display/files/dm-serif-display-latin-400-normal.woff2?url";
 import appCss from "../styles.css?url";
 
 const SITE_NAME = "Co'équi'pattes";
@@ -24,7 +25,7 @@ export const Route = createRootRoute({
       { property: "og:site_name", content: SITE_NAME },
     ],
     links: [
-      ...[frauncesUrl, hankenUrl].map((href) => ({
+      ...[caveatUrl, dmSerifUrl, interUrl].map((href) => ({
         rel: "preload",
         href,
         as: "font",
@@ -51,7 +52,7 @@ function NotFoundPage() {
       <header className="mx-auto flex w-full max-w-6xl items-center py-6">
         <a
           href="/"
-          className="font-display text-2xl font-semibold text-primary"
+          className="font-display text-2xl text-primary"
           aria-label="Co'équi'pattes, accueil"
         >
           Co'équi'pattes
@@ -59,9 +60,13 @@ function NotFoundPage() {
       </header>
 
       <section className="mx-auto flex w-full max-w-3xl flex-1 items-center justify-center py-12">
-        <div className="w-full rounded-[2rem] border border-primary/10 bg-card/80 px-7 py-12 text-center shadow-[0_24px_80px_rgba(95,57,50,0.07)] backdrop-blur-sm sm:px-14 sm:py-16">
-          <div className="mx-auto mb-7 flex h-20 w-20 items-center justify-center rounded-full border border-primary/15 bg-primary/10 text-primary">
-            <PawPrint className="h-9 w-9" strokeWidth={1.6} aria-hidden="true" />
+        <div className="w-full rounded-[2rem] border border-rose/10 bg-card/80 px-7 py-12 text-center shadow-[0_24px_80px_rgba(95,57,50,0.07)] backdrop-blur-sm sm:px-14 sm:py-16">
+          <div className="mx-auto mb-7 flex h-20 w-20 items-center justify-center rounded-full border border-rose/15 bg-primary/10 text-primary">
+            <PawPrint
+              className="h-9 w-9"
+              strokeWidth={1.6}
+              aria-hidden="true"
+            />
           </div>
           <p className="font-accent text-2xl text-primary">Ah mince…</p>
           <p className="mt-3 text-xs font-medium uppercase tracking-[0.24em] text-muted-foreground">

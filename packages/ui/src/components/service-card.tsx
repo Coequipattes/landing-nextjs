@@ -36,9 +36,7 @@ function ServiceCard({
       <CardDescription className="flex-1">{teaser}</CardDescription>
       <div className="mt-2 flex items-center justify-between gap-4">
         {price ? (
-          <span className="font-display text-lg font-semibold text-primary">
-            {price}
-          </span>
+          <span className="font-display text-lg text-primary">{price}</span>
         ) : (
           <span />
         )}

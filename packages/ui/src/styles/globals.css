@@ -8,23 +8,24 @@
 @custom-variant dark (&:is(.dark *));
 
 /* =============================================================================
-   PALETTE — Co'équi'pattes, "clair chaleureux" (voir packages/ui/BRAND.md).
+   PALETTE — Co'équi'pattes, DA de Manon (voir packages/ui/BRAND.md).
    Pour tester une autre palette : ne changer QUE ce bloc, tout le reste suit.
    ============================================================================= */
 :root {
   --radius: 0.75rem;
 
   /* Raw palette */
-  --cream: #fbf6f1; /* fond */
+  --cream: #f8ecea; /* beige de Manon : fond */
   --surface: #ffffff; /* cartes */
-  --surface-2: #f5ece3; /* fonds doux alternés */
+  --surface-2: #f5e6e3; /* fonds doux alternés */
   --brown: #3a2e26; /* texte principal (chaud, pas noir froid) */
   --taupe: #6b5a49; /* texte secondaire (assez foncé pour AA sur crème) */
-  --rose: #bd2766; /* action (rose profond, AA 4.5:1 sur crème, surface-2, blush et blanc) */
-  --rose-strong: #941d4f; /* rose action au hover */
-  --blush: #ffe1ec; /* fonds doux roses */
-  --line: #efe3d8; /* bordures douces */
-  --field: #948677; /* contour des champs (3:1 sur blanc et crème) */
+  --rose: #e85b79; /* rose de Manon : boutons, grands titres et décor */
+  --rose-deep: #b92a4a; /* même teinte, plus foncée : petits textes (AA 4.5:1), survol des boutons */
+  --rose-strong: #b8405b; /* bord des boutons */
+  --blush: #fbdde3; /* fonds doux roses */
+  --line: #ecd8d4; /* bordures douces */
+  --field: #8c7b74; /* contour des champs (3:1 sur blanc et beige) */
 
   --ease-brand: cubic-bezier(0.4, 0, 0.2, 1);
 
@@ -38,18 +39,18 @@
   --card-foreground: var(--brown);
   --popover: var(--surface);
   --popover-foreground: var(--brown);
-  --primary: var(--rose);
+  --primary: var(--rose-deep);
   --primary-foreground: #ffffff;
   --secondary: var(--surface-2);
   --secondary-foreground: var(--brown);
   --muted: var(--surface-2);
   --muted-foreground: var(--taupe);
   --accent: var(--blush);
-  --accent-foreground: var(--rose-strong);
+  --accent-foreground: var(--rose-deep);
   --destructive: #e5484d;
   --border: var(--line);
   --input: var(--field);
-  --ring: var(--rose);
+  --ring: var(--rose-deep);
 
   /* -----------------------------------------------------------------------
      Chrome média sombre — la galerie garde volontairement un overlay/lightbox
@@ -98,10 +99,10 @@
   --color-black: var(--black);
   --color-white: var(--white);
 
-  /* Typography (CSS vars provided by next/font in the app) */
-  --font-sans: var(--font-hanken);
-  --font-display: var(--font-fraunces);
-  --font-accent: var(--font-caveat);
+  /* Typography (variables définies dans apps/web/src/styles.css) */
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-dm-serif);
+  --font-accent: var(--font-script);
 }
 
 @layer base {

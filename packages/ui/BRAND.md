@@ -14,15 +14,24 @@ Majoritairement des **maîtres qui vont confier leur animal et partir** — éta
 **Chaleureux · rassurant · doux · personnel/artisanal · soigné.**
 Anti-mood : clinique, corporate, flashy, « startup tech », néon.
 
-## Direction visuelle (décidée 2026-07-05)
-**Clair chaleureux.** Fond crème/ivoire, texte brun profond, **rose comme accent signature UNIQUE** (rose profond pour l'action, rose blush pour les fonds doux). Lumineux, cocooning, artisanal — pas sombre/edgy.
+## Direction visuelle (DA fixée par Manon, 2026-12-30)
+**Clair chaleureux.** Fond beige rosé, texte brun profond, **rose comme accent signature UNIQUE**. Lumineux, cocooning, artisanal — pas sombre/edgy.
+
+| Rôle | Valeur | Usage |
+| --- | --- | --- |
+| Beige | `#f8ecea` (`--cream`) | fond du site |
+| Rose | `#e85b79` (`--rose`) | boutons, grands titres (≥ 24px) et décor : filets, contours, étoiles, cadres |
+| Rose foncé | `#b92a4a` (`--rose-deep`, `--primary`) | petits textes roses, survol des boutons |
+
+Rose choisi sur image le 2026-12-30, face à deux versions fluo (`#fc1a70`). Il passe sous le seuil AA sur les boutons (3,4:1 pour 4,5) et les grands titres (2,9:1 pour 3) : exception assumée, à ne pas étendre au petit texte.
 
 > Anti-cliché : « crème + serif contrasté + terracotta » est le look AI par défaut n°1. On l'évite volontairement — pas de terracotta/caramel, le rose porte seul l'accent, et la typo est choisie caractérielle (voir ci-dessous).
 
 ## Principes de design (dérivés du mood)
 - **Motion** : calme, jamais brusque. *Un mouvement brusque = anxiété ; un mouvement doux = réassurance.* Hover = couleur/opacité douce, transitions 150-200ms, **zéro saut/scale/rotation/glow néon**.
 - **Couleur** : le rose = tendresse/soin, pas un néon qui crie. Le fond clair porte la lumière et la douceur.
-- **Typo** : **Fraunces** (display — serif old-style chaud et caractériel, l'audace typographique ; évite le Playfair-défaut froid), **Hanken Grotesk** (body — grotesque humaniste propre et chaleureux), **Caveat** (accent manuscrit = la main de Manon). L'audace est concentrée sur le display ; le reste reste discret.
+- **Typo** (DA de Manon) : **Breathing** (la plus grande : signature « Manon » du hero, petits mots manuscrits), **DM Serif Display** (titres ; une seule graisse, ne pas y mettre `font-bold` ni `font-semibold`), **Inter** (texte courant).
+- **Breathing n'est pas encore sur le site** : les versions gratuites sont réservées à l'usage personnel, il faut une licence web. **Caveat** la remplace en attendant. Une fois le fichier woff2 obtenu : l'ajouter en `@font-face`, le mettre en tête de `--font-script` (`apps/web/src/styles.css`) et le précharger dans `__root.tsx` à la place de Caveat.
 - **Photos** : Manon avec les animaux — preuve d'humanité et de proximité.
 - **Voix** : « je », première personne, chaleureuse.
 

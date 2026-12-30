@@ -30,7 +30,7 @@ function PriceCard({
       className={cn(
         "relative items-center gap-4 p-6 pt-9 text-center md:p-8 md:pt-10",
         popular &&
-          "border-primary shadow-[0_1px_2px_rgba(58,46,38,0.05),0_20px_44px_-22px_rgba(224,91,138,0.4)]",
+          "border-rose shadow-[0_1px_2px_rgba(58,46,38,0.05),0_20px_44px_-22px_rgba(232,91,121,0.4)]",
         className,
       )}
     >
@@ -40,9 +40,7 @@ function PriceCard({
         </span>
       )}
       <h3 className="font-display text-xl text-foreground">{title}</h3>
-      <p className="font-display text-5xl font-semibold text-primary">
-        {price}
-      </p>
+      <p className="font-display text-5xl text-rose">{price}</p>
       {subtitle && <p className="text-sm text-muted-foreground">{subtitle}</p>}
       {features.length > 0 && (
         <ul className="w-full">
